@@ -126,7 +126,7 @@
     var b = document.querySelector('.lr-bar'); if (!b || $('lrMotion')) { applyMotion(); return; }
     var m = document.createElement('button'); m.type = 'button'; m.id = 'lrMotion'; m.className = 'btn-secondary'; m.title = 'Turn animations on or off'; m.onclick = function () { ls('kl.motion', reduced() ? 'on' : 'off'); applyMotion(); };
     var t = document.createElement('button'); t.type = 'button'; t.id = 'lrTourBtn'; t.className = 'btn-secondary'; t.textContent = '🧭 Tour'; t.title = 'Guided tour of this screen'; t.onclick = function () { tour('lab'); };
-    var ref = $('lrTimer'); b.insertBefore(t, ref || null); b.insertBefore(m, ref || null); applyMotion();
+    var ref = b.querySelector(':scope > #lrTimer'); b.insertBefore(t, ref || null); b.insertBefore(m, ref || null); applyMotion();
   }
 
   // ── guided tour ──

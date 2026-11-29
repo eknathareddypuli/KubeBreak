@@ -13,7 +13,7 @@
   function cautionBanner() {
     var lab = curLab(); var old = document.querySelector('.lr-caution'); if (old) old.remove(); if (!lab) return;
     var bar = document.querySelector('.story-bar') || document.querySelector('.lr-bar'); if (!bar) return;
-    var d = document.createElement('details'); d.className = 'lr-caution'; d.open = ls('kl.cautionOpen') !== '0';
+    var d = document.createElement('details'); d.className = 'lr-caution'; d.open = ls('kl.cautionOpen') === '1';
     d.innerHTML = '<summary>⚠ Caution before you try this on a real cluster</summary><p>' + code(lab.caution || 'Check the current context and the namespace before any change, and read the output of a command with `get` before you delete anything.') + '</p><p class="lr-caution-data">🔒 ' + esc(DATA_NOTE) + '</p>';
     d.addEventListener('toggle', function () { ls('kl.cautionOpen', d.open ? '1' : '0'); });
     bar.parentNode.insertBefore(d, bar.nextSibling);
@@ -41,7 +41,7 @@
     var bar = document.querySelector('.lr-bar'); if (!bar || $('lrSkinBox')) { applySkin(); return; }
     var box = document.createElement('span'); box.id = 'lrSkinBox'; box.className = 'lr-skinbox';
     box.innerHTML = '<label class="sr-only" for="lrSkin">Terminal skin</label><select id="lrSkin" title="Terminal skin">' + SKINS.map(function (s) { return '<option value="' + s[0] + '">' + s[1] + '</option>'; }).join('') + '</select><button type="button" class="btn-secondary" id="lrFsM" aria-label="Smaller terminal text">A−</button><button type="button" class="btn-secondary" id="lrFsP" aria-label="Larger terminal text">A+</button>';
-    var timer = $('lrTimer'); bar.insertBefore(box, timer || null);
+    var timer = bar.querySelector(':scope > #lrTimer'); bar.insertBefore(box, timer || null);
     $('lrSkin').onchange = function () { ls('kl.skin', this.value); applySkin(); var tt = $('lrTerm'); if (tt && /^(matrix|amber)$/.test(this.value)) { tt.classList.remove('crt-flick'); void tt.offsetWidth; tt.classList.add('crt-flick'); } };
     function fs(d) { var v = Math.max(10, Math.min(22, +(ls('kl.tfs') || 13) + d)); ls('kl.tfs', String(v)); applySkin(); }
     $('lrFsM').onclick = function () { fs(-1); }; $('lrFsP').onclick = function () { fs(1); };

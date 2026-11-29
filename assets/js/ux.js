@@ -45,7 +45,7 @@
     var d = document.createElement('div'); d.className = 'lr-layout'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', 'Layout');
     d.innerHTML = LAYOUTS.map(function (x) { return '<button type="button" data-l="' + x[0] + '" title="' + x[2] + '" aria-label="' + x[2] + '" aria-pressed="false">' + x[1] + '</button>'; }).join('');
     d.onclick = function (e) { var b = e.target.closest('button'); if (!b) return; ls('kl.layout', b.dataset.l); applyLayout(b.dataset.l); };
-    bar.insertBefore(d, bar.querySelector('#lrDocsBtn') || bar.lastChild); applyLayout(layout());
+    bar.insertBefore(d, bar.querySelector(':scope > #lrDocsBtn') || bar.querySelector(':scope > #lrCheck') || null); applyLayout(layout());
   }
   document.addEventListener('keydown', function (e) { if (e.key.toLowerCase() === 'f' && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) && document.querySelector('.lr-split')) { var cur = layout(); var nx = cur === 'focus' ? 'split' : 'focus'; ls('kl.layout', nx); applyLayout(nx); } });
 

@@ -4,7 +4,7 @@
   var KL = window.KL, Labs = KL.Labs, store = KL.store, runs = {}, cur = null, ticker = null;
   var $ = function (id) { return document.getElementById(id); };
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function md(s) { return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>'); }
+  function md(s) { return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').split(/(<code>[\s\S]*?<\/code>)/).map(function (p) { return p.indexOf('<code>') === 0 ? p : p.replace(/\*\*([^*\n]+?)\*\*/g, '<b>$1</b>'); }).join(''); }
   function toast(msg, o) { var h = $('toastHost'); if (!h) return; o = o || {}; var t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg + ' ';
     if (o.action) { var b = document.createElement('button'); b.className = 'toast-btn'; b.textContent = o.action.label; b.onclick = function () { t.remove(); o.action.fn(); }; t.appendChild(b); }
     if (o.sticky) { var x = document.createElement('button'); x.className = 'toast-x'; x.setAttribute('aria-label', 'Dismiss'); x.textContent = '✕'; x.onclick = function () { t.remove(); }; t.appendChild(x); }
@@ -309,7 +309,7 @@
         if (!el) { el = r.diaEls[k] = document.createElement('div'); el.className = 'dia-pod pop'; el.innerHTML = '<b></b><i></i>'; el.tabIndex = 0; el.setAttribute('role', 'button'); el.dataset.k = k; setTimeout(function () { el.classList.remove('pop'); }, 500); }
         if (el.dataset.st !== x[2] && el.dataset.st) { el.classList.add('flash'); setTimeout(function () { el.classList.remove('flash'); }, 900); }
         el.dataset.st = x[2]; el.style.setProperty('--app', 'hsl(' + hue(app) + ',70%,60%)'); el.classList.toggle('shield', shielded(p)); el.className = el.className.replace(/\bst-\w+/g, '').trim() + ' st-' + x[3]; el.title = p.metadata.namespace + '/' + p.metadata.name + ' — ' + x[2] + (p.spec.nodeName ? ' on ' + p.spec.nodeName : '');
-        el.firstChild.textContent = app.length > 9 ? app.slice(0, 8) + '…' : app; el.lastChild.textContent = x[2].length > 12 ? x[2].slice(0, 11) + '…' : x[2]; el.setAttribute('aria-label', el.title);
+        el.firstChild.textContent = app.length > 9 ? app.slice(0, 8) + '…' : app; el.lastChild.textContent = x[2].length > 12 ? x[2].slice(0, 11) + '…' : x[2]; el.setAttribute('aria-label', el.textContent + ', ' + el.title);
         if (el.parentNode !== box) box.appendChild(el); else if (el !== box.children[list.indexOf(x)]) box.insertBefore(el, box.children[list.indexOf(x)] || null);
       });
     });

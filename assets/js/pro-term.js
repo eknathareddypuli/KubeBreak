@@ -252,7 +252,7 @@
     var r = R(); if (!r) return; var bar = document.querySelector('.lr-bar'); if (!bar || bar.querySelector('.pro-tools')) return;
     var learn = r.mode === 'learn' && !inExam(r), st = pStats(), tools = document.createElement('div'); tools.className = 'pro-tools';
     tools.innerHTML = (learn ? '<button type="button" class="btn-secondary" id="proTmBtn" title="Rewind the cluster to any earlier step">⏪ Time machine <span class="pro-badge" id="proTmCount">0</span></button>' : '') + (learn ? '<button type="button" class="btn-secondary" id="proPredBtn" aria-pressed="' + pOn() + '" title="Predict-the-output: ' + st.r + '/' + st.t + ' correct">🔮 Predict' + (pOn() ? ': on' : '') + '</button>' : '');
-    var anchor = $('lrDocsBtn'); bar.insertBefore(tools, anchor || null);
+    var anchor = bar.querySelector(':scope > #lrDocsBtn'); bar.insertBefore(tools, anchor || null);
     var tb = $('proTmBtn'); if (tb) { tb.onclick = openDrawer; $('proTmCount').textContent = String(Math.max(0, tmInit(r).snaps.length - 1)); }
     var pb = $('proPredBtn'); if (pb) pb.onclick = function () { ls('kl.p2', pOn() ? '0' : '1'); pb.setAttribute('aria-pressed', pOn()); pb.textContent = '🔮 Predict' + (pOn() ? ': on' : ''); KL.toast(pOn() ? 'Predict-the-output on: you will guess before state-changing commands.' : 'Predict-the-output off.'); };
     var right = document.querySelector('.lr-right'), term = $('lrTerm'); if (right && term && !right.querySelector('.pro-keys')) term.parentNode.insertBefore(keyBar(), term.nextSibling);

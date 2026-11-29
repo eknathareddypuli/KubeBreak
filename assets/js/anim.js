@@ -21,12 +21,12 @@
     var self = this; this.i = 0; this.steps = []; this.timer = null; this.speed = 1;
     host.innerHTML = '<div class="an-stage" id="anStage"></div><div class="an-cap" id="anCap" aria-live="polite"></div>' +
       '<div class="an-ctl"><button class="btn-secondary" id="anPrev" aria-label="Previous step">◀</button><button class="btn-primary" id="anPlay">▶ Play</button><button class="btn-secondary" id="anNext" aria-label="Next step">▶|</button><button class="btn-secondary" id="anRst">↺</button><label class="an-speed">speed <select id="anSpd"><option value="1.6">0.6×</option><option value="1" selected>1×</option><option value="0.5">2×</option></select></label><span class="an-step" id="anStep"></span></div><input type="range" class="an-scrub" id="anScrub" min="0" max="0" value="0" aria-label="Step scrubber"><div class="an-opts" id="anOpts"></div>';
-    this.stage = $('anStage'); this.cap = $('anCap'); this.optsEl = $('anOpts');
+    this.stage = $('anStage'); if (KL.morphStage) KL.morphStage(this.stage); this.cap = $('anCap'); this.optsEl = $('anOpts');
     $('anPrev').onclick = function () { self.go(self.i - 1); }; $('anNext').onclick = function () { self.pause(); self.go(self.i + 1); }; $('anRst').onclick = function () { self.pause(); self.go(0); };
     $('anScrub').oninput = function () { self.pause(); self.go(+this.value); }; $('anPlay').onclick = function () { if (self.timer) self.pause(); else self.play(); }; $('anSpd').onchange = function () { self.speed = +this.value; };
     this.opts = opts;
   }
-  Player.prototype.load = function (steps, render) { this.pause(); this.steps = steps; this.render = render; this.i = 0; this.go(0); };
+  Player.prototype.load = function (steps, render) { this.pause(); if (this.stage.__clear) this.stage.__clear(); this.steps = steps; this.render = render; this.i = 0; this.go(0); };
   Player.prototype.go = function (i) { if (i < 0) i = 0; if (i >= this.steps.length) { this.pause(); i = this.steps.length - 1; } this.i = i; var sc = $('anScrub'); if (sc) { sc.max = this.steps.length - 1; sc.value = i; sc.setAttribute('aria-valuetext', 'Step ' + (i + 1) + ' of ' + this.steps.length); } var s = this.steps[i]; this.render(this.stage, s, i); this.cap.innerHTML = '<b>' + (i + 1) + '.</b> ' + s.cap; $('anStep').textContent = (i + 1) + ' / ' + this.steps.length; };
   Player.prototype.play = function () { var self = this; if (this.i >= this.steps.length - 1) this.go(0); $('anPlay').textContent = '⏸ Pause'; this.timer = setInterval(function () { self.go(self.i + 1); }, 1700 * this.speed); };
   Player.prototype.pause = function () { if (this.timer) clearInterval(this.timer); this.timer = null; var b = $('anPlay'); if (b) b.textContent = '▶ Play'; };
@@ -89,7 +89,7 @@
   function npSteps() { var ok = !NP.on || NP.from === 'frontend'; return [{ cap: 'Pods in a namespace are <b>non-isolated</b> by default — any pod can reach any other.', st: 0 }, { cap: NP.on ? 'A NetworkPolicy selects <code>app=db</code> and allows ingress only from <code>role=frontend</code>. The CNI plugin enforces it.' : 'No NetworkPolicy exists. Toggle “Apply policy” below.', st: 1 }, { cap: '<b>' + NP.from + '</b> sends a request to <b>db</b>…', st: 2, send: true }, { cap: ok ? '✓ Allowed — the packet reaches db.' : '✗ Dropped — source does not match the policy. The client sees a timeout, not a refusal.', st: 3, send: true, res: ok }]; }
   function renderNP(st, s) {
     var h = '<svg class="an-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="14" y1="22" x2="78" y2="50"/><line x1="14" y1="78" x2="78" y2="50"/></svg>';
-    Object.keys(NPA).forEach(function (k) { var a = NPA[k]; h += '<div class="an-actor' + (k === 'db' && NP.on ? ' shield' : '') + (s.send && k === NP.from ? ' on' : '') + '" style="left:' + a[0] + '%;top:' + a[1] + '%">' + esc(a[2]).replace('\n', '<br><small>') + '</small></div>'; });
+    Object.keys(NPA).forEach(function (k) { var a = NPA[k]; h += '<div class="an-actor' + (k === 'db' && NP.on ? ' shield' : '') + (k === 'db' && s.st === 3 ? (s.res ? ' got-ok' : ' got-bad') : '') + (s.send && k === NP.from ? ' on' : '') + '" style="left:' + a[0] + '%;top:' + a[1] + '%">' + esc(a[2]).replace('\n', '<br><small>') + '</small></div>'; });
     if (s.send) { var f = NPA[NP.from]; h += '<div class="an-pkt ' + (s.st === 3 ? (s.res ? 'ok' : 'bad') : '') + '" id="anPkt" style="left:' + f[0] + '%;top:' + f[1] + '%">' + (s.st === 3 && !s.res ? '✗' : '') + '</div>'; st.innerHTML = h; var p = $('anPkt'), to = s.st === 3 && !s.res ? [58, f[1] + (50 - f[1]) * .6] : [78, 50]; requestAnimationFrame(function () { requestAnimationFrame(function () { p.style.left = (s.st === 3 && !s.res ? 12 + (78 - 14) * .62 + 0 : to[0]) + '%'; p.style.top = (s.st === 3 && !s.res ? f[1] + (50 - f[1]) * .62 : to[1]) + '%'; }); }); return; }
     st.innerHTML = h;
   }
@@ -97,7 +97,7 @@
   // ───────── page ─────────
   var TABS = [['cp', '🧭 Control-plane flow'], ['life', '♻️ Pod lifecycle'], ['ru', '🔄 Rolling update'], ['np', '🛡️ NetworkPolicy']], player, tab = 'cp';
   // extra scenes built from the concept data in field-more.js (chips that light up per step)
-  var EXTRA = [['sched', '📅 Scheduler'], ['svcep', '🔌 Service endpoints'], ['rbac', '🔑 RBAC'], ['netpolpeer', '🧱 Policy peers'], ['stspart', '🐤 StatefulSet canary'], ['ndots', '🔎 DNS ndots'], ['probes', '💓 Probes'], ['quota', '📏 Quota']];
+  var EXTRA = [['sched', '📅 Scheduler'], ['svcep', '🔌 Service endpoints'], ['rbac', '🔑 RBAC'], ['netpolpeer', '🧱 Policy peers'], ['stspart', '🐤 StatefulSet canary'], ['ndots', '🔎 DNS ndots'], ['probes', '💓 Probes'], ['quota', '📏 Quota'], ['recon', '🔁 Reconcile loop'], ['selwire', '🏷️ Selector wires'], ['hops', '📡 Packet hops']];
   function conceptOf(id) { return (KL.concepts || []).filter(function (c) { return c.id === id; })[0]; }
   function renderChips(st, s) { st.innerHTML = '<div class="cp-items an-chips">' + s.items.map(function (x) { return '<div class="cp-it ' + (x.c || '') + '">' + String(x.l).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }) + '</div>'; }).join('') + '</div>'; }
   function opts(html) { $('anOpts').innerHTML = html; }
