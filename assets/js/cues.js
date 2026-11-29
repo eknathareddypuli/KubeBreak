@@ -30,11 +30,14 @@
   function cele() { return ls('kubedrill:celebrate') !== 'off'; }
   function wrapFx() { if (!KL.fx || !KL.fx.confetti || KL.fx.confetti._w) return; var o = KL.fx.confetti; KL.fx.confetti = function () { if (!cele() || off()) return; return o.apply(this, arguments); }; KL.fx.confetti._w = 1; }
   wrapFx(); window.addEventListener('DOMContentLoaded', wrapFx);
-  function addCele() {
-    var bar = document.querySelector('.lr-bar'); if (!bar || $('lrCele')) return; var b = document.createElement('button'); b.type = 'button'; b.id = 'lrCele'; b.className = 'btn-secondary';
-    function set() { b.setAttribute('aria-pressed', String(cele())); b.textContent = cele() ? '🎉 Celebrate: on' : '🎉 Celebrate: off'; b.title = 'Confetti when you pass a lab'; }
-    b.onclick = function () { ls('kubedrill:celebrate', cele() ? 'off' : 'on'); set(); }; set(); bar.appendChild(b);
+  function addCele() { /* the switch lives in Settings now; the lab toolbar is already crowded */ }
+  function settingsRow() {
+    var root = $('settingsRoot'); if (!root || $('setCele')) return; var acts = root.querySelector('.set-actions') || root.lastElementChild; if (!acts) return;
+    var row = document.createElement('label'); row.className = 'set-cele'; row.innerHTML = '<input type="checkbox" id="setCele"> 🎉 Confetti when I pass a lab';
+    var cb = row.querySelector('input'); cb.checked = cele(); cb.onchange = function () { ls('kubedrill:celebrate', cb.checked ? 'on' : 'off'); };
+    acts.parentNode.insertBefore(row, acts);
   }
+  new MutationObserver(settingsRow).observe(document.body, { childList: true, subtree: true });
 
   // ── 9. review dots: four steps (3, 7, 21, 60 days), filled as the lab is passed again ──
   window.addEventListener('kl:labdone', function (e) {

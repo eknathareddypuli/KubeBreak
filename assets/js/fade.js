@@ -35,14 +35,16 @@
     if (!r || r.mode !== 'learn' || !$('lrTasks') || !steps(r.lab).length) return;
     var lab = r.lab, lv = level(lab), st = steps(lab), el = document.createElement('div'); el.id = 'lfFade'; el.className = 'lf-worked lf-fadep'; el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'Worked example fading');
     function draw() {
-      lv = level(lab); var n = pos[lab.id] || 0, h = '<h4>🪜 Practice level: <b>' + NAMES[lv] + '</b> <span class="fd-seg" role="group" aria-label="Practice level">' + [1, 2, 3].map(function (i) { return '<button class="fd-b' + (i === lv ? ' on' : '') + '" data-l="' + i + '" aria-pressed="' + (i === lv) + '">' + i + ' ' + NAMES[i] + '</button>'; }).join('') + '</span></h4>';
+      lv = level(lab); var n = pos[lab.id] || 0, prev = el.querySelector('details'), phone = window.matchMedia && window.matchMedia('(max-width:760px)').matches,
+        isOpen = prev ? prev.open : (!phone && lv === 1 && !(n > 0)),
+        h = '<details' + (isOpen ? ' open' : '') + '><summary>🪜 Practice level: <b>' + NAMES[lv] + '</b> <span class="fd-hint">(' + (lv === 1 ? 'watch the path' : lv === 2 ? 'fill in the blanks' : 'no help') + ')</span></summary><div class="fd-seg" role="group" aria-label="Practice level">' + [1, 2, 3].map(function (i) { return '<button class="fd-b' + (i === lv ? ' on' : '') + '" data-l="' + i + '" aria-pressed="' + (i === lv) + '">' + i + ' ' + NAMES[i] + '</button>'; }).join('') + '</div>';
       if (lv === 1) {
         h += '<p class="fd-s">Watch the reference path run, one step at a time. A watched pass is not counted as a clean pass.</p>' + st.slice(0, n).map(function (c) { return '<div class="lf-step done">✓ ' + esc(why(c)) + '<br><code>$ ' + esc(c.split('\n')[0]) + (/\n/.test(c) ? ' …' : '') + '</code></div>'; }).join('');
         h += n < st.length ? '<div class="lf-step"><b>Next:</b> ' + esc(why(st[n])) + '</div><button class="btn-secondary" id="fdNext">▶ Run step ' + (n + 1) + ' of ' + st.length + '</button>' : '<div class="lf-step"><b>That is the whole path.</b> Press Check, then try level 2.</div>';
       } else if (lv === 2) {
         h += '<p class="fd-s">The command shapes are below with the key part blanked. Type them yourself; reveal one only if you are stuck (revealing counts as using the solution).</p><ol class="fd-l">' + st.map(function (c, i) { return '<li>' + esc(why(c)) + '<br><code id="fdC' + i + '">' + esc(mask(c)).replace(/\n/g, '<br>') + '</code> <button class="fd-r" data-i="' + i + '">reveal</button></li>'; }).join('') + '</ol>';
       } else h += '<p class="fd-s">Solo: no scaffolding. Hints are still there if you need them. A clean pass here is the goal.</p>';
-      el.innerHTML = h;
+      el.innerHTML = h + '</details>';
       el.querySelectorAll('.fd-b').forEach(function (b) { b.onclick = function () { setLevel(lab, +b.dataset.l); draw(); }; });
       var nb = el.querySelector('#fdNext'); if (nb) nb.onclick = function () { var c = st[pos[lab.id] || 0]; pos[lab.id] = (pos[lab.id] || 0) + 1; r.solShown = true; r.fadeWatched = true; KL.runner.run(c); draw(); };
       el.querySelectorAll('.fd-r').forEach(function (b) { b.onclick = function () { var i = +b.dataset.i; r.solShown = true; var c = $('fdC' + i); if (c) c.innerHTML = esc(st[i]).replace(/\n/g, '<br>'); b.remove(); }; });

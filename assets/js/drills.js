@@ -5,7 +5,7 @@
   var KL = window.KL, Labs = KL.Labs, DR = KL.drills, $ = function (id) { return document.getElementById(id); };
   var KEY = 'kubedrill:drills', S = { tab: 'cmd', cat: 'All', n: 5, run: null, result: null }, timer = null;
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function md(s) { return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>'); }
+  function md(s) { return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').split(/(<code>[\s\S]*?<\/code>)/).map(function (p) { return p.indexOf('<code>') === 0 ? p : p.replace(/\*\*([^*\n]+?)\*\*/g, '<b>$1</b>'); }).join(''); }
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
   function save(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) { /* ignore */ } }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }

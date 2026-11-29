@@ -169,7 +169,7 @@
     var b = document.createElement('button'); b.id = 'lrBlast'; b.type = 'button'; b.className = 'btn-secondary br-tog'; b.title = 'Preview what a risky command would change before it runs (Learn mode)';
     function paint() { b.textContent = 'Preview: ' + (ls('kl.blast') === 'off' ? 'off' : 'on'); b.setAttribute('aria-pressed', String(ls('kl.blast') !== 'off')); }
     b.onclick = function () { ls('kl.blast', ls('kl.blast') === 'off' ? 'on' : 'off'); paint(); closePop(); }; paint();
-    var t = $('lrTimer'); bar.insertBefore(b, t || null);
+    var t = bar.querySelector(':scope > #lrTimer'); bar.insertBefore(b, t || null);
   }
 
   // ───────── command log (for shadow expert + post-mortem) ─────────

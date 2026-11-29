@@ -211,7 +211,7 @@
       Promise.all(a.ids.map(function (id) { return KL.labRun(id); })).then(function (runs) {
         nav.innerHTML = (i0 > 0 ? '<a class="ex-np" href="#lab/' + a.ids[i0 - 1] + '" aria-label="Previous question">‹</a>' : '') + a.ids.map(function (id, i) { var tried = (runs[i].hist || []).length > 0; return '<a href="#lab/' + id + '" class="' + (i === i0 ? 'cur ' : '') + (tried ? 'tried ' : '') + (a.flags[id] ? 'flag' : '') + '" title="' + esc(Labs.byId[id].title) + '">' + (i + 1) + '</a>'; }).join('') + (i0 < a.ids.length - 1 ? '<a class="ex-np" href="#lab/' + a.ids[i0 + 1] + '" aria-label="Next question">›</a>' : '');
       });
-      bar.insertBefore(nav, $('lrTimer'));
+      bar.insertBefore(nav, bar.querySelector(':scope > #lrTimer'));
     }
     var t = $('lrTimer'), iv = setInterval(function () { if (!document.body.contains(t) || !S.active) return clearInterval(iv); t.textContent = '⏳ ' + fmt((a.end - Date.now()) / 1000); }, 1000);
   });

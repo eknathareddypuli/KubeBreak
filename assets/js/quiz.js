@@ -5,7 +5,7 @@
   var TRACK_OF = { Architecture: ['CKA'], Scheduling: ['CKA', 'CKAD'], Workloads: ['CKAD', 'CKA'], Networking: ['CKA'], Storage: ['CKA'], Troubleshooting: ['CKA'], Security: ['CKS', 'CKA'], CKS: ['CKS'], Helm: ['CKAD', 'CKA'], Observability: ['CKAD', 'CKA'] };
   var ALL = [], cur = null, session = null;
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function md(s) { return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>'); }
+  function md(s) { return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').split(/(<code>[\s\S]*?<\/code>)/).map(function (p) { return p.indexOf('<code>') === 0 ? p : p.replace(/\*\*([^*\n]+?)\*\*/g, '<b>$1</b>'); }).join(''); }
   function hash(s) { var h = 5381, i; for (i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
   function build() {
     var base = (typeof QUIZ_BANK !== 'undefined' ? QUIZ_BANK : []).map(function (q) { return Object.assign({ type: 'mcq' }, q); });

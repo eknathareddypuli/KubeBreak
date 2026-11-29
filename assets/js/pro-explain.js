@@ -210,7 +210,7 @@
   function install() {
     var r = R(); if (!r) return; var bar = document.querySelector('.lr-bar'); if (!bar) return;
     if (!learn(r)) { var ee = $('proExBtn'); if (ee) ee.remove(); return; }
-    if (!bar.querySelector('#proExBtn')) { var b = document.createElement('button'); b.type = 'button'; b.id = 'proExBtn'; b.className = 'btn-secondary'; b.title = 'Why is a pod Pending? Can A reach B?'; b.innerHTML = '🧭 Explain <span class="pro-badge" hidden>0</span>'; var t = bar.querySelector('.pro-tools'); if (t) t.appendChild(b); else bar.insertBefore(b, $('lrDocsBtn') || null); b.onclick = function () { openExplain(); }; }
+    if (!bar.querySelector('#proExBtn')) { var b = document.createElement('button'); b.type = 'button'; b.id = 'proExBtn'; b.className = 'btn-secondary'; b.title = 'Why is a pod Pending? Can A reach B?'; b.innerHTML = '🧭 Explain <span class="pro-badge" hidden>0</span>'; var t = bar.querySelector('.pro-tools'); if (t) t.appendChild(b); else bar.insertBefore(b, bar.querySelector(':scope > #lrDocsBtn') || null); b.onclick = function () { openExplain(); }; }
     buildPager(); badge();
   }
   window.addEventListener('kl:runner', function () { setTimeout(install, 30); });
