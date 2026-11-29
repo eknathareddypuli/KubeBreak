@@ -27,19 +27,19 @@ await run('kubectl patch pv pv-reports -p \'{"spec":{"persistentVolumeReclaimPol
 ok(await pg.evaluate(()=>KL.runner.cur().tm.snaps.length)===cnt0+1,'a changing command takes a snapshot; read-only ones do not');
 const pol=()=>pg.evaluate(()=>KL.runner.cur().sim.get('PersistentVolume','','pv-reports').spec.persistentVolumeReclaimPolicy);
 ok(await pol()==='Retain','patch applied');
-await pg.click('#proTmBtn');await pg.waitForSelector('#proTm .pro-steps li');
+await pg.evaluate(()=>document.getElementById('proTmBtn').click());await pg.waitForSelector('#proTm .pro-steps li');
 ok(await pg.locator('#proTm .pro-steps li').count()===cnt0+1,'timeline lists every step');
 await pg.click('#proTm .pro-steps li[data-i="0"]');ok((await pg.locator('.pro-diff').innerText()).includes('revert'),'diff preview says what would be reverted');
 await pg.click('#proTmGo');await pg.waitForTimeout(300);ok(await pol()==='Delete','rewind restores the old cluster state');
 ok(await pg.locator('#proTmFwd').count()===1,'return-to-where-I-was is offered');
 await pg.click('#proTmFwd');await pg.waitForTimeout(200);ok(await pol()==='Retain','return restores the later state');
 await pg.click('#proTmX');await pg.focus('#lrIn');await pg.press('#lrIn','Control+z');await pg.waitForTimeout(250);ok(await pol()==='Delete','Ctrl-Z undoes the last change');
-await pg.click('#proTmBtn');await pg.click('#proTm [data-tab="cmp"]');ok((await pg.locator('#proTm').innerText()).includes('Finish the lab'),'path comparison is locked until the lab is done');
+await pg.evaluate(()=>document.getElementById('proTmBtn').click());await pg.click('#proTm [data-tab="cmp"]');ok((await pg.locator('#proTm').innerText()).includes('Finish the lab'),'path comparison is locked until the lab is done');
 await pg.click('#proTmX');
 
 // ── scheduler explainer ──
 await open('s01-pending-cpu');
-await pg.click('#proExBtn');await pg.waitForSelector('#proSchedOut .pro-tab');
+await pg.evaluate(()=>document.getElementById('proExBtn').click());await pg.waitForSelector('#proSchedOut .pro-tab');
 const st=await pg.locator('#proSchedOut').innerText();
 ok(/Pending/.test(st)&&/0\/\d nodes are available/.test(st),'explains a Pending pod with the scheduler message');
 ok(await pg.locator('#proSchedOut .pro-tab td.no').count()>0&&await pg.locator('#proSchedOut .pro-funnel').count()===1,'shows failing filters and the funnel');
@@ -50,7 +50,7 @@ await pg.click('#proExX');
 // ── network tracer ──
 await open('s110-default-deny');
 await pg.evaluate(()=>{const r=KL.runner.cur();r.sim.exec(r.lab.solution[0]);r.sim.settle(20);KL.runner.refresh()});
-await pg.click('#proExBtn');await pg.click('#proEx [data-tab="net"]');await pg.waitForSelector('#proNetOut .pro-hops');
+await pg.evaluate(()=>document.getElementById('proExBtn').click());await pg.click('#proEx [data-tab="net"]');await pg.waitForSelector('#proNetOut .pro-hops');
 await pg.selectOption('#proNetFrom','zt/intruder');await pg.fill('#proNetTo','db:80');await pg.click('#proNetGo');await pg.waitForTimeout(300);
 let nt=await pg.locator('#proNetOut').innerText();ok(/Blocked at/.test(nt)&&/default-deny|Egress policy/.test(nt),'intruder is blocked and the policy is named');
 await pg.selectOption('#proNetFrom','zt/frontend');await pg.click('#proNetGo');await pg.waitForTimeout(300);
@@ -70,7 +70,7 @@ ok(/RESOLVED/.test(await pg.locator('.pager').innerText()),'alert resolves when 
 
 // ── predict the output ──
 await open('s107-rolling-strategy');
-await pg.click('#proPredBtn');
+await pg.evaluate(()=>document.getElementById('proPredBtn').click());
 await pg.fill('#lrIn','kubectl scale deployment api -n rolls --replicas=6');await pg.press('#lrIn','Enter');await pg.waitForTimeout(200);if(await pg.locator('.br-pop').count())await pg.press('#lrIn','Enter');await pg.waitForSelector('.pro-pq');
 ok(await pg.locator('.pro-pqo button').count()>=3,'asks how many pods will be Ready');
 await pg.click('.pro-pqo button >> nth=0');await pg.waitForTimeout(400);

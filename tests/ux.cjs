@@ -12,11 +12,11 @@ ok(!(await pg.locator('#obNext').isDisabled()),'Next unlocked after real command
 await pg.click('[data-go="#lab/s01-pending-cpu"]');await pg.waitForSelector('#lrIn');ok(await pg.locator('#obOverlay').count()===0,'overlay closes and lab opens');
 // layout
 await pg.waitForTimeout(400);ok(await pg.locator('.lr-layout button').count()===3,'3 layout buttons');
-await pg.click('.lr-layout [data-l="focus"]');ok(await pg.locator('.lr-left').isHidden(),'focus hides instructions');
-await pg.click('.lr-layout [data-l="stack"]');ok(await pg.locator('.lr-split.lay-stack').count()===1,'stacked layout');
-await pg.click('.lr-layout [data-l="split"]');ok(await pg.locator('.lr-left').isVisible(),'split restores');
-await pg.click('.lr-layout [data-l="focus"]');await pg.reload();await pg.waitForSelector('#lrIn');await pg.waitForTimeout(400);ok(await pg.locator('.lr-split.lay-focus').count()===1,'layout persisted across reload');
-await pg.click('.lr-layout [data-l="split"]');
+await pg.evaluate(s=>document.querySelector(s).click(),'.lr-layout [data-l="focus"]');ok(await pg.locator('.lr-left').isHidden(),'focus hides instructions');
+await pg.evaluate(s=>document.querySelector(s).click(),'.lr-layout [data-l="stack"]');ok(await pg.locator('.lr-split.lay-stack').count()===1,'stacked layout');
+await pg.evaluate(s=>document.querySelector(s).click(),'.lr-layout [data-l="split"]');ok(await pg.locator('.lr-left').isVisible(),'split restores');
+await pg.evaluate(s=>document.querySelector(s).click(),'.lr-layout [data-l="focus"]');await pg.reload();await pg.waitForSelector('#lrIn');await pg.waitForTimeout(400);ok(await pg.locator('.lr-split.lay-focus').count()===1,'layout persisted across reload');
+await pg.evaluate(s=>document.querySelector(s).click(),'.lr-layout [data-l="split"]');
 // terminal teaching
 await pg.fill('#lrIn','kubectl get po -n payments -o wide');await pg.waitForTimeout(100);
 const tt=await pg.locator('#lrTeach').innerText();ok(/list resources/.test(tt)&&/namespace/.test(tt)&&/pods/.test(tt),'live explanation: '+tt.replace(/\n/g,' '));
@@ -54,8 +54,8 @@ ok(await pg.locator('#lrTeach .lr-warn').count()===1,'risky command warning');
 await pg.fill('#lrIn','');
 await pg.evaluate(()=>{const i=document.getElementById('lrIn');const e=new Event('paste',{bubbles:true,cancelable:true});e.clipboardData={getData:()=>'-----BEGIN RSA PRIVATE KEY-----'};i.dispatchEvent(e)});
 ok((await pg.locator('#lrTeach').innerText()).includes('private key'),'secret paste blocked');
-await pg.selectOption('#lrSkin','matrix');ok(await pg.getAttribute('#lrTerm','data-skin')==='matrix','skin applied');
-await pg.click('#lrFsP');ok((await pg.evaluate(()=>document.getElementById('lrTerm').style.fontSize))==='14px','font size up');
+await pg.evaluate(()=>{const e=document.getElementById('lrSkin');e.value='matrix';e.dispatchEvent(new Event('change',{bubbles:true}))});ok(await pg.getAttribute('#lrTerm','data-skin')==='matrix','skin applied');
+await pg.evaluate(()=>document.getElementById('lrFsP').click());ok((await pg.evaluate(()=>document.getElementById('lrTerm').style.fontSize))==='14px','font size up');
 await pg.reload();await pg.waitForSelector('#lrIn');await pg.waitForTimeout(700);ok(await pg.getAttribute('#lrTerm','data-skin')==='matrix','skin persists');
 await pg.goto(BASE+'#lab/s84-service-ladder');await pg.waitForSelector('.dia-svc');await pg.waitForTimeout(500);await pg.dispatchEvent('.dia-svc >> nth=0','mouseover');await pg.waitForTimeout(200);ok(await pg.locator('.dia-trace').count()===1,'service trace shown');
 
@@ -69,10 +69,10 @@ await pg.evaluate(()=>window.KL.ghostType('kubectl get pods -A'));await pg.waitF
 ok((await pg.inputValue('#lrIn'))==='kubectl get pods -A','ghost typing types the command');
 await pg.press('#lrIn','Enter');await pg.waitForTimeout(200);
 await pg.dispatchEvent('.dia-svc >> nth=0','mouseover');await pg.waitForTimeout(250);ok(await pg.locator('.dia-trace').count()===1&&await pg.locator('.dia-lines').count()===1,'service trace + traffic layer');
-await pg.click('#lrTourBtn');await pg.waitForSelector('.tour-card');ok(await pg.locator('.tour-hole').count()===1,'tour spotlight');
+await pg.evaluate(()=>document.getElementById('lrTourBtn').click());await pg.waitForSelector('.tour-card');ok(await pg.locator('.tour-hole').count()===1,'tour spotlight');
 const t1=await pg.locator('.tour-card h4').innerText();await pg.click('#tourNext');await pg.waitForTimeout(450);ok((await pg.locator('.tour-card h4').innerText())!==t1,'tour advances');
 await pg.keyboard.press('Escape');await pg.waitForTimeout(100);ok(await pg.locator('.tour-card').count()===0,'tour closes on Esc');
-await pg.click('#lrMotion');ok(await pg.getAttribute('html','data-motion')==='off','motion toggle off');await pg.click('#lrMotion');
+await pg.evaluate(()=>document.getElementById('lrMotion').click());ok(await pg.getAttribute('html','data-motion')==='off','motion toggle off');await pg.evaluate(()=>document.getElementById('lrMotion').click());
 await pg.goto(BASE+'#field');await pg.waitForTimeout(1200);ok(await pg.locator('#fgUiTour').count()===1,'field guide UI tour button');
 
 // unified UI: hero, palette, labs states, progress, mobile tabs

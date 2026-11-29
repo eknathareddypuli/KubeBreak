@@ -225,3 +225,17 @@ KubeDrill is independent: it is not affiliated with, endorsed by or sponsored by
 - Simulator fixes found on the way: `kubectl create -f` and `apply -f` now keep going after one object fails, `kubectl get all,cm` includes the extra kinds.
 - Tests: `tests/progress-diff.cjs`, `tests/fade-flow.cjs`, `tests/cues-fade.cjs`.
 - Not done: comparison against a real cluster, real-phone throttle test, full accessibility audit, Trainers tabs for incident replays, command ladders and security reading drills, and a check of every older animation by eye.
+
+## Lab screen layout (`assets/js/lab-chrome.js`)
+Five visible controls on the lab toolbar (mode, Tools, Docs, Reset, Check; on a phone the bar is mode, Tools and Check). Tour, Motion, Preview, Time machine, Predict, Explain, layout and terminal skin are in the Tools panel (Esc closes it). A "Step n of N" strip sits above the tasks. Badges, the click-a-command tip and the simulator note fold into "About this lab". The caution box is collapsed by default. On phones the terminal has a key row (Tab, arrows, Ctrl-C and the symbols phone keyboards hide), the lab toolbar no longer covers the Tasks/Terminal/Cluster tabs, and buttons are at least 44px tall. Test: `tests/lab-chrome.cjs`.
+
+## Accessibility pass
+`node tests/a11y.cjs` runs axe-core (WCAG 2 A/AA) on home, labs, a lab, settings and learn, in dark and light, desktop and phone. Result: no violations. Fixes: `--text3` raised for contrast, active-state buttons darkened, hero tag/subtitle contrast, visible link underlines, accessible names matching visible text. Not covered by axe: screen-reader walkthroughs, real keyboard-only sessions, real devices.
+
+## Motion pass 2
+- **Audit of existing scenes** (screenshots of all 12 Visualize scenes at start/middle/end): the packet dot covered node labels (CP flow, NetworkPolicy); every step redrew the stage, so the CSS transitions on pods, chips, nodes and quota bars never ran; chip scenes did not animate at all. Fix: stage patching (`KL.morphStage`) keeps DOM nodes between steps, entering nodes pop in, leaving nodes fade out; packets travel under labels and the destination shows a ✓/✗ badge.
+- **New scenes:** 🔁 Reconcile loop, 🏷️ Selector wires (typo label = broken wire), 📡 Packet hops (curl path and where it stops).
+- **Terminal:** output lines settle in (stagger capped at ~360 ms), next-step strip slides on change, failing tasks nudge once after a failed check, caret blinks only while the line is empty.
+- **Progress:** streak ring drawn once per day on a finished daily card, bars grow when scrolled into view, Practice-level badge pulses on a level-up.
+- **Navigation:** panels open with a short height/fade (`details::details-content`, tools panel `@starting-style`); browsers without support just snap.
+- Everything is inert under `data-motion=off` / `prefers-reduced-motion`. Tests: `tests/motion2.cjs`, `tests/throttle-scenes.cjs`.

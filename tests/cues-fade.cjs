@@ -8,7 +8,7 @@ const id='s239-add-context-then-work';
 await pg.goto(BASE+'#lab/'+id);await pg.waitForSelector('#lrIn');await T(1600);
 // fading: level 1 watch
 ok(await pg.locator('#lfFade').count()===1,'fading panel on a lab with no hand-made worked example');
-ok(/Watch/.test(await pg.locator('#lfFade h4').innerText()),'new lab starts at level 1 (Watch)');
+ok(/Watch/.test(await pg.locator('#lfFade summary').innerText()),'new lab starts at level 1 (Watch)');
 await pg.click('#fdNext');await T(500);ok(/config get-contexts/.test(await pg.locator('#lfFade').innerText()),'step 1 ran and is listed');
 ok((await pg.locator('#lrOut').innerText()).includes('CURRENT'),'the reference command really ran in the terminal');
 // level 2 masks
@@ -22,9 +22,9 @@ await pg.click('#lrCheck');await T(1200);const st=await pg.evaluate(()=>({s:docu
 ok(st.s==='bad'&&/still failing/.test(st.t),'check button shows a failed state with text: '+st.t);
 await T(2000);ok(await pg.evaluate(()=>document.getElementById('lrCheck').dataset.st==='')&&!/still failing/.test(await pg.locator('#lrCheck').innerText()),'check button returns to normal');
 // celebrate toggle
-ok(await pg.locator('#lrCele').count()===1,'celebration switch present');
-await pg.click('#lrCele');ok(await pg.evaluate(()=>localStorage.getItem('kubedrill:celebrate')==='off'),'celebration can be switched off and is remembered');
-await pg.click('#lrCele');
+await pg.goto('about:blank');await pg.goto(BASE+'#settings');await T(700);ok(await pg.locator('#setCele').count()===1,'celebration switch is in Settings');
+await pg.uncheck('#setCele');ok(await pg.evaluate(()=>localStorage.getItem('kubedrill:celebrate')==='off'),'celebration can be switched off and is remembered');
+await pg.check('#setCele');
 // flowchart link: a lab that is a leaf of a flow
 await pg.goto(BASE+'#lab/s229-pending-three-causes');await pg.waitForSelector('#lrIn');await T(1500);
 ok(await pg.locator('#lfFlow a').count()>=1,'flowchart link shown on S229');

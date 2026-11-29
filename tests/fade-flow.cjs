@@ -15,6 +15,7 @@ const dtxt=await pg.locator('#lrDiff').innerText();ok(/Deployment\/api/.test(dtx
 // help keeps the level
 await pg.evaluate(i=>KL.fadeLevel.set(KL.Labs.byId[i],2),id);
 await pg.goto(BASE+'#lab/'+id);await pg.waitForSelector('#lrIn');await T(1500);
+await pg.evaluate(()=>{const d=document.querySelector('#lfFade details');if(d)d.open=true});await T(200);
 await pg.click('.fd-r >> nth=0');
 const sol=await pg.evaluate(i=>KL.Labs.byId[i].solution,id);for(const c of sol)await run(c);await T(1500);await pg.click('#lrCheck');await T(2000);
 ok(await pg.evaluate(i=>KL.fadeLevel.level(KL.Labs.byId[i]),id)===2,'passing after a reveal keeps the level');

@@ -24,7 +24,7 @@
   --bg:#090E1A;--bg2:#0D1525;--bg3:#111d35;--surface:#0f1d35;--surface2:#152240;
   --border:#1e3358;--border2:#254070;--accent:#3B82F6;--accent2:#60A5FA;--accent3:#93C5FD;
   --green:#22D3A5;--green2:#10B981;--yellow:#FBBF24;--red:#F87171;--purple:#A78BFA;
-  --text:#E2EAF8;--text2:#94A8C9;--text3:#5A729A;
+  --text:#E2EAF8;--text2:#94A8C9;--text3:#8AA0C4;
   --mono:'JetBrains Mono',monospace;--display:'Syne',sans-serif;--body:'Inter',sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -259,7 +259,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:2.
 .footer-links a{font-family:var(--mono);font-size:11px;color:var(--text3);text-decoration:none;transition:color 0.2s;}
 .footer-links a:hover{color:var(--accent2);}
 .footer-copy{font-family:var(--mono);font-size:10px;color:var(--text3);}
-.footer-copy a{color:var(--accent2);text-decoration:none;}
+.footer-copy a{color:var(--accent2);text-decoration:underline;}
 
 /* ── ENCYCLOPEDIA ── */
 .enc-search-wrap{position:relative;margin-bottom:1.5rem;}
@@ -333,7 +333,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:2.
 <!-- NAV -->
 <a class="skip-link" href="#main">Skip to content</a>
 <nav aria-label="Primary">
-  <a class="nav-logo" href="#home" aria-label="KubeDrill home">
+  <a class="nav-logo" href="#home">
     <div class="nav-logo-icon" aria-hidden="true">K8</div>
     <span class="nav-logo-text">Kube<span>Drill</span></span>
   </a>
@@ -361,7 +361,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:2.
       </ul></li>
   </ul>
   <div class="nav-right">
-    <button class="nav-icon-btn" id="paletteBtn" aria-label="Search (Ctrl+K)" title="Search · Ctrl+K">⌕ <kbd>Ctrl K</kbd></button>
+    <button class="nav-icon-btn" id="paletteBtn" aria-label="Ctrl K: search" title="Search · Ctrl+K">⌕ <kbd>Ctrl K</kbd></button>
     <button class="nav-icon-btn" id="setBtn" aria-label="Settings and privacy" title="Settings and privacy" onclick="showPage('settings')">⚙</button>
     <button class="nav-icon-btn" id="themeBtn" aria-label="Toggle light/dark theme" title="Toggle theme">◐</button>
     <button class="hamburger" onclick="toggleNav()" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
@@ -3861,6 +3861,8 @@ renderEnc();
 <script src="assets/js/cmd-diff.js"></script>
 <script src="assets/js/fade.js"></script>
 <script src="assets/js/cues.js"></script>
+<script src="assets/js/lab-chrome.js"></script>
+<script src="assets/js/motion2.js"></script>
 <script src="assets/js/trainers.js"></script>
 <script src="assets/js/ui2.js"></script>
 <script src="assets/js/ui3.js"></script>

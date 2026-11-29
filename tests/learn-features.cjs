@@ -40,7 +40,7 @@ ok(await pg.locator('#lfRevisit').count()===1&&(await pg.locator('#lfRevisit').i
 
 // predict, then run
 await open('s142-worked-configmap');
-await pg.check('#lfPredT');
+await pg.evaluate(()=>{const c=document.getElementById('lfPredT');if(!c.checked)c.click()});
 await pg.fill('#lrIn','kubectl create configmap mine-cfg --from-literal=mode=live -n we-cfg');await pg.press('#lrIn','Enter');await pg.waitForTimeout(300);
 ok(await pg.locator('#lfPredTx').count()===1,'change command asks for a prediction first');
 ok(!(await pg.locator('#lrOut').innerText()).includes('configmap/mine-cfg created'),'command has not run yet');
@@ -55,7 +55,7 @@ ok(await pg.locator('#lfPredTx').count()===0,'read-only commands are not interru
 await open('s147-gateway-canary');
 ok(await pg.locator('#lfSrc a').count()>=2,'lab shows official docs links');
 ok((await pg.locator('#lfSrc a').evaluateAll(a=>a.every(x=>x.href.startsWith('https://')&&x.rel.includes('noopener')))),'links are https and noopener');
-await pg.click('#lfSrc summary');ok((await pg.locator('#lfSrc').innerText()).includes('does not copy'),'credit line is present');
+await pg.click('#lfSrc summary');await pg.waitForTimeout(300);ok((await pg.locator('#lfSrc').innerText()).includes('does not copy'),'credit line is present');
 
 // readiness range
 await pg.goto(BASE+'#coverage');await pg.waitForSelector('.cov-tab');
