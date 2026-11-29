@@ -33,7 +33,7 @@
 .lr-mtabs{display:none}
 @media (max-width:760px){
  .lr-mtabs{display:flex;gap:6px;padding:8px 0;position:sticky;top:0;z-index:5;background:var(--bg)}
- .lr-mtabs button{flex:1;padding:9px 6px;border-radius:9px;border:1px solid var(--border);background:var(--surface);color:var(--text2);font-weight:600;font-size:13px;min-height:40px}
+ .lr-mtabs button{flex:1;padding:9px 6px;border-radius:9px;border:1px solid var(--border);background:var(--surface);color:var(--text2);font-weight:600;font-size:13px;min-height:44px}
  .lr-mtabs button[aria-selected=true]{background:rgba(56,189,248,.18);border-color:var(--accent2);color:var(--text)}
  .lr-split[data-mtab=tasks] .lr-right,.lr-split[data-mtab=term] .lr-left,.lr-split[data-mtab=term] .lr-state,.lr-split[data-mtab=dia] .lr-left,.lr-split[data-mtab=dia] .lr-term{display:none}
  .lr-split{display:block}
