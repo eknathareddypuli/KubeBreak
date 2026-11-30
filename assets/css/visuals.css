@@ -266,3 +266,9 @@ html[data-motion=off] details::details-content,html[data-motion=off] .lr-tools-p
 .an-actor.got-ok::after,.an-actor.got-bad::after{position:absolute;right:-9px;top:-10px;width:20px;height:20px;border-radius:50%;color:#fff;font-size:12px;line-height:20px;text-align:center}
 .an-actor.got-ok::after{content:'✓';background:#16a34a}.an-actor.got-bad::after{content:'✗';background:#dc2626}
 @keyframes got-pop{from{scale:0}}html:not([data-motion=off]) .an-actor.got-ok::after,html:not([data-motion=off]) .an-actor.got-bad::after{animation:got-pop .25s ease-out .9s both}
+/* global error banner (guard.js) */
+#klErr{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;max-width:min(560px,calc(100vw - 24px));display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 14px;border-radius:12px;background:#451a03;color:#fef3c7;border:1px solid #b45309;box-shadow:0 8px 28px rgba(0,0,0,.4);font-size:14px;line-height:1.4}
+#klErr a{color:#fde68a}#klErr button{min-height:36px;padding:0 14px;border-radius:8px;border:1px solid #fbbf24;background:#fbbf24;color:#451a03;font-weight:600;cursor:pointer}#klErr #klErrX{background:transparent;color:#fef3c7;border-color:#b45309;padding:0 10px}
+[data-theme=light] .gate .fakebtn{color:#7f1d1d}
+.section-desc a,.footer-legal a{color:var(--accent2);text-decoration:underline}
+.paths-note{margin-top:6px;font-size:.95rem;color:var(--text2)}.paths-note code{font-size:.9em}
