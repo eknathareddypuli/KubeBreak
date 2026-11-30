@@ -51,7 +51,7 @@
     var d = store.data(), done = labsList().filter(function (l) { return store.labDone(l.id); }).length, kb = Math.max(1, Math.round(store.exportJSON().length / 1024));
     var skins = [['default', 'Default'], ['matrix', 'Green phosphor'], ['amber', 'Amber'], ['solar', 'Solarized dark'], ['paper', 'Paper (light)'], ['contrast', 'High contrast']];
     root.innerHTML =
-      '<div class="section-header"><div class="section-tag">Settings and privacy</div><h2 class="section-title">Your preferences, your data</h2><p class="section-desc">Everything here is stored in this browser only. There is no account and nothing is uploaded.</p></div>' +
+      '<div class="section-header"><div class="section-tag">Settings and privacy</div><h2 class="section-title">Your preferences, your data</h2><p class="section-desc">Everything here is stored in this browser only. There is no account and nothing is uploaded. <a href="privacy.html">Read the full privacy page</a>. <a href="privacy.html">Read the full privacy policy</a>.</p></div>' +
       '<div class="set-grid">' +
       '<div class="u3-card"><div class="u3-eyebrow">Look and feel</div>' +
       '<div class="set-row"><div><b>Theme</b><small>System follows your device.</small></div>' + seg('setTheme', [['dark', 'Dark'], ['light', 'Light'], ['system', 'System']], theme) + '</div>' +
