@@ -121,7 +121,7 @@
     return KL.sessions.load('lab:' + id).then(function (d) { try { runs[id] = d ? restoreRun(lab, d) : newRun(lab); } catch (e) { runs[id] = newRun(lab); } return runs[id]; });
   }
   function openRunner(id) {
-    if (!Labs.byId[id]) { location.hash = 'labs'; return; }
+    if (!Labs.byId[id]) { if (KL.notFound) KL.notFound('lab', id); else location.hash = 'labs'; return; }
     getRun(id).then(function (r) { if (location.hash.indexOf('#lab/' + id) !== 0) return; if (globalExam(r.lab) && KL.exam.active.env && r.mode !== 'real') { r.mode = 'real'; r.ctxName = ''; } ensureTerm(r); cur = r; renderRunner(); startTicker(); });
   }
   KL.openLab = function (id) { location.hash = 'lab/' + id; };
