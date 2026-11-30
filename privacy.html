@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark light">
+<title>Privacy · KubeDrill</title>
+<meta name="description" content="KubeDrill privacy: no accounts, no cookies, no analytics, no ads. Your progress stays in your browser.">
+<style>
+:root{--bg:#090E1A;--card:#0f1d35;--text:#E6EDF8;--mut:#9fb2d3;--line:#22345a;--acc:#60a5fa}
+@media (prefers-color-scheme:light){:root{--bg:#f6f8fc;--card:#fff;--text:#14213d;--mut:#44557a;--line:#d5deee;--acc:#1d4ed8}}
+:root[data-theme=dark]{--bg:#090E1A;--card:#0f1d35;--text:#E6EDF8;--mut:#9fb2d3;--line:#22345a;--acc:#60a5fa}
+:root[data-theme=light]{--bg:#f6f8fc;--card:#fff;--text:#14213d;--mut:#44557a;--line:#d5deee;--acc:#1d4ed8}
+*{box-sizing:border-box}p,h1{overflow-wrap:anywhere}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 18px 64px}a{color:var(--acc)}
+.logo{font-weight:700;font-size:1.2rem;text-decoration:none;color:var(--text)}.logo b{color:var(--acc)}
+h1{font-size:2rem;line-height:1.2;margin:28px 0 6px}h2{font-size:1.15rem;margin:30px 0 6px}p,li{color:var(--text)}.mut{color:var(--mut)}
+ul{padding-left:1.2rem}code{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:.88em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:18px 0}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btns a{display:inline-block;min-height:44px;line-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);text-decoration:none;font-weight:600}.btns a.p{background:#2563eb;color:#fff;border-color:#2563eb}
+</style>
+<script>try{var t=localStorage.getItem("kubedrill:theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body><main>
+<a class="logo" href="/"><b>Kube</b>Drill</a>
+<h1>Privacy</h1>
+<p class="mut">Last updated 30 November 2026</p>
+<div class="card"><b>Short version:</b> KubeDrill collects nothing. There is no account, no cookie, no analytics, no advertising and no tracking. Everything you do stays in your own browser.</div>
+
+<h2>What the site does not do</h2>
+<ul><li>No sign-up, login or profile.</li><li>No cookies.</li><li>No analytics, tag managers, heatmaps or session recording.</li><li>No ads or ad networks.</li><li>No outside requests while you use it: no third-party fonts, scripts or APIs. A Content-Security-Policy in the page blocks connections to any other site.</li><li>The kubectl simulator runs fully in your browser. Commands you type are never sent anywhere.</li></ul>
+
+<h2>What is stored on your device</h2>
+<p>To remember your progress and settings, KubeDrill uses your browser's own storage. This data never leaves your device and the author cannot see it.</p>
+<ul>
+<li><b>localStorage</b> (keys starting <code>kubedrill:</code> or <code>kl.</code>): labs you fixed, streak, practice level, theme, motion and layout choices, quiz and drill results, timed-exam state and your own notes.</li>
+<li><b>sessionStorage</b>: a few short-lived display flags, cleared when you close the tab.</li>
+<li><b>Service-worker cache</b>: a copy of the site's own files so it works offline. It contains the app only, not your data.</li>
+</ul>
+<p>To remove all of it, clear this site's data in your browser settings, or use <i>Settings</i> in the app. After that the site behaves as if you had never visited.</p>
+
+<h2>Backups</h2>
+<p>"Export progress" saves a JSON file to your own device. "Restore" reads a file you choose from your device. Nothing is uploaded either way. Restore accepts only files in the KubeDrill backup format. Treat backup files like any personal file; they contain your progress and notes.</p>
+
+<h2>Hosting and links</h2>
+<p>The site is served as static files by GitHub Pages. Like any web host, the host may keep standard server logs (for example IP address and time of request) under its own policy; KubeDrill has no access to them and adds no tracking of its own. Links to other sites (documentation, the author's pages) leave KubeDrill; those sites have their own policies. The footer links open with <code>rel="noopener"</code> and the page sends no referrer.</p>
+
+<h2>Children</h2>
+<p>KubeDrill collects no personal data from anyone, including children.</p>
+
+<h2>Changes</h2>
+<p>If this changes, this page will be updated with a new date. The no-tracking, no-ads, offline-first design is a standing commitment of the project.</p>
+
+<h2>Contact</h2>
+<p>Questions about privacy: message the author, Eknatha Reddy Puli, on <a href="https://www.linkedin.com/in/eknathareddypuli" target="_blank" rel="noopener noreferrer">LinkedIn</a>. Bugs and requests: <a href="https://github.com/eknatha/KubeLab/issues" target="_blank" rel="noopener noreferrer">GitHub issues</a>.</p>
+<div class="btns"><a class="p" href="/">Back to KubeDrill</a><a href="/#settings">Settings</a></div>
+</main></body></html>

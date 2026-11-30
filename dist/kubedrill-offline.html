@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <title>KubeDrill — Free Offline Kubernetes Practice Lab · CKA CKAD CKS</title>
 <meta name="description" content="Free, offline-first Kubernetes practice lab: in-browser kubectl simulator with auto-checked labs, CKA/CKAD/CKS-style timed practice, 300+ quiz questions, error encyclopedia and 9 offline tools. No signup. No ads.">
 <meta name="theme-color" content="#090E1A">
@@ -1575,13 +1577,55 @@ html[data-motion=off] details::details-content,html[data-motion=off] .lr-tools-p
 .an-actor.got-ok::after,.an-actor.got-bad::after{position:absolute;right:-9px;top:-10px;width:20px;height:20px;border-radius:50%;color:#fff;font-size:12px;line-height:20px;text-align:center}
 .an-actor.got-ok::after{content:'✓';background:#16a34a}.an-actor.got-bad::after{content:'✗';background:#dc2626}
 @keyframes got-pop{from{scale:0}}html:not([data-motion=off]) .an-actor.got-ok::after,html:not([data-motion=off]) .an-actor.got-bad::after{animation:got-pop .25s ease-out .9s both}
+/* global error banner (guard.js) */
+#klErr{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;max-width:min(560px,calc(100vw - 24px));display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 14px;border-radius:12px;background:#451a03;color:#fef3c7;border:1px solid #b45309;box-shadow:0 8px 28px rgba(0,0,0,.4);font-size:14px;line-height:1.4}
+#klErr a{color:#fde68a}#klErr button{min-height:36px;padding:0 14px;border-radius:8px;border:1px solid #fbbf24;background:#fbbf24;color:#451a03;font-weight:600;cursor:pointer}#klErr #klErrX{background:transparent;color:#fef3c7;border-color:#b45309;padding:0 10px}
+[data-theme=light] .gate .fakebtn{color:#7f1d1d}
+.section-desc a,.footer-legal a{color:var(--accent2);text-decoration:underline}
+.paths-note{margin-top:6px;font-size:.95rem;color:var(--text2)}.paths-note code{font-size:.9em}
 </style>
 </head>
 <body data-build="offline-single-file">
 <div id="main" tabindex="-1"></div>
 
 <!-- NAV -->
+<noscript><div style="padding:14px 18px;background:#fef3c7;color:#451a03;font:15px/1.5 system-ui,sans-serif;text-align:center">KubeDrill needs JavaScript: the labs and the kubectl simulator run entirely in your browser. Nothing is uploaded and nothing is tracked. Please enable JavaScript and reload.</div></noscript>
 <a class="skip-link" href="#main">Skip to content</a>
+<script>/* assets/js/guard.js */
+/* Guard: in-app "not found" screen, a calm global error banner, and nothing else. No network, no logging, no storage writes. */
+(function () {
+  'use strict';
+  var KL = window.KL = window.KL || {};
+  function $(i) { return document.getElementById(i); }
+  function txt(el, s) { el.textContent = s; }
+
+  // ── not found (bad route or unknown lab id) ──
+  KL.notFound = function (kind, what) {
+    var h = $('nfTitle'), m = $('nfMsg'), l = $('nfLinks'); if (!h || !m) return;
+    var q = String(what || '').slice(0, 60);
+    if (kind === 'lab') { txt(h, 'Lab not found'); txt(m, q ? 'There is no lab called "' + q + '". It may have been renamed, or the link has a typo.' : 'That link does not point to a lab.'); }
+    else { txt(h, 'Page not found'); txt(m, q ? 'There is no page called "' + q + '".' : 'That link does not point to a page.'); }
+    if (l) l.hidden = false;
+    document.querySelectorAll('.page').forEach(function (p) { p.classList.remove('active'); });
+    var pg = $('page-notfound'); if (pg) { pg.classList.add('active'); window.scrollTo(0, 0); var t = $('nfTitle'); if (t) { t.setAttribute('tabindex', '-1'); try { t.focus({ preventScroll: true }); } catch (e) { /* ignore */ } } }
+    window.dispatchEvent(new CustomEvent('kl:page', { detail: { name: 'notfound' } }));
+  };
+
+  // ── global error banner: shown once per page load, never for harmless browser noise ──
+  var shown = false, NOISE = /ResizeObserver|^Script error\.?$|Non-Error promise rejection|AbortError/i;
+  function banner(msg) {
+    if (shown || NOISE.test(String(msg || ''))) return; shown = true;
+    var b = document.createElement('div'); b.id = 'klErr'; b.setAttribute('role', 'alert');
+    b.innerHTML = '<span>Something went wrong in this view. Your progress is saved in this browser.</span> <button type="button" id="klErrReload">Reload</button> <a href="https://github.com/eknatha/KubeLab/issues" target="_blank" rel="noopener noreferrer">Report it</a> <button type="button" id="klErrX" aria-label="Dismiss">✕</button>';
+    document.body.appendChild(b);
+    $('klErrReload').onclick = function () { location.reload(); }; $('klErrX').onclick = function () { b.remove(); };
+  }
+  window.addEventListener('error', function (e) { banner(e && e.message); });
+  window.addEventListener('unhandledrejection', function (e) { banner(e && e.reason && (e.reason.message || String(e.reason))); });
+  KL.showError = banner;
+})();
+
+</script>
 <nav aria-label="Primary">
   <a class="nav-logo" href="#home">
     <div class="nav-logo-icon" aria-hidden="true">K8</div>
@@ -1652,7 +1696,7 @@ html[data-motion=off] details::details-content,html[data-motion=off] .lr-tools-p
 
 <section class="band band-l" id="homePaths" aria-labelledby="pathsH">
   <div class="band-in">
-    <div class="band-head"><div class="u3-eyebrow">Pick your exam</div><h2 id="pathsH">One path for each certification</h2><p>Each path orders the lessons, labs, quiz and timed exam for you. Progress stays on this device.</p></div>
+    <div class="band-head"><div class="u3-eyebrow">Pick your exam</div><h2 id="pathsH">One path for each certification</h2><p>Each path orders the lessons, labs, quiz and timed exam for you. Progress stays on this device.</p><p class="paths-note">No brain dumps, no pass promised. Original drills that build real <code>kubectl</code> speed and confidence.</p></div>
     <div class="path-cards" id="pathCards"></div>
     <p class="path-alt">Not sure where to start? <a href="#lab/s01-pending-cpu">Open the easiest lab</a>, or <a href="#learn">read the lessons first</a>.</p>
   </div>
@@ -1738,6 +1782,7 @@ html[data-motion=off] details::details-content,html[data-motion=off] .lr-tools-p
     <a href="https://eknathalabs.com" target="_blank" rel="noopener">eknathalabs.com</a>
     <a href="#compare">Compare</a>
     <a href="#progress">Progress</a>
+    <a href="privacy.html">Privacy</a>
   </div>
   <div class="footer-copy">© 2026 <a href="https://eknathalabs.com">EknathaLabs</a> · Free forever · No ads · No signup · Content reviewed against Kubernetes v1.34 (Nov 2026) · <a href="#compare">How KubeDrill compares</a> · MIT licensed</div>
   <div style="font-family:var(--mono);font-size:10px;color:var(--text3);margin-top:8px;">🔒 No tracking · No cookies · No third-party requests · MIT licensed</div>
@@ -1887,6 +1932,11 @@ html[data-motion=off] details::details-content,html[data-motion=off] .lr-tools-p
   <p style="margin-top:18px"><a class="btn-primary" href="#labs">Start a lab</a></p>
 </div></div>
 <div class="page" id="page-learn" role="main"><div class="section-wrap" id="learnRoot"></div></div>
+<div class="page" id="page-notfound" role="main"><div class="section-wrap" style="text-align:center;padding:64px 16px">
+  <div class="section-tag">404</div><h2 class="section-title" id="nfTitle">Page not found</h2><p class="section-desc" id="nfMsg" style="margin:0 auto 22px">That link does not point to a page.</p>
+  <div class="cta-row" id="nfLinks" style="justify-content:center"><a class="btn-primary" href="#labs">Browse all labs</a><a class="btn-quiet" href="#learn">Lessons</a><a class="btn-quiet" href="#home">Home</a></div>
+  <p style="margin-top:18px;font-size:13px;color:var(--text3)">Tip: press <kbd>Ctrl</kbd>+<kbd>K</kbd> to search every lab, lesson and command.</p>
+</div></div>
 <div class="page" id="page-settings" role="main"><div class="section-wrap" id="settingsRoot"></div></div>
 <div class="page" id="page-coverage" role="main"><div class="section-wrap" id="covRoot"></div></div>
 <div class="page" id="page-fidelity" role="main"><div class="section-wrap" id="fidRoot"></div></div>
@@ -1936,7 +1986,7 @@ html[data-motion=off] details::details-content,html[data-motion=off] .lr-tools-p
 // NAV & PAGE SYSTEM
 // ════════════════════════════════════════════
 function showPage(name, fromRoute) {
-  if(!document.getElementById('page-' + name)) name = 'home';
+  if(!document.getElementById('page-' + name)) { if (name !== 'home' && window.KL && KL.notFound) { KL.notFound('page', name); return; } name = 'home'; }
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById('page-' + name).classList.add('active');
   document.querySelectorAll('.nav-links a').forEach(a => {
@@ -14924,7 +14974,7 @@ EOF`] }),
     return KL.sessions.load('lab:' + id).then(function (d) { try { runs[id] = d ? restoreRun(lab, d) : newRun(lab); } catch (e) { runs[id] = newRun(lab); } return runs[id]; });
   }
   function openRunner(id) {
-    if (!Labs.byId[id]) { location.hash = 'labs'; return; }
+    if (!Labs.byId[id]) { if (KL.notFound) KL.notFound('lab', id); else location.hash = 'labs'; return; }
     getRun(id).then(function (r) { if (location.hash.indexOf('#lab/' + id) !== 0) return; if (globalExam(r.lab) && KL.exam.active.env && r.mode !== 'real') { r.mode = 'real'; r.ctxName = ''; } ensureTerm(r); cur = r; renderRunner(); startTicker(); });
   }
   KL.openLab = function (id) { location.hash = 'lab/' + id; };
@@ -17649,7 +17699,7 @@ EOF`] }),
     var d = store.data(), done = labsList().filter(function (l) { return store.labDone(l.id); }).length, kb = Math.max(1, Math.round(store.exportJSON().length / 1024));
     var skins = [['default', 'Default'], ['matrix', 'Green phosphor'], ['amber', 'Amber'], ['solar', 'Solarized dark'], ['paper', 'Paper (light)'], ['contrast', 'High contrast']];
     root.innerHTML =
-      '<div class="section-header"><div class="section-tag">Settings and privacy</div><h2 class="section-title">Your preferences, your data</h2><p class="section-desc">Everything here is stored in this browser only. There is no account and nothing is uploaded.</p></div>' +
+      '<div class="section-header"><div class="section-tag">Settings and privacy</div><h2 class="section-title">Your preferences, your data</h2><p class="section-desc">Everything here is stored in this browser only. There is no account and nothing is uploaded. <a href="privacy.html">Read the full privacy page</a>. <a href="privacy.html">Read the full privacy policy</a>.</p></div>' +
       '<div class="set-grid">' +
       '<div class="u3-card"><div class="u3-eyebrow">Look and feel</div>' +
       '<div class="set-row"><div><b>Theme</b><small>System follows your device.</small></div>' + seg('setTheme', [['dark', 'Dark'], ['light', 'Light'], ['system', 'System']], theme) + '</div>' +

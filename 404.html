@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark light">
+<meta name="robots" content="noindex">
+<title>Page not found · KubeDrill</title>
+<style>
+:root{--bg:#090E1A;--card:#0f1d35;--text:#E6EDF8;--mut:#9fb2d3;--line:#22345a;--acc:#60a5fa}
+@media (prefers-color-scheme:light){:root{--bg:#f6f8fc;--card:#fff;--text:#14213d;--mut:#44557a;--line:#d5deee;--acc:#1d4ed8}}
+:root[data-theme=dark]{--bg:#090E1A;--card:#0f1d35;--text:#E6EDF8;--mut:#9fb2d3;--line:#22345a;--acc:#60a5fa}
+:root[data-theme=light]{--bg:#f6f8fc;--card:#fff;--text:#14213d;--mut:#44557a;--line:#d5deee;--acc:#1d4ed8}
+*{box-sizing:border-box}p,h1{overflow-wrap:anywhere}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 18px 64px}a{color:var(--acc)}
+.logo{font-weight:700;font-size:1.2rem;text-decoration:none;color:var(--text)}.logo b{color:var(--acc)}
+h1{font-size:2rem;line-height:1.2;margin:28px 0 6px}h2{font-size:1.15rem;margin:30px 0 6px}p,li{color:var(--text)}.mut{color:var(--mut)}
+ul{padding-left:1.2rem}code{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:.88em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:18px 0}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btns a{display:inline-block;min-height:44px;line-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);text-decoration:none;font-weight:600}.btns a.p{background:#2563eb;color:#fff;border-color:#2563eb}
+</style>
+<script>try{var t=localStorage.getItem("kubedrill:theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body><main style="text-align:center;padding-top:72px">
+<a class="logo" href="/"><b>Kube</b>Drill</a>
+<p class="mut" style="margin-top:44px;font-family:ui-monospace,Menlo,monospace">Error from server (NotFound): page "<span id="p">this page</span>" not found</p>
+<h1>404: this page does not exist</h1>
+<p class="mut">The link may be mistyped or the page was renamed. Your progress is safe: it is stored in your browser and nothing here touches it.</p>
+<div class="btns" style="justify-content:center"><a class="p" href="/#labs">Browse all labs</a><a href="/#learn">Lessons</a><a href="/">Home</a><a href="/privacy.html">Privacy</a></div>
+<script>try{var s=document.getElementById("p");s.textContent=decodeURIComponent(location.pathname).slice(0,60)}catch(e){}</script>
+</main></body></html>

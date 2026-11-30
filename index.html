@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <title>KubeDrill — Free Offline Kubernetes Practice Lab · CKA CKAD CKS</title>
 <meta name="description" content="Free, offline-first Kubernetes practice lab: in-browser kubectl simulator with auto-checked labs, CKA/CKAD/CKS-style timed practice, 300+ quiz questions, error encyclopedia and 9 offline tools. No signup. No ads.">
 <meta name="theme-color" content="#090E1A">
@@ -331,7 +333,9 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:2.
 <div id="main" tabindex="-1"></div>
 
 <!-- NAV -->
+<noscript><div style="padding:14px 18px;background:#fef3c7;color:#451a03;font:15px/1.5 system-ui,sans-serif;text-align:center">KubeDrill needs JavaScript: the labs and the kubectl simulator run entirely in your browser. Nothing is uploaded and nothing is tracked. Please enable JavaScript and reload.</div></noscript>
 <a class="skip-link" href="#main">Skip to content</a>
+<script src="assets/js/guard.js"></script>
 <nav aria-label="Primary">
   <a class="nav-logo" href="#home">
     <div class="nav-logo-icon" aria-hidden="true">K8</div>
@@ -402,7 +406,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:2.
 
 <section class="band band-l" id="homePaths" aria-labelledby="pathsH">
   <div class="band-in">
-    <div class="band-head"><div class="u3-eyebrow">Pick your exam</div><h2 id="pathsH">One path for each certification</h2><p>Each path orders the lessons, labs, quiz and timed exam for you. Progress stays on this device.</p></div>
+    <div class="band-head"><div class="u3-eyebrow">Pick your exam</div><h2 id="pathsH">One path for each certification</h2><p>Each path orders the lessons, labs, quiz and timed exam for you. Progress stays on this device.</p><p class="paths-note">No brain dumps, no pass promised. Original drills that build real <code>kubectl</code> speed and confidence.</p></div>
     <div class="path-cards" id="pathCards"></div>
     <p class="path-alt">Not sure where to start? <a href="#lab/s01-pending-cpu">Open the easiest lab</a>, or <a href="#learn">read the lessons first</a>.</p>
   </div>
@@ -488,6 +492,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:2.
     <a href="https://eknathalabs.com" target="_blank" rel="noopener">eknathalabs.com</a>
     <a href="#compare">Compare</a>
     <a href="#progress">Progress</a>
+    <a href="privacy.html">Privacy</a>
   </div>
   <div class="footer-copy">© 2026 <a href="https://eknathalabs.com">EknathaLabs</a> · Free forever · No ads · No signup · Content reviewed against Kubernetes v1.34 (Nov 2026) · <a href="#compare">How KubeDrill compares</a> · MIT licensed</div>
   <div style="font-family:var(--mono);font-size:10px;color:var(--text3);margin-top:8px;">🔒 No tracking · No cookies · No third-party requests · MIT licensed</div>
@@ -637,6 +642,11 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:2.
   <p style="margin-top:18px"><a class="btn-primary" href="#labs">Start a lab</a></p>
 </div></div>
 <div class="page" id="page-learn" role="main"><div class="section-wrap" id="learnRoot"></div></div>
+<div class="page" id="page-notfound" role="main"><div class="section-wrap" style="text-align:center;padding:64px 16px">
+  <div class="section-tag">404</div><h2 class="section-title" id="nfTitle">Page not found</h2><p class="section-desc" id="nfMsg" style="margin:0 auto 22px">That link does not point to a page.</p>
+  <div class="cta-row" id="nfLinks" style="justify-content:center"><a class="btn-primary" href="#labs">Browse all labs</a><a class="btn-quiet" href="#learn">Lessons</a><a class="btn-quiet" href="#home">Home</a></div>
+  <p style="margin-top:18px;font-size:13px;color:var(--text3)">Tip: press <kbd>Ctrl</kbd>+<kbd>K</kbd> to search every lab, lesson and command.</p>
+</div></div>
 <div class="page" id="page-settings" role="main"><div class="section-wrap" id="settingsRoot"></div></div>
 <div class="page" id="page-coverage" role="main"><div class="section-wrap" id="covRoot"></div></div>
 <div class="page" id="page-fidelity" role="main"><div class="section-wrap" id="fidRoot"></div></div>
@@ -686,7 +696,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:2.
 // NAV & PAGE SYSTEM
 // ════════════════════════════════════════════
 function showPage(name, fromRoute) {
-  if(!document.getElementById('page-' + name)) name = 'home';
+  if(!document.getElementById('page-' + name)) { if (name !== 'home' && window.KL && KL.notFound) { KL.notFound('page', name); return; } name = 'home'; }
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById('page-' + name).classList.add('active');
   document.querySelectorAll('.nav-links a').forEach(a => {

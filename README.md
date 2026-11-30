@@ -239,3 +239,10 @@ Five visible controls on the lab toolbar (mode, Tools, Docs, Reset, Check; on a 
 - **Progress:** streak ring drawn once per day on a finished daily card, bars grow when scrolled into view, Practice-level badge pulses on a level-up.
 - **Navigation:** panels open with a short height/fade (`details::details-content`, tools panel `@starting-style`); browsers without support just snap.
 - Everything is inert under `data-motion=off` / `prefers-reduced-motion`. Tests: `tests/motion2.cjs`, `tests/throttle-scenes.cjs`.
+
+## Pages and safety nets
+- `404.html`: custom not-found page for wrong paths on GitHub Pages (inline CSS, no network, `noindex`).
+- `privacy.html`: plain-language privacy page (no cookies/analytics/ads, what is in localStorage, backups, hosting, contact via LinkedIn). Linked from the footer and Settings.
+- In-app: an unknown `#route` or `#lab/<id>` shows a "not found" screen with ways out (`assets/js/guard.js`); a runtime error shows one calm banner with Reload (browser noise like ResizeObserver is ignored); `<noscript>` explains that JavaScript is required.
+- `<meta>` Content-Security-Policy (no outside connections, frames or objects) and `no-referrer`.
+- Tests: `tests/guard.cjs`.
