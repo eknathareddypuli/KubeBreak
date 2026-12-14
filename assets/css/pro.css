@@ -229,3 +229,4 @@
 @media(max-width:700px){.rd-panes{grid-template-columns:1fr}}
 .rd-panes>*,.rd-list>*,.dr-card{min-width:0}.rd-pane pre,.rd-ev,.rd-out{box-sizing:border-box}
 #readRoot code{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+[data-theme=light] .fid-script,[data-theme=light] .fid-tier.fid-script b,[data-theme=light] .fid-tier.fid-script span{color:#92400e}
