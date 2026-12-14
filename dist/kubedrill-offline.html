@@ -647,6 +647,10 @@ button,.btn-primary,.btn-secondary,.ilab-card,.fail-card,.fg-lab{transition:bord
 .lr-skinbox{display:inline-flex;gap:4px;align-items:center}.lr-skinbox select{max-width:140px}.lr-skinbox .btn-secondary{padding:2px 8px;min-width:0}
 .lr-term[data-skin]{background:var(--t-bg);color:var(--t-fg)}.lr-term[data-skin] #lrIn,.lr-term[data-skin] .lr-prompt,.lr-term[data-skin] .lr-o{color:var(--t-fg)}.lr-term[data-skin] #lrIn{background:transparent}
 .lr-term[data-skin=matrix]{--t-bg:#020b02;--t-fg:#39ff14}.lr-term[data-skin=amber]{--t-bg:#1a1000;--t-fg:#ffb000}.lr-term[data-skin=solar]{--t-bg:#002b36;--t-fg:#93a1a1}
+.lr-term[data-skin=dracula]{--t-bg:#282a36;--t-fg:#f8f8f2}.lr-term[data-skin=nord]{--t-bg:#2e3440;--t-fg:#d8dee9}.lr-term[data-skin=gruvbox]{--t-bg:#282828;--t-fg:#ebdbb2}.lr-term[data-skin=monokai]{--t-bg:#272822;--t-fg:#f8f8f2}.lr-term[data-skin=tokyo]{--t-bg:#1a1b26;--t-fg:#c0caf5}
+.lr-fsv{font-size:11px;min-width:2.6em;text-align:center;color:var(--text3)}
+@media (prefers-reduced-motion:no-preference){.lr-term{transition:background-color .25s ease,color .25s ease}}
+[data-motion=off] .lr-term{transition:none}
 .lr-term[data-skin=paper]{--t-bg:#fbf7ee;--t-fg:#1f2937}.lr-term[data-skin=contrast]{--t-bg:#000;--t-fg:#fff}
 #lrDia{position:relative}.dia-lines{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
 .dia-lines path{fill:none;stroke:#38bdf8;stroke-width:2;stroke-dasharray:6 6;animation:diaflow 1s linear infinite}@keyframes diaflow{to{stroke-dashoffset:-12}}
@@ -682,6 +686,10 @@ html[data-motion=off] *,html[data-motion=off] *::before,html[data-motion=off] *:
 .rd-unknown{border-left:3px solid var(--text3)}.rd-notyet{border-left:3px solid var(--red,#f87171)}.rd-borderline{border-left:3px solid var(--yellow,#fbbf24)}.rd-strong{border-left:3px solid var(--green,#22d3a5)}
 .rd-bar{position:relative;height:14px;background:var(--border);border-radius:7px;margin:14px 0 20px}.rd-band{position:absolute;top:0;height:14px;background:var(--accent2,#63a4ff);border-radius:7px;opacity:.9}
 .rd-pass{position:absolute;top:-4px;width:2px;height:22px;background:var(--green,#22d3a5)}.rd-pl{position:absolute;top:19px;transform:translateX(-50%);font-size:11px;color:var(--text3);white-space:nowrap}
+
+.inst-nudge{position:fixed;left:12px;right:12px;bottom:12px;z-index:8000;display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:560px;margin:0 auto;padding:10px 12px;border-radius:12px;background:var(--card,#111827);color:var(--text,#e5e7eb);border:1px solid var(--border);box-shadow:0 8px 24px rgba(0,0,0,.35);font-size:.9rem}
+.inst-nudge span{flex:1 1 220px}.inst-nudge button{min-height:44px}
+@media (prefers-reduced-motion:no-preference){:root:not([data-motion=off]) .inst-nudge{animation:inst-in .3s ease-out}}@keyframes inst-in{from{opacity:0;transform:translateY(12px)}}
 </style>
 <style>/* ── Unified UI layer: tokens, hero, palette, lab states, mobile tabs, progress extras ── */
 :root:not([data-theme=light]){--bg:#0b1220;--surface:#0f1a30;--border:#1f2a44;--accent2:#38bdf8;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444}
@@ -1226,6 +1234,7 @@ table.wg-t tr.hl td,table.wg-t td.hl{background:rgba(56,189,248,.12)}
 @media(max-width:700px){.rd-panes{grid-template-columns:1fr}}
 .rd-panes>*,.rd-list>*,.dr-card{min-width:0}.rd-pane pre,.rd-ev,.rd-out{box-sizing:border-box}
 #readRoot code{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+[data-theme=light] .fid-script,[data-theme=light] .fid-tier.fid-script b,[data-theme=light] .fid-tier.fid-script span{color:#92400e}
 </style>
 <style>/* ── Landing page: split hero, path cards, light/dark rhythm, stats, closing CTA ── */
 .hero.hero2{min-height:0;display:block;text-align:left;padding:112px 24px 72px;overflow:hidden}
@@ -1583,6 +1592,64 @@ html[data-motion=off] details::details-content,html[data-motion=off] .lr-tools-p
 [data-theme=light] .gate .fakebtn{color:#7f1d1d}
 .section-desc a,.footer-legal a{color:var(--accent2);text-decoration:underline}
 .paths-note{margin-top:6px;font-size:.95rem;color:var(--text2)}.paths-note code{font-size:.9em}
+
+/* trainers: incident replays, command ladders, security reading */
+.tr-inclist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:12px}
+.tr-inc{display:flex;flex-direction:column;gap:3px;text-align:left;min-height:64px;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:var(--bg);color:inherit;cursor:pointer;font:inherit}
+.tr-inc small{color:var(--text3)}.tr-inc:hover{border-color:#3b82f6}
+.tr-ev{max-height:260px;overflow:auto}
+.tr-input{min-width:min(100%,420px);width:100%;max-width:640px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--border2,var(--border));background:var(--bg);color:inherit;font:15px ui-monospace,Menlo,monospace;margin:6px 0}
+.tr-ladbox form{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tr-rungs{display:flex;gap:6px;margin:6px 0 10px}.tr-rungs i{flex:1;height:6px;border-radius:3px;background:var(--border);transition:background .3s}.tr-rungs i.on{background:#22c55e}.tr-rungs i.cur{background:#3b82f6}
+.tr-lines{list-style:none;margin:10px 0;padding:0;display:grid;gap:3px}
+.tr-sl{display:block;width:100%;text-align:left;min-height:34px;padding:5px 10px;border:1px solid transparent;border-radius:8px;background:var(--bg);color:inherit;cursor:pointer;font:inherit;overflow-x:auto;white-space:pre}
+.tr-sl code{white-space:pre;background:none;border:0;padding:0}.tr-sl:hover:not([disabled]){border-color:#3b82f6}.tr-sl.on{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.tr-sl.good{border-color:#22c55e;background:rgba(34,197,94,.16)}.tr-sl.miss{border-color:#ef4444;background:rgba(239,68,68,.14)}.tr-sl.bad{border-color:#94a3b8;background:rgba(148,163,184,.18)}
+.tr-why{margin:2px 0 6px 10px;font-size:.9rem;color:var(--text2)}
+@media (prefers-reduced-motion:no-preference){.tr-incbox,.tr-ladbox,.tr-secbox{animation:an-in .22s ease-out both}}
+
+/* glossary + why cards */
+.gl-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.gl-bar .tr-input{flex:1 1 240px;max-width:none}
+.gl-cats{display:flex;gap:6px;flex-wrap:wrap}.gl-cat{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--border);background:var(--bg);color:inherit;cursor:pointer;font:inherit}.gl-cat.on{background:#2563eb;border-color:#2563eb;color:#fff}
+.gl-list{margin:6px 0 0;display:grid;gap:10px}.gl-item{padding:10px 12px;border:1px solid var(--border);border-radius:10px}.gl-item dt{font-weight:600}.gl-item dt small{font-weight:400;color:var(--text3);margin-left:8px}.gl-item dd{margin:4px 0 0;color:var(--text2)}.gl-empty{padding:18px 4px;color:var(--text2)}
+.gl-deck{display:grid;gap:12px;justify-items:center;perspective:1000px}
+.gl-card{display:grid;width:min(560px,100%);min-height:220px;padding:0;border:0;background:none;cursor:pointer;font:inherit;color:inherit;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.3,.7,.3,1)}
+.gl-card.flipped{transform:rotateY(180deg)}
+.gl-face{grid-area:1/1;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:22px;border:1px solid var(--border2,var(--border));border-radius:16px;background:var(--bg2,var(--bg));backface-visibility:hidden;-webkit-backface-visibility:hidden;text-align:left;font-size:1.05rem;line-height:1.5}
+.gl-face small{color:var(--text3);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}.gl-face em{color:var(--text3);font-size:.85rem}
+.gl-back{transform:rotateY(180deg);border-color:#3b82f6}
+.gl-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.gl-lab{margin:0}
+@media (prefers-reduced-motion:reduce){.gl-card{transition:none}}
+html[data-motion=off] .gl-card{transition:none}
+
+/* real-cluster differences */
+.lr-real{margin:8px 0;border:1px solid var(--border);border-radius:10px;padding:0 12px;background:var(--bg2,var(--bg))}.lr-real>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:.92rem}
+.rd2-row{padding:8px 0;border-top:1px solid var(--border)}.rd2-row b{font-size:.92rem}.rd2-row p{margin:4px 0 0;font-size:.88rem;color:var(--text2);line-height:1.5}
+.rd2-k{display:inline-block;min-width:5.6em;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--text3)}.rd2-r{color:#b45309}
+:root:not([data-theme=light]) .rd2-r{color:#fbbf24}
+.rd2-foot{margin:8px 0;font-size:.85rem}
+
+/* milestone moment, mastery pop, replay first-miss */
+.ms-card{position:fixed;left:50%;bottom:22px;z-index:9000;display:flex;gap:12px;align-items:center;max-width:min(92vw,420px);padding:12px 14px;border-radius:14px;background:var(--card,#111827);color:var(--text,#e5e7eb);border:1px solid var(--border);box-shadow:0 10px 30px rgba(0,0,0,.35);transform:translate(-50%,0)}
+.ms-ring{flex:none;transform:rotate(-90deg)}.ms-bg{fill:none;stroke:rgba(127,127,127,.25);stroke-width:5}.ms-arc{fill:none;stroke:var(--green,#22c55e);stroke-width:5;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:0}
+.ms-n{position:absolute;left:14px;top:12px;width:64px;text-align:center;line-height:64px;font-weight:700;font-size:1.05rem;pointer-events:none}
+.ms-t{display:flex;flex-direction:column;gap:2px;margin-left:2px}.ms-t span{font-size:.88rem;color:var(--text2)}
+.ms-x{flex:none;min-width:44px;min-height:44px;border:0;background:transparent;color:inherit;font-size:1.3rem;cursor:pointer}
+@media (prefers-reduced-motion:no-preference){:root:not([data-motion=off]) .ms-card{opacity:0;transform:translate(-50%,16px)}
+ :root:not([data-motion=off]) .ms-card.ms-in{opacity:1;transform:translate(-50%,0);transition:opacity .3s ease,transform .3s cubic-bezier(.2,.8,.2,1)}
+ :root:not([data-motion=off]) .ms-card.ms-in .ms-arc{animation:ms-draw .65s cubic-bezier(.4,0,.2,1) both}
+ :root:not([data-motion=off]) .ms-card.ms-out{opacity:0;transform:translate(-50%,12px);transition:opacity .25s ease,transform .25s ease}}
+@keyframes ms-draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.vz-hex.vz-full i{outline:0}.vz-hex.vz-full{filter:drop-shadow(0 0 3px var(--green,#22c55e))}
+@media (prefers-reduced-motion:no-preference){:root:not([data-motion=off]) .vz-hex.vz-pop{animation:vz-hexpop .6s cubic-bezier(.3,1.5,.5,1)}}
+@keyframes vz-hexpop{0%{transform:scale(1)}40%{transform:scale(1.45)}100%{transform:scale(1)}}
+.rp-you li.rp-hit{border-left:3px solid #f59e0b;padding-left:6px;background:rgba(245,158,11,.1);border-radius:4px}
+.rp-first{margin-left:8px;font-size:.72rem;font-style:normal;text-transform:uppercase;letter-spacing:.05em;color:#b45309}
+:root:not([data-theme=light]) .rp-first{color:#fbbf24}
+@media (prefers-reduced-motion:no-preference){:root:not([data-motion=off]) .rp-you li.rp-hit{animation:rp-flash .9s ease-out 1}}
+@keyframes rp-flash{0%{background:rgba(245,158,11,.45)}100%{background:rgba(245,158,11,.1)}}
+.gl-item dd a,.gl-card a,.tr-inc a,.tr-why a{color:#7dd3fc;text-decoration:underline;text-underline-offset:2px}
+[data-theme=light] .gl-item dd a,[data-theme=light] .gl-card a,[data-theme=light] .tr-inc a,[data-theme=light] .tr-why a{color:#0369a1}
 </style>
 </head>
 <body data-build="offline-single-file">
@@ -1649,6 +1716,7 @@ html[data-motion=off] details::details-content,html[data-motion=off] .lr-tools-p
         <li><a href="#decode" data-page="decode">Error decoder</a></li>
         <li><a href="#reading" data-page="reading">Read &amp; diff</a></li>
         <li><a href="#errors" data-page="errors">Errors</a></li>
+        <li><a href="#glossary" data-page="glossary">Glossary</a></li>
         <li><a href="#fidelity" data-page="fidelity">Fidelity</a></li>
         <li><a href="#coverage" data-page="coverage">Coverage</a></li>
         <li><a href="#progress" data-page="progress">Progress</a></li>
@@ -1940,6 +2008,7 @@ html[data-motion=off] details::details-content,html[data-motion=off] .lr-tools-p
 <div class="page" id="page-settings" role="main"><div class="section-wrap" id="settingsRoot"></div></div>
 <div class="page" id="page-coverage" role="main"><div class="section-wrap" id="covRoot"></div></div>
 <div class="page" id="page-fidelity" role="main"><div class="section-wrap" id="fidRoot"></div></div>
+<div class="page" id="page-glossary" role="main"><div class="section-wrap" id="glRoot"></div></div>
 <div class="page" id="page-decode" role="main"><div class="section-wrap" id="decodeRoot"></div></div>
 <div class="page" id="page-trainers" role="main"><div class="section-wrap" id="trRoot"></div></div>
 <div class="page" id="page-drills" role="main"><div class="section-wrap" id="drillRoot"></div></div>
@@ -12826,6 +12895,87 @@ EOF`] }),
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
+<script>/* assets/js/data/labs-sim-za.js */
+/* Capstone incidents S240–S243: each has three or four faults at once, in the order a real page unfolds. About 20–25 minutes each.
+   Original scenarios, not exam questions. Marked simOnly: verified in the simulator, not on a real cluster. */
+(function (root) {
+  'use strict';
+  var KL = root.KL = root.KL || {}, Labs = KL.Labs || require('../labs-engine.js');
+  function T(title, hints, assert, desc) { return { id: '', title: title, desc: desc || '', hints: hints, assert: assert }; }
+  function L(o) { o.tasks.forEach(function (t, i) { t.id = String(i + 1); }); o.curriculum = true; o.simOnly = true; o.incident = true; return o; }
+  function Y() { return Array.prototype.slice.call(arguments).join('\n') + '\n'; }
+  function NSY(n) { return Y('apiVersion: v1', 'kind: Namespace', 'metadata:', '  name: ' + n); }
+  var D = Labs.y.dep, P = Labs.y.pod, SLEEP = '    command: ["sleep", "3600"]\n';
+  var IMG = 'spec.template.spec.containers[0].image'.replace(/^/, '.');
+
+  Labs.register([
+    // ── S240 checkout is down: image + selector + NetworkPolicy ──
+    L({ id: 's240-incident-checkout-down', num: 'S240', title: 'Incident: checkout is down (three faults)', diff: 'Expert', track: ['CKA', 'CKAD'], domain: 'Incident', time: '25 min', ns: 'store',
+      story: 'The pager says **checkout** is failing in `store`. A release went out an hour ago and a network hardening change went out after it. Customers (pod `web`, label `role=web`) cannot reach `checkout:80`, and the Deployment has no healthy pods. Fix it in the order the evidence leads you, change as little as you can, and do not delete the NetworkPolicy: the `intruder` pod must stay blocked while `web` is allowed.',
+      caution: 'Three things are wrong at once and fixing the first one reveals the next. Check pods, then endpoints, then policy, in that order; each answer lives in a different command. Deleting the NetworkPolicy would end the page and open the door for everyone.',
+      constraint: { text: 'The NetworkPolicy `lockdown` must still exist.', assert: [{ t: 'exists', ref: 'networkpolicy/lockdown', ns: 'store' }] },
+      setup: [NSY('store'), D('checkout', 'store', 'nginx:1.255', 2),
+        Y('apiVersion: v1', 'kind: Service', 'metadata:', '  name: checkout', '  namespace: store', 'spec:', '  selector:', '    app: chekout', '  ports:', '  - port: 80', '    targetPort: 80'),
+        Y('apiVersion: networking.k8s.io/v1', 'kind: NetworkPolicy', 'metadata:', '  name: lockdown', '  namespace: store', 'spec:', '  podSelector:', '    matchLabels:', '      app: checkout', '  policyTypes: [Ingress]'),
+        P('web', 'store', 'busybox:1.36', { role: 'web' }, SLEEP), P('intruder', 'store', 'busybox:1.36', { role: 'intruder' }, SLEEP)],
+      tasks: [
+        T('`checkout` has 2 Ready pods', ['`kubectl get pods -n store` shows ErrImagePull. `kubectl describe pod` names the tag that does not exist.', '`kubectl set image deploy/checkout checkout=nginx:1.25 -n store`'], [{ t: 'podsReady', ns: 'store', sel: 'app=checkout', min: 2 }]),
+        T('Service `checkout` selects the pods', ['`kubectl get endpoints checkout -n store` is empty while pods are Ready: the selector does not match.', 'Compare `kubectl get svc checkout -o wide` with `kubectl get pods --show-labels`.'], [{ t: 'jp', ref: 'service/checkout', ns: 'store', path: '.spec.selector.app', eq: 'checkout' }]),
+        T('`web` can reach `checkout:80` and `intruder` still cannot', ['Pods and endpoints are fine, yet the request times out: a NetworkPolicy selects `checkout` and allows nothing in.', 'Add an ingress rule from `role=web` on TCP 80 to `lockdown`. A rule that allows every pod (`from: [{}]`) would let intruder in too: match the label.'], [{ t: 'curl', ns: 'store', from: 'web', to: 'checkout:80' }, { t: 'curl', ns: 'store', from: 'intruder', to: 'checkout:80', ok: false }])
+      ],
+      solution: ['kubectl get pods -n store', 'kubectl set image deploy/checkout checkout=nginx:1.25 -n store', 'kubectl get endpoints checkout -n store', `kubectl patch svc checkout -n store -p '{"spec":{"selector":{"app":"checkout"}}}'`,
+        'kubectl apply -f - <<EOF\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: lockdown\n  namespace: store\nspec:\n  podSelector:\n    matchLabels:\n      app: checkout\n  policyTypes: [Ingress]\n  ingress:\n  - from:\n    - podSelector:\n        matchLabels:\n          role: web\n    ports:\n    - protocol: TCP\n      port: 80\nEOF',
+        'kubectl exec -n store web -- wget -qO- -T 2 checkout'] }),
+
+    // ── S241 night deploy: stuck rollout + quota ──
+    L({ id: 's241-incident-night-deploy', num: 'S241', title: 'Incident: the night deploy that stalled', diff: 'Expert', track: ['CKA', 'CKAD'], domain: 'Incident', time: '25 min', ns: 'night',
+      story: '`api` in `night` runs 3 replicas on `nginx:1.24`. A deploy to `nginx:1.99-bad` stalled with a pod in ImagePullBackOff. The namespace quota allows 4 pods, so the rollout cannot surge past it. Bring service back first (roll back), record why, then ship the **good** upgrade to `nginx:1.26` with all 3 pods Ready and the `deploy` rollout complete. Do not raise the quota.',
+      caution: 'Roll back before you debug: the old pods are still serving. A rollback is a change too, so write down what you did. Raising the quota to make the stuck rollout "fit" would hide the real fault, a tag that does not exist.',
+      constraint: { text: 'ResourceQuota `pods-cap` must still allow 4 pods.', assert: [{ t: 'jp', ref: 'resourcequota/pods-cap', ns: 'night', path: '.spec.hard.pods', eq: '4' }] },
+      setup: [NSY('night'), Y('apiVersion: v1', 'kind: ResourceQuota', 'metadata:', '  name: pods-cap', '  namespace: night', 'spec:', '  hard:', '    pods: "4"'), D('api', 'night', 'nginx:1.24', 3)],
+      setupCmds: ['kubectl set image deployment/api api=nginx:1.99-bad -n night'],
+      tasks: [
+        T('The bad rollout is rolled back and 3 pods are Ready', ['`kubectl rollout history deployment/api -n night`', '`kubectl rollout undo deployment/api -n night`'], [{ t: 'jp', ref: 'deploy/api', ns: 'night', path: '.spec.template.spec.containers[0].image', ne: 'nginx:1.99-bad' }, { t: 'podsReady', ns: 'night', sel: 'app=api', min: 3 }]),
+        T('`api` runs `nginx:1.26` with exactly 3 Ready pods', ['`kubectl set image deployment/api api=nginx:1.26 -n night`, then `kubectl rollout status`.', 'The quota allows 4 pods, so a surge of one pod fits.'], [{ t: 'jp', ref: 'deploy/api', ns: 'night', path: '.spec.template.spec.containers[0].image', eq: 'nginx:1.26' }, { t: 'podsReady', ns: 'night', sel: 'app=api', min: 3, max: 3 }, { t: 'noQuotaErr', ns: 'night' }]),
+        T('The change is recorded on the Deployment', ['`kubectl annotate deployment/api -n night kubernetes.io/change-cause="upgrade to nginx:1.26 after rolling back nginx:1.99-bad"`', 'It shows in `kubectl rollout history` for whoever is on call next.'], [{ t: 'jp', ref: 'deploy/api', ns: 'night', path: '.metadata.annotations.kubernetes\\.io/change-cause', re: '1\\.26' }])
+      ],
+      solution: ['kubectl rollout history deployment/api -n night', 'kubectl rollout undo deployment/api -n night', 'kubectl set image deployment/api api=nginx:1.26 -n night', 'kubectl rollout status deployment/api -n night', 'kubectl annotate deployment/api -n night kubernetes.io/change-cause="upgrade to nginx:1.26 after rolling back nginx:1.99-bad" --overwrite'] }),
+
+    // ── S242 data tier: PVC + secret key ──
+    L({ id: 's242-incident-data-tier', num: 'S242', title: 'Incident: the reporting tier will not start', diff: 'Expert', track: ['CKA', 'CKAD'], domain: 'Incident', time: '22 min', ns: 'reports',
+      story: '`report` in `reports` has one Pending pod: its claim `report-data` asks for a StorageClass that does not exist. Once that is fixed, the container fails to start because it reads `DB_PASSWORD` from Secret `report-db`, key `password`, and the Secret holds the value under a different key. Fix both so `report` is Ready, keeping the Secret\'s existing value (do not invent a new password).',
+      caution: 'A claim\'s spec cannot be edited after creation: delete and recreate it. Recreating loses nothing here because nothing has been written, but on a real cluster check the reclaim policy and whether the volume holds data first. Never paste a new secret value to make an error go away; copy the one that is there.',
+      setup: [NSY('reports'), Y('apiVersion: v1', 'kind: PersistentVolumeClaim', 'metadata:', '  name: report-data', '  namespace: reports', 'spec:', '  storageClassName: fast', '  accessModes: [ReadWriteOnce]', '  resources:', '    requests:', '      storage: 1Gi'),
+        Y('apiVersion: v1', 'kind: Secret', 'metadata:', '  name: report-db', '  namespace: reports', 'stringData:', '  pass: s3cr3t-value'),
+        D('report', 'reports', 'nginx:1.25', 1, '        env:\n        - name: DB_PASSWORD\n          valueFrom:\n            secretKeyRef:\n              name: report-db\n              key: password\n        volumeMounts:\n        - {name: d, mountPath: /data}\n', '      volumes:\n      - name: d\n        persistentVolumeClaim:\n          claimName: report-data\n')],
+      tasks: [
+        T('`report-data` uses the `standard` StorageClass and is Bound', ['`kubectl describe pvc report-data -n reports`: the event says the class was not found. `kubectl get storageclass`', 'Delete the claim and apply it again with `storageClassName: standard`.'], [{ t: 'jp', ref: 'pvc/report-data', ns: 'reports', path: '.spec.storageClassName', eq: 'standard' }, { t: 'jp', ref: 'pvc/report-data', ns: 'reports', path: '.status.phase', eq: 'Bound' }]),
+        T('Secret `report-db` has a `password` key with the original value', ['`kubectl describe pod` names the missing key. `kubectl get secret report-db -n reports -o jsonpath=\'{.data}\'` shows `pass`.', 'Recreate the Secret with both keys, or add `password` with the same value. Secret data is base64: `czNjcjN0LXZhbHVl` is the value.'], [{ t: 'jp', ref: 'secret/report-db', ns: 'reports', path: '.data.password', eq: 'czNjcjN0LXZhbHVl' }]),
+        T('`report` is Ready', ['Pods retry on their own; if the pod is stuck, `kubectl rollout restart deploy/report -n reports`.'], [{ t: 'podsReady', ns: 'reports', sel: 'app=report', min: 1 }])
+      ],
+      solution: ['kubectl get storageclass', 'kubectl delete pvc report-data -n reports --wait=false',
+        'kubectl apply -f - <<EOF\napiVersion: v1\nkind: PersistentVolumeClaim\nmetadata:\n  name: report-data\n  namespace: reports\nspec:\n  storageClassName: standard\n  accessModes: [ReadWriteOnce]\n  resources:\n    requests:\n      storage: 1Gi\nEOF',
+        `kubectl patch secret report-db -n reports -p '{"data":{"password":"czNjcjN0LXZhbHVl"}}'`, 'kubectl rollout restart deploy/report -n reports', 'kubectl get pods -n reports'] }),
+
+    // ── S243 node trouble: cordon + selector + taint ──
+    L({ id: 's243-incident-node-trouble', num: 'S243', title: 'Incident: work stopped landing after maintenance', diff: 'Expert', track: ['CKA'], domain: 'Incident', time: '22 min', ns: 'jobs',
+      story: 'After maintenance, `batch` in `jobs` (3 replicas) has Pending pods. It needs a node labelled `pool=batch`, and the only node meant for it, `worker2`, was left **cordoned** and **tainted** `maintenance=true:NoSchedule`, and nobody added the label. Make `batch` run 3 Ready pods on `worker2` without removing the nodeSelector and without touching `worker1`.',
+      caution: 'Cordon and taint look similar and are not: cordon marks the node unschedulable, a taint keeps out pods that do not tolerate it. Remove both only when the maintenance is really over, and only on the node you were asked about. Adding a toleration to the workload is the right move when the taint should stay.',
+      setup: [NSY('jobs'), D('batch', 'jobs', 'nginx:1.25', 3, '', '      nodeSelector:\n        pool: batch\n')],
+      setupCmds: ['kubectl cordon worker2', 'kubectl taint nodes worker2 maintenance=true:NoSchedule'],
+      tasks: [
+        T('`worker2` carries the label `pool=batch`', ['`kubectl describe pod` says no node matches the selector. `kubectl get nodes --show-labels`', '`kubectl label node worker2 pool=batch`'], [{ t: 'jp', ref: 'node/worker2', path: '.metadata.labels.pool', eq: 'batch' }]),
+        T('`worker2` is schedulable again', ['`kubectl get nodes` shows SchedulingDisabled.', '`kubectl uncordon worker2`'], [{ t: 'nodeCordoned', node: 'worker2', v: false }]),
+        T('`batch` tolerates the maintenance taint (the taint stays)', ['`kubectl describe node worker2 | grep -i taint`', 'Add a toleration for `maintenance=true:NoSchedule` to the Deployment pod template. Do not remove the taint.'], [{ t: 'jp', ref: 'deploy/batch', ns: 'jobs', path: '.spec.template.spec.tolerations[0].key', eq: 'maintenance' }, { t: 'jp', ref: 'node/worker2', path: '.spec.taints[0].key', eq: 'maintenance' }]),
+        T('`batch` has 3 Ready pods and all of them are on `worker2`', ['`kubectl get pods -n jobs -o wide`'], [{ t: 'podsReady', ns: 'jobs', sel: 'app=batch', min: 3 }])
+      ],
+      solution: ['kubectl get nodes --show-labels', 'kubectl label node worker2 pool=batch', 'kubectl uncordon worker2', 'kubectl describe node worker2',
+        `kubectl patch deploy batch -n jobs --type=json -p '[{"op":"add","path":"/spec/template/spec/tolerations","value":[{"key":"maintenance","operator":"Equal","value":"true","effect":"NoSchedule"}]}]'`, 'kubectl get pods -n jobs -o wide'] })
+  ]);
+  if (KL.COMP) KL.COMP.add({ 's240-incident-checkout-down': 'cka-logs cka-svc cka-netpol ckad-debug', 's241-incident-night-deploy': 'cka-deploy ckad-deploy cka-quota', 's242-incident-data-tier': 'cka-pv cka-sc ckad-secret', 's243-incident-node-trouble': 'cka-sched cka-node' });
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
 <script>/* assets/js/data/debrief.js */
 /* Post-lab debrief cards: root cause · fix · how to spot it in production · pattern to memorise. id -> [cause, fix, spot, pattern] */
 (function (root) {
@@ -13101,7 +13251,11 @@ EOF`] }),
     's236-selective-restore': ["Only the Deployment was missing, so only the Deployment needed restoring.", "kubectl create -f restores what is absent and reports AlreadyExists for the rest; kubectl apply -f would have put the old ConfigMap value back.", "A backup is a snapshot of last night: objects changed on purpose since then must not be rewound.", "Check what exists now before choosing the restore command."],
     's237-observability-evidence': ["With two containers in a pod you name the container for logs; the audit sidecar showed which path answered and which did not.", "Warning events and a crashed container's log disappear after a fix or a restart, so the evidence was saved first.", "The readiness probe stays: it keeps traffic away from pods that cannot answer. Only its path was wrong.", "A liveness probe restarts a stuck container; set its period and failure threshold so a slow moment does not trigger it."],
     's238-two-workers-four-rules': ["The DaemonSet skipped worker2 because its pods did not tolerate the taint, so a toleration was added and the taint stayed.", "A required anti-affinity of one pod per hostname caps the Deployment at the number of eligible nodes; two of four pods stayed Pending.", "A preferred rule still spreads pods when it can and does not block scheduling when it cannot.", "Taints put there on purpose are changed by their owner, not by whoever is blocked by them."],
-    's239-add-context-then-work': ["A context is a cluster, user and namespace under one name; set-context created prod without touching the others.", "Switching context before each job, and checking current-context, keeps the right change in the right cluster.", "Nothing was edited with -n: the context carries the namespace.", "Ending on dev leaves the shell on the least dangerous context."]
+    's239-add-context-then-work': ["A context is a cluster, user and namespace under one name; set-context created prod without touching the others.", "Switching context before each job, and checking current-context, keeps the right change in the right cluster.", "Nothing was edited with -n: the context carries the namespace.", "Ending on dev leaves the shell on the least dangerous context."],
+    's240-incident-checkout-down': ["Three faults stacked: a tag that does not exist kept the pods from starting, a misspelled Service selector left the endpoints empty, and a NetworkPolicy selecting the pods allowed nothing in.", "Each fix was the smallest one: set the image, correct the selector label, and add one ingress rule from role=web to the existing policy.", "Work from the pod outward: pods Ready, then endpoints, then policy. Each layer has its own command (get pods, get endpoints, describe networkpolicy), and a later layer cannot be tested before the earlier one works.", "Deleting the NetworkPolicy would have ended the page and opened the door to every pod; allow the one label you need and leave the rest closed."],
+    's241-incident-night-deploy': ["The new tag did not exist, so the rollout stalled with a pod in ImagePullBackOff while the old pods kept serving.", "Rolling back restored the last good revision at once; the good upgrade then went out with a surge of one pod, which the 4-pod quota allowed.", "A stalled rollout shows as old and new ReplicaSets side by side in `kubectl get rs` and `rollout status` waiting; the pod events name the real cause.", "Roll back first, find the cause second, and record the change cause so the next person reads it in the history. Never raise the quota to hide a bad tag."],
+    's242-incident-data-tier': ["The claim asked for a StorageClass that does not exist, so it stayed Pending and the pod could not start; behind it, the Secret held the value under a different key than the Deployment reads.", "The claim was deleted and recreated with the standard class, and the Secret gained a password key carrying the same value that was already there.", "Pending plus a FailedScheduling or ProvisioningFailed event points at the claim; CreateContainerConfigError naming a key points at the Secret. Fix them in that order, because the second only shows once the first is solved.", "A claim's spec cannot be edited, and on a real cluster check the reclaim policy and the data before deleting one. Copy an existing secret value; do not invent a new one."],
+    's243-incident-node-trouble': ["Three things kept the pods off worker2: no node carried the pool=batch label, the node was cordoned, and it carried a maintenance taint the pods did not tolerate.", "The label was added, the node uncordoned, and a toleration put on the Deployment, so the taint stayed in place for its owner.", "Pending pods with an event about the node selector, then SchedulingDisabled in `get nodes`, then a taint in `describe node`: each message names the next gate.", "A cordon and a taint are different tools; remove a cordon when the maintenance is over, and add tolerations to the workload that must run on a tainted node instead of removing the taint."]
   };
   Object.keys(d).forEach(function (k) { KL.debrief[k] = d[k]; });
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -13387,7 +13541,11 @@ EOF`] }),
     's236-selective-restore': { trap: "Applying the whole backup file puts the ConfigMap back to last night's value and undoes a change made on purpose.", why: { m: ["Look at what exists before restoring and restore only the missing objects, for example with create instead of apply.", "A backup is a snapshot in the past: anything changed since then is newer than the backup and must not be rewound."] } },
     's237-observability-evidence': { trap: "Fixing the probe first lets the Warning events expire, so the evidence of what went wrong is gone before it is saved.", why: { m: ["Save the log and the events before the change; a rolled pod takes its log with it.", "Removing the readiness probe makes the pods Ready but sends traffic to pods that cannot answer; fix its path instead."] } },
     's238-two-workers-four-rules': { trap: "Removing the taint from worker2 to make the DaemonSet and the Deployment schedule changes a reservation someone made on purpose.", why: { m: ["Add a toleration to the workload that must run there; the taint stays with its owner.", "A required one-pod-per-node rule caps replicas at the node count; a preferred rule spreads without blocking."] } },
-    's239-add-context-then-work': { trap: "Running a change before checking current-context applies it to whichever cluster the shell happened to be on.", why: { m: ["Switch with use-context before each job and confirm with current-context; the context carries the namespace, so -n is not needed.", "Leave the shell on the least dangerous context so a stray command later does the least harm."] } }
+    's239-add-context-then-work': { trap: "Running a change before checking current-context applies it to whichever cluster the shell happened to be on.", why: { m: ["Switch with use-context before each job and confirm with current-context; the context carries the namespace, so -n is not needed.", "Leave the shell on the least dangerous context so a stray command later does the least harm."] } },
+    's240-incident-checkout-down': { trap: "Deleting the NetworkPolicy ends the page in one command and leaves every pod able to reach checkout.", why: { m: ["Work outward in order: pods Ready, endpoints present, then the policy; each layer hides the next.", "A policy that selects a pod allows only what it lists, so add one rule for the label you need and leave the rest closed."] } },
+    's241-incident-night-deploy': { trap: "Raising the quota or editing the stuck pods to make the rollout fit hides the real fault, a tag that does not exist.", why: { m: ["Roll back to the last good revision first: the old pods are still serving.", "Then ship the good upgrade; the surge of one pod fits inside the 4-pod quota. Record the change cause for the next on-call."] } },
+    's242-incident-data-tier': { trap: "Typing a new password into the Secret to make the error go away breaks whatever else already uses the old value.", why: { m: ["Copy the existing value under the key the Deployment reads; the data is already there under another key.", "A claim's spec cannot be edited: delete and recreate it, after checking the reclaim policy and that no data would be lost."] } },
+    's243-incident-node-trouble': { trap: "Removing the maintenance taint (or the nodeSelector) gets pods running but changes a reservation someone else owns.", why: { m: ["Cordon (unschedulable) and taint (needs a toleration) are separate gates; clear each on its own terms.", "Label the node for the pool, uncordon it, and tolerate the taint in the workload that must run there."] } }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -15660,6 +15818,22 @@ EOF`] }),
     var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) && !navigator.standalone && !(window.matchMedia && matchMedia('(display-mode: standalone)').matches);
     if (ios) { inst.hidden = false; inst.textContent = '⬇ Add to Home Screen'; }
     inst.onclick = function () { if (deferred) { deferred.prompt(); deferred.userChoice.finally(function () { deferred = null; inst.hidden = true; }); } else if (ios) KL.toast && KL.toast('Tap Share, then “Add to Home Screen” to install.', { sticky: true }); };
+    // after the third day of use, offer to install once (installable browsers, and iOS with its manual steps); "Not now" hides it for 30 days
+    var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
+    function lsx(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { /* storage unavailable */ } return null; }
+    var visits = []; try { visits = JSON.parse(lsx('kubedrill:visits') || '[]'); } catch (e) { visits = []; }
+    var todayK = new Date().toISOString().slice(0, 10); if (visits.indexOf(todayK) < 0) { visits.push(todayK); lsx('kubedrill:visits', JSON.stringify(visits.slice(-30))); }
+    function nudge() {
+      if (standalone || document.getElementById('instNudge') || visits.length < 3 || !(deferred || ios)) return;
+      var until = +(lsx('kubedrill:install-later') || 0); if (until > Date.now()) return;
+      var c = document.createElement('div'); c.id = 'instNudge'; c.className = 'inst-nudge'; c.setAttribute('role', 'region'); c.setAttribute('aria-label', 'Install KubeDrill');
+      c.innerHTML = '<span>Practise anywhere, even offline: add KubeDrill to your ' + (ios ? 'Home Screen' : 'device') + '. Free, no account.</span><button type="button" class="btn-primary" id="instGo">' + (ios ? 'Show me how' : 'Install') + '</button><button type="button" class="btn-secondary" id="instLater">Not now</button>';
+      document.body.appendChild(c);
+      document.getElementById('instGo').onclick = function () { c.remove(); inst.onclick(); };
+      document.getElementById('instLater').onclick = function () { lsx('kubedrill:install-later', String(Date.now() + 30 * 86400000)); c.remove(); };
+    }
+    window.addEventListener('beforeinstallprompt', function () { setTimeout(nudge, 1500); }); if (ios) setTimeout(nudge, 4000);
+    KL.pwa.nudge = nudge; KL.pwa.visits = function () { return visits.length; };
     function onMsg(e) { var d = e.data || {}; if (d.type === 'precache') { if (st.ready && navigator.serviceWorker.controller) return; st.done = d.done; st.total = d.total; st.version = d.version; st.ready = d.done >= d.total && d.total > 0; paint(); } else if (d.type === 'ready') { st.ready = true; st.version = d.version; paint(); persist(); } else if (d.type === 'version') { st.version = d.version; paint(); } }
     function persist() { if (KL.persistStorage) KL.persistStorage().then(function (ok) { KL.storagePersisted = ok; }); }
     if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
@@ -16252,16 +16426,17 @@ EOF`] }),
   }, true);
 
   // ── terminal skins ──
-  var SKINS = [['default', 'Default'], ['matrix', 'Green phosphor'], ['amber', 'Amber'], ['solar', 'Solarized dark'], ['paper', 'Paper (light)'], ['contrast', 'High contrast']];
+  var SKINS = [['default', 'Default'], ['matrix', 'Green phosphor'], ['amber', 'Amber'], ['solar', 'Solarized dark'], ['paper', 'Paper (light)'], ['contrast', 'High contrast'], ['dracula', 'Dracula'], ['nord', 'Nord'], ['gruvbox', 'Gruvbox'], ['monokai', 'Monokai'], ['tokyo', 'Tokyo night']];
   function applySkin() {
     var t = $('lrTerm'); if (!t) return; var s = ls('kl.skin') || 'default', fs = +(ls('kl.tfs') || 13);
     if (s === 'default') t.removeAttribute('data-skin'); else t.setAttribute('data-skin', s); t.style.fontSize = fs + 'px';
+    var fv = $('lrFsV'); if (fv) fv.textContent = fs + 'px'; var m = $('lrFsM'), pl = $('lrFsP'); if (m) { m.disabled = fs <= 10; m.setAttribute('aria-label', 'Smaller terminal text, now ' + fs + ' pixels'); } if (pl) { pl.disabled = fs >= 22; pl.setAttribute('aria-label', 'Larger terminal text, now ' + fs + ' pixels'); }
     var sel = $('lrSkin'); if (sel) sel.value = s;
   }
   function skinPicker() {
     var bar = document.querySelector('.lr-bar'); if (!bar || $('lrSkinBox')) { applySkin(); return; }
     var box = document.createElement('span'); box.id = 'lrSkinBox'; box.className = 'lr-skinbox';
-    box.innerHTML = '<label class="sr-only" for="lrSkin">Terminal skin</label><select id="lrSkin" title="Terminal skin">' + SKINS.map(function (s) { return '<option value="' + s[0] + '">' + s[1] + '</option>'; }).join('') + '</select><button type="button" class="btn-secondary" id="lrFsM" aria-label="Smaller terminal text">A−</button><button type="button" class="btn-secondary" id="lrFsP" aria-label="Larger terminal text">A+</button>';
+    box.innerHTML = '<label class="sr-only" for="lrSkin">Terminal skin</label><select id="lrSkin" title="Terminal skin">' + SKINS.map(function (s) { return '<option value="' + s[0] + '">' + s[1] + '</option>'; }).join('') + '</select><button type="button" class="btn-secondary" id="lrFsM" aria-label="Smaller terminal text">A−</button><button type="button" class="btn-secondary" id="lrFsP" aria-label="Larger terminal text">A+</button><output id="lrFsV" class="lr-fsv" aria-live="polite"></output>';
     var timer = bar.querySelector(':scope > #lrTimer'); bar.insertBefore(box, timer || null);
     $('lrSkin').onchange = function () { ls('kl.skin', this.value); applySkin(); var tt = $('lrTerm'); if (tt && /^(matrix|amber)$/.test(this.value)) { tt.classList.remove('crt-flick'); void tt.offsetWidth; tt.classList.add('crt-flick'); } };
     function fs(d) { var v = Math.max(10, Math.min(22, +(ls('kl.tfs') || 13) + d)); ls('kl.tfs', String(v)); applySkin(); }
@@ -17389,7 +17564,7 @@ EOF`] }),
   function save(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) { /* ignore */ } }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function pct(x) { return Math.round(x * 100); }
-  var TABS = [['weak', 'Weak spots'], ['err', 'Explain the error'], ['docs', 'Docs search'], ['review', 'Lab review'], ['plan', 'Study plan']];
+  var TABS = [['weak', 'Weak spots'], ['err', 'Explain the error'], ['docs', 'Docs search'], ['review', 'Lab review'], ['plan', 'Study plan'], ['inc', 'Incident replays'], ['lad', 'Command ladders'], ['sec', 'Security reading']];
 
   // ── weak-spot analysis ──
   function quizWeakness() {
@@ -17539,14 +17714,204 @@ EOF`] }),
 
   function draw() {
     var root = $('trRoot'); if (!root) return;
-    var body = S.tab === 'weak' ? weakHtml() : S.tab === 'plan' ? planHtml() : S.tab === 'review' ? (KL.labReview ? KL.labReview.html() : '') : mcHtml(S.tab);
-    root.innerHTML = '<div class="section-header"><div class="section-tag">Practice</div><h2 class="section-title">Trainers</h2><p class="section-desc">Four short trainers aimed at how people actually lose points: weak topics, misread errors, slow docs lookups and an unplanned calendar.</p></div>' +
+    var body = S.tab === 'weak' ? weakHtml() : S.tab === 'plan' ? planHtml() : S.tab === 'review' ? (KL.labReview ? KL.labReview.html() : '') : (S.tab === 'inc' || S.tab === 'lad' || S.tab === 'sec') ? (KL.trainersMore ? KL.trainersMore.html(S.tab) : '') : mcHtml(S.tab);
+    root.innerHTML = '<div class="section-header"><div class="section-tag">Practice</div><h2 class="section-title">Trainers</h2><p class="section-desc">Short trainers aimed at how people actually lose points: weak topics, misread errors, slow docs lookups, an unplanned calendar, slow diagnosis, long commands and risky manifests.</p></div>' +
       '<div class="an-tabs tr-tabs" role="tablist">' + TABS.map(function (t) { return '<button class="an-tab' + (S.tab === t[0] ? ' active' : '') + '" role="tab" aria-selected="' + (S.tab === t[0]) + '" data-t="' + t[0] + '">' + t[1] + (t[0] === 'review' && KL.labReview && KL.labReview.due().length ? ' (' + KL.labReview.due().length + ')' : '') + '</button>'; }).join('') + '</div>' + body;
     root.querySelectorAll('.tr-tabs .an-tab').forEach(function (b) { b.onclick = function () { S.tab = b.dataset.t; draw(); }; });
-    if (S.tab === 'weak') bindWeak(); else if (S.tab === 'plan') bindPlan(); else if (S.tab === 'review') { /* links only */ } else bindMc(S.tab);
+    if (S.tab === 'weak') bindWeak(); else if (S.tab === 'plan') bindPlan(); else if (S.tab === 'review') { /* links only */ } else if (S.tab === 'inc' || S.tab === 'lad' || S.tab === 'sec') { if (KL.trainersMore) KL.trainersMore.bind(S.tab); } else bindMc(S.tab);
   }
   KL.route('trainers', draw);
-  KL.trainers = { buildPlan: buildPlan, quizWeakness: quizWeakness, labWeakness: labWeakness };
+  KL.trainers = { draw: draw, buildPlan: buildPlan, quizWeakness: quizWeakness, labWeakness: labWeakness };
+})();
+
+</script>
+<script>/* assets/js/trainers-more.js */
+/* Trainers, three more tabs: incident replays (read the evidence, choose the next move), command ladders (type each rung, the goal grows)
+   and security reading drills (mark the risky lines in a manifest). Original scenarios written for this app; not exam questions.
+   All answers are checked in the browser; results feed the same "touch the day" streak as the other trainers. Nothing leaves this device. */
+(function () {
+  'use strict';
+  var KL = window.KL = window.KL || {};
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function $(i) { return document.getElementById(i); }
+  var KEY = 'kubedrill:trainers2';
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) { /* ignore */ } }
+  function touch() { try { KL.store && KL.store.touchDay && KL.store.touchDay(); } catch (e) { /* ignore */ } }
+  function redraw() { if (KL.trainers && KL.trainers.draw) KL.trainers.draw(); }
+
+  // ───────────────────────── data ─────────────────────────
+  // incident: steps of {ev: evidence, q, opts, ans, exp}
+  KL.incidents = [
+    { id: 'i1', title: 'Checkout returns 503 after a deploy', intro: 'A new version of `web` was rolled out ten minutes ago. Customers see 503. Nobody has touched anything since.', steps: [
+      { ev: '$ kubectl get pods -n shop\nNAME         READY   STATUS    RESTARTS   AGE\nweb-7d9-abc  0/1     Running   0          9m\nweb-7d9-def  0/1     Running   0          9m', q: 'Both pods are Running but not Ready. What do you do first?', opts: ['Delete both pods so they restart', 'kubectl describe pod web-7d9-abc and read the events', 'Scale the Deployment to 6', 'Delete the Service and recreate it'], ans: 1, exp: 'Running means the container started; Ready means the readiness probe passes. The events say why it does not. Restarting or scaling would only repeat the failure.' },
+      { ev: 'Events:\n  Warning  Unhealthy  Readiness probe failed: HTTP probe failed with statuscode: 404\nProbe: http-get http://:8080/healthz\nApp log: GET /health 200', q: 'What is the smallest correct fix?', opts: ['Remove the readiness probe', 'Point the probe at /health, the path the app serves', 'Raise initialDelaySeconds to 300', 'Give the pods more CPU'], ans: 1, exp: 'The app answers 200 on /health and 404 on /healthz. Removing the probe sends traffic to pods that might be broken; a longer delay would not change a 404.' },
+      { ev: '$ kubectl patch deploy web -n shop --type=json -p \'[{"op":"replace","path":"/spec/template/spec/containers/0/readinessProbe/httpGet/path","value":"/health"}]\'\ndeployment.apps/web patched', q: 'How do you confirm customers are served again?', opts: ['Nothing more is needed', 'kubectl rollout status deploy/web -n shop, then kubectl get endpoints web -n shop', 'kubectl get nodes', 'Restart the kubelet'], ans: 1, exp: 'A patch starts a new rollout. Wait for it, then check that the Service lists endpoints: that is the list traffic actually uses.' }] },
+    { id: 'i2', title: 'New pods stay Pending after the weekend', intro: 'A scale-up from 3 to 6 replicas left three pods Pending. The nodes look healthy.', steps: [
+      { ev: '$ kubectl get pods -n api\napi-5c-1 1/1 Running\napi-5c-2 1/1 Running\napi-5c-3 1/1 Running\napi-5c-4 0/1 Pending\napi-5c-5 0/1 Pending\napi-5c-6 0/1 Pending', q: 'Pending with no node. Which command explains it?', opts: ['kubectl logs api-5c-4', 'kubectl describe pod api-5c-4 (read the Events)', 'kubectl exec api-5c-4 -- sh', 'kubectl top pod'], ans: 1, exp: 'A pod that was never placed has no container and no logs. The scheduler writes its reason as an event on the pod.' },
+      { ev: 'Events:\n  Warning  FailedScheduling  0/3 nodes are available: 3 Insufficient cpu.\nRequests: cpu 2 (each pod)\n$ kubectl describe node worker1 | grep -A4 Allocated\n  cpu 3600m (90%)', q: 'What is the real cause, and a sensible first fix?', opts: ['The scheduler is down; restart it', 'Each pod asks for 2 CPUs and the nodes are nearly full; lower the request to what the app needs or add capacity', 'Delete the other three pods', 'Taint the nodes'], ans: 1, exp: 'Scheduling is based on requests, not on live usage. A message naming "Insufficient cpu" is the scheduler working. Measure real usage, then right-size the request or add a node.' }] },
+    { id: 'i3', title: 'A pod restarts every few minutes', intro: 'The `report` pod keeps restarting. Its logs are empty after each restart.', steps: [
+      { ev: '$ kubectl get pod report-0\nNAME       READY STATUS            RESTARTS\nreport-0   0/1   CrashLoopBackOff  7', q: 'The current container has no log yet. What do you read?', opts: ['kubectl logs report-0 --previous, and describe for the last state', 'kubectl delete pod report-0', 'kubectl get svc', 'kubectl rollout undo'], ans: 0, exp: 'The container that crashed is gone; --previous reads its log, and describe shows the last state and exit code.' },
+      { ev: 'Last State: Terminated\n  Reason: OOMKilled\n  Exit Code: 137\nLimits: memory 128Mi', q: 'What does this tell you?', opts: ['The node ran out of disk', 'The container went over its 128Mi memory limit and was killed', 'The image is missing', 'The liveness probe failed'], ans: 1, exp: 'Exit code 137 with reason OOMKilled means the kernel killed it for exceeding its memory limit.' },
+      { ev: '$ kubectl top pod report-0\nreport-0   80m   121Mi (just before it is killed)', q: 'Choose the fix.', opts: ['Remove the memory limit', 'Raise the limit with headroom (for example 256Mi) and set a matching request', 'Set the limit to 1Mi', 'Add a liveness probe'], ans: 1, exp: 'The app peaks near the limit. Give it headroom and a request that matches normal use; removing limits lets one pod starve a node.' }] },
+    { id: 'i4', title: 'The Service answers nobody', intro: 'Requests to `http://orders` time out from inside the cluster. The pods are Ready.', steps: [
+      { ev: '$ kubectl get endpoints orders\nNAME     ENDPOINTS   AGE\norders   <none>      3d', q: 'What does an empty endpoints list point at?', opts: ['The Service selector matches no Ready pod', 'DNS is broken cluster-wide', 'The nodes are out of IPs', 'etcd is down'], ans: 0, exp: 'Endpoints are built from pods whose labels match the Service selector and that are Ready. None means a label mismatch or no Ready pods.' },
+      { ev: '$ kubectl get svc orders -o jsonpath=\'{.spec.selector}\'\n{"app":"order"}\n$ kubectl get pods --show-labels\norders-6b  1/1 Running  app=orders', q: 'What is wrong and where do you fix it?', opts: ['The pod label should be changed; it is in the Service', 'The selector says app=order, the pods say app=orders; correct the Service selector', 'Add a NetworkPolicy', 'Recreate the namespace'], ans: 1, exp: 'One missing letter. Fix the Service selector (the narrowest change) and the endpoints appear within moments.' }] },
+    { id: 'i5', title: 'A database claim never binds', intro: 'The StatefulSet `db-0` is Pending after a migration to a new storage class.', steps: [
+      { ev: '$ kubectl get pvc\ndata-db-0   Pending   fast-ssd\n$ kubectl describe pvc data-db-0\n  Warning  ProvisioningFailed  storageclass.storage.k8s.io "fast-ssd" not found', q: 'What do you check?', opts: ['kubectl get storageclass', 'kubectl get nodes', 'kubectl get ingress', 'kubectl get quota'], ans: 0, exp: 'The claim names a StorageClass; the event says it does not exist. List what does exist.' },
+      { ev: '$ kubectl get storageclass\nstandard (default)   rancher.io/local-path\nfast                 rancher.io/local-path', q: 'The class is called `fast`. How do you correct the claim?', opts: ['Edit the PVC storageClassName in place', 'A PVC\'s storageClassName is immutable: delete the unbound claim and recreate the StatefulSet claim template with `fast`', 'Rename the StorageClass', 'Add a PV by hand with any name'], ans: 1, exp: 'Most PVC fields cannot change after creation. Because this claim never bound, deleting it loses nothing; fix the volumeClaimTemplate so new claims use the right class.' }] },
+    { id: 'i6', title: 'Calls to the database time out after a security change', intro: 'A NetworkPolicy was added to protect `db`. Now `api` cannot connect; `curl` hangs instead of printing an error.', steps: [
+      { ev: '$ kubectl exec api-0 -- nc -zv db 5432\n(hangs, then: timed out)', q: 'A hang rather than "refused". What does that suggest?', opts: ['The port is closed on the pod', 'Traffic is being silently dropped, typically by a NetworkPolicy', 'The image is wrong', 'DNS returned no answer'], ans: 1, exp: 'A closed port answers "connection refused". Silent drops that look like hangs are the signature of a policy or firewall.' },
+      { ev: '$ kubectl get netpol -n data -o yaml (trimmed)\nspec:\n  podSelector: {matchLabels: {app: db}}\n  policyTypes: [Ingress]\n  ingress:\n  - from:\n    - podSelector: {matchLabels: {app: web}}', q: 'The caller is labelled app=api. Best fix?', opts: ['Delete the NetworkPolicy', 'Add an ingress rule allowing pods labelled app=api on port 5432', 'Label the api pods app=web', 'Make the policy podSelector empty'], ans: 1, exp: 'Add the single allowance you need. Deleting the policy removes the protection; relabelling pods to match is a hidden dependency.' }] }
+  ];
+
+  // ladder: rungs of {g: goal, need: [regex strings that must all match the normalised command], ex: an accepted example, tip}
+  KL.ladders = [
+    { id: 'l1', title: 'Find the pods', ns: 'shop', rungs: [
+      { g: 'List the pods in namespace `shop`.', need: ['^kubectl get (pods?|po)\\b', '(-n|--namespace)[ =]shop'], ex: 'kubectl get pods -n shop', tip: 'Namespaces scope almost everything.' },
+      { g: 'Same, with node and IP columns.', need: ['^kubectl get (pods?|po)\\b', '(-n|--namespace)[ =]shop', '(-o|--output)[ =]wide'], ex: 'kubectl get pods -n shop -o wide', tip: '-o wide adds NODE and IP: the first thing to check for a scheduling question.' },
+      { g: 'Only pods labelled `app=web`.', need: ['^kubectl get (pods?|po)\\b', '(-n|--namespace)[ =]shop', '(-l|--selector)[ =]app=web'], ex: 'kubectl get pods -n shop -l app=web', tip: 'Selectors are how Services and Deployments find pods too.' },
+      { g: 'Only the names of those pods, one per line, nothing else.', need: ['^kubectl get (pods?|po)\\b', '(-l|--selector)[ =]app=web', '(-o|--output)[ =]name'], ex: 'kubectl get pods -n shop -l app=web -o name', tip: '-o name prints pod/name: ideal for loops and xargs.' },
+      { g: 'All pods in the namespace, sorted by restart count.', need: ['^kubectl get (pods?|po)\\b', '(-n|--namespace)[ =]shop', '--sort-by[ =]\\S*restartCount'], ex: "kubectl get pods -n shop --sort-by='.status.containerStatuses[0].restartCount'", tip: 'Sorting by restart count surfaces crash-looping pods in one glance.' }] },
+    { id: 'l2', title: 'Write YAML fast', ns: 'default', rungs: [
+      { g: 'Create a pod `web` running `nginx` (run it).', need: ['^kubectl run web\\b', '--image[ =]nginx'], ex: 'kubectl run web --image=nginx', tip: 'kubectl run is the fastest way to get a pod.' },
+      { g: 'Do not create it: print the YAML for that pod.', need: ['^kubectl run web\\b', '--image[ =]nginx', '--dry-run=client', '(-o|--output)[ =]yaml'], ex: 'kubectl run web --image=nginx --dry-run=client -o yaml', tip: '--dry-run=client -o yaml is the exam habit: generate, edit, apply.' },
+      { g: 'Print YAML for a Deployment `api` with image `nginx` and 3 replicas, without creating it.', need: ['^kubectl create (deployment|deploy) api\\b', '--image[ =]nginx', '--replicas[ =]3', '--dry-run=client', '(-o|--output)[ =]yaml'], ex: 'kubectl create deployment api --image=nginx --replicas=3 --dry-run=client -o yaml', tip: 'create deployment accepts --replicas on current versions.' },
+      { g: 'Expose Deployment `api` as a Service on port 80 (just create it).', need: ['^kubectl expose (deployment|deploy)( |/)api\\b', '--port[ =]80'], ex: 'kubectl expose deployment api --port=80', tip: 'expose reads the selector from the Deployment, so it cannot get it wrong.' }] },
+    { id: 'l3', title: 'Debug a crashing pod', ns: 'default', rungs: [
+      { g: 'Show the logs of pod `app-1`.', need: ['^kubectl logs (pod/)?app-1\\b'], ex: 'kubectl logs app-1', tip: 'Start with the logs, then the events.' },
+      { g: 'The container just crashed: show the logs of the previous container.', need: ['^kubectl logs (pod/)?app-1\\b', '(--previous|-p)\\b'], ex: 'kubectl logs app-1 --previous', tip: 'A restarted container has a fresh, empty log; --previous reads the crashed one.' },
+      { g: 'Read the last state, exit code and events of the pod.', need: ['^kubectl describe (pod|po)[ /]app-1\\b'], ex: 'kubectl describe pod app-1', tip: 'Exit code 137 = killed (often OOM); 1 = the app failed.' },
+      { g: 'List all events in the namespace, oldest first, sorted by time.', need: ['^kubectl get (events?|ev)\\b', '--sort-by[ =]\\S*lastTimestamp|--sort-by[ =]\\S*creationTimestamp|--sort-by[ =]\\S*metadata'], ex: 'kubectl get events --sort-by=.lastTimestamp', tip: 'Events are not sorted by default.' },
+      { g: 'Open a shell in the running pod `app-2`.', need: ['^kubectl exec\\b', '\\bapp-2\\b', '(-it|-ti|-i -t|-t -i)', '(sh|bash)$'], ex: 'kubectl exec -it app-2 -- sh', tip: 'Use sh; many minimal images have no bash.' }] },
+    { id: 'l4', title: 'Pull exactly one value', ns: 'default', rungs: [
+      { g: 'Print the names of all nodes, space separated, with jsonpath.', need: ['^kubectl get (nodes?|no)\\b', '-o[ =]?jsonpath'], ex: "kubectl get nodes -o jsonpath='{.items[*].metadata.name}'", tip: 'items[*] loops over a list.' },
+      { g: 'Print the image of the first container of Deployment `web`.', need: ['^kubectl get (deployment|deploy)[ /]web\\b', '-o[ =]?jsonpath', 'containers\\[0\\]\\.image'], ex: "kubectl get deploy web -o jsonpath='{.spec.template.spec.containers[0].image}'", tip: 'Walk the same path you would see in the YAML.' },
+      { g: 'Show pods as a table with columns NAME and NODE using custom-columns.', need: ['^kubectl get (pods?|po)\\b', '-o[ =]?custom-columns', 'NAME', 'NODE'], ex: 'kubectl get pods -o custom-columns=NAME:.metadata.name,NODE:.spec.nodeName', tip: 'custom-columns makes your own table.' },
+      { g: 'Print the decoded value of key `password` of Secret `db`.', need: ['^kubectl get secret[ /]db\\b', '-o[ =]?jsonpath', 'password', 'base64( -d| --decode| -D)'], ex: "kubectl get secret db -o jsonpath='{.data.password}' | base64 -d", tip: 'Secrets are base64-encoded, not encrypted.' }] },
+    { id: 'l5', title: 'Roll out and roll back', ns: 'shop', rungs: [
+      { g: 'Change the image of container `web` in Deployment `web` to `nginx:1.26`.', need: ['^kubectl set image\\b', '(deployment|deploy)[ /]web', 'web=nginx:1\\.26'], ex: 'kubectl set image deployment/web web=nginx:1.26', tip: 'set image is the quickest controlled change.' },
+      { g: 'Watch that rollout until it finishes.', need: ['^kubectl rollout status\\b', '(deployment|deploy)[ /]web'], ex: 'kubectl rollout status deployment/web', tip: 'It exits non-zero if the rollout fails: handy in scripts.' },
+      { g: 'List the revision history of Deployment `web`.', need: ['^kubectl rollout history\\b', '(deployment|deploy)[ /]web'], ex: 'kubectl rollout history deployment/web', tip: 'Use --revision=N to see what a revision contained.' },
+      { g: 'The new version is bad: roll back to the previous revision.', need: ['^kubectl rollout undo\\b', '(deployment|deploy)[ /]web'], ex: 'kubectl rollout undo deployment/web', tip: 'undo creates a new revision that matches the old one.' }] },
+    { id: 'l6', title: 'Grant access (RBAC)', ns: 'dev', rungs: [
+      { g: 'Create Role `pod-reader` in `dev` allowing get, list and watch on pods.', need: ['^kubectl create role pod-reader\\b', '--verb[ =]\\S*get\\S*list\\S*watch|--verb[ =]\\S*list\\S*get', '--resource[ =]pods?', '(-n|--namespace)[ =]dev'], ex: 'kubectl create role pod-reader --verb=get,list,watch --resource=pods -n dev', tip: 'Roles are namespaced; ClusterRoles are not.' },
+      { g: 'Bind it to user `jane` with a RoleBinding named `jane-reads` in `dev`.', need: ['^kubectl create rolebinding jane-reads\\b', '--role[ =]pod-reader', '--user[ =]jane', '(-n|--namespace)[ =]dev'], ex: 'kubectl create rolebinding jane-reads --role=pod-reader --user=jane -n dev', tip: 'A Role grants nothing until it is bound.' },
+      { g: 'Check whether `jane` can list pods in `dev`.', need: ['^kubectl auth can-i\\b', '\\blist\\b', '\\bpods?\\b', '--as[ =]jane', '(-n|--namespace)[ =]dev'], ex: 'kubectl auth can-i list pods --as=jane -n dev', tip: 'can-i with --as is how you test RBAC without logging in as someone.' }] }
+  ];
+
+  // security drills: lines of [text, risky?, why]
+  KL.secDrills = [
+    { id: 'p1', title: 'A pod spec', lines: [
+      ['apiVersion: v1', 0], ['kind: Pod', 0], ['metadata:', 0], ['  name: tools', 0], ['spec:', 0], ['  hostPID: true', 1, 'Shares the node\'s process namespace: the container can see and signal host processes.'],
+      ['  containers:', 0], ['  - name: t', 0], ['    image: ubuntu:latest', 1, 'An unpinned tag changes under you and cannot be audited; pin a version or a digest.'],
+      ['    securityContext:', 0], ['      privileged: true', 1, 'A privileged container has almost every host capability: a container escape in one line.'],
+      ['      runAsUser: 0', 1, 'Runs as root. Prefer a non-root user and runAsNonRoot: true.'], ['    env:', 0], ['    - name: DB_PASSWORD', 0], ['      value: "hunter2"', 1, 'A literal secret in the manifest ends up in git and in `kubectl get pod -o yaml`. Use a Secret reference.'],
+      ['    volumeMounts:', 0], ['    - {name: host, mountPath: /host}', 0], ['  volumes:', 0], ['  - name: host', 0], ['    hostPath: {path: /}', 1, 'Mounts the node\'s whole filesystem into the pod.']] },
+    { id: 'p2', title: 'A Role and its binding', lines: [
+      ['apiVersion: rbac.authorization.k8s.io/v1', 0], ['kind: ClusterRole', 0], ['metadata:', 0], ['  name: helper', 0], ['rules:', 0], ['- apiGroups: [""]', 0], ['  resources: ["pods", "pods/log"]', 0], ['  verbs: ["get", "list"]', 0],
+      ['- apiGroups: [""]', 0], ['  resources: ["secrets"]', 1, 'Read access to Secrets across the cluster exposes every credential, including service-account tokens.'], ['  verbs: ["*"]', 1, 'A wildcard verb includes create, update and delete.'],
+      ['---', 0], ['kind: ClusterRoleBinding', 0], ['subjects:', 0], ['- kind: Group', 0], ['  name: system:authenticated', 1, 'Every authenticated user (including anyone with any valid identity) gets this role.'], ['roleRef:', 0], ['  kind: ClusterRole', 0], ['  name: helper', 0]] },
+    { id: 'p3', title: 'A NetworkPolicy', lines: [
+      ['apiVersion: networking.k8s.io/v1', 0], ['kind: NetworkPolicy', 0], ['metadata:', 0], ['  name: db-access', 0], ['  namespace: data', 0], ['spec:', 0], ['  podSelector:', 0], ['    matchLabels: {app: db}', 0], ['  policyTypes: ["Ingress", "Egress"]', 0], ['  ingress:', 0],
+      ['  - from:', 0], ['    - ipBlock: {cidr: 0.0.0.0/0}', 1, 'Allows the whole internet (and every pod) to reach the database, which defeats the policy.'], ['    - namespaceSelector: {}', 1, 'An empty namespaceSelector matches every namespace: any pod anywhere in the cluster can connect.'], ['    ports:', 0], ['    - {port: 5432}', 0], ['  egress:', 0], ['  - {}', 1, 'An empty egress rule allows all outbound traffic: a compromised pod can exfiltrate freely.']] },
+    { id: 'p4', title: 'A Deployment template', lines: [
+      ['apiVersion: apps/v1', 0], ['kind: Deployment', 0], ['metadata: {name: agent}', 0], ['spec:', 0], ['  template:', 0], ['    spec:', 0], ['      hostNetwork: true', 1, 'The pod uses the node\'s network stack and can reach node-local services and ports.'], ['      automountServiceAccountToken: true', 1, 'The API token is mounted although this agent never calls the API; turn it off when unused.'],
+      ['      containers:', 0], ['      - name: a', 0], ['        image: registry.example.com/agent@sha256:4f1c…', 0], ['        securityContext:', 0], ['          allowPrivilegeEscalation: true', 1, 'Lets a process gain more privileges than its parent (setuid binaries, for example).'], ['          readOnlyRootFilesystem: false', 1, 'A writable root filesystem lets an attacker drop tools and modify binaries.'],
+      ['          capabilities: {drop: ["ALL"]}', 0], ['        volumeMounts:', 0], ['        - {name: sock, mountPath: /var/run/docker.sock}', 1, 'Access to the container runtime socket is root on the node.'], ['      volumes:', 0], ['      - {name: sock, hostPath: {path: /var/run/docker.sock}}', 1, 'The other half of the same problem: the runtime socket from the host.']] },
+    { id: 'p5', title: 'API server flags', lines: [
+      ['- kube-apiserver', 0], ['    - --advertise-address=10.0.0.10', 0], ['    - --anonymous-auth=true', 1, 'Unauthenticated requests are treated as system:anonymous; keep this off unless you know why you need it.'], ['    - --authorization-mode=AlwaysAllow', 1, 'Every authenticated request is allowed: RBAC is not consulted at all. Use Node,RBAC.'],
+      ['    - --client-ca-file=/etc/kubernetes/pki/ca.crt', 0], ['    - --enable-admission-plugins=NodeRestriction', 0], ['    - --etcd-cafile=/etc/kubernetes/pki/etcd/ca.crt', 0], ['    - --profiling=true', 1, 'Exposes profiling endpoints that leak internals and cost CPU; the hardening guides turn it off.'],
+      ['    - --tls-cert-file=/etc/kubernetes/pki/apiserver.crt', 0], ['    - --tls-private-key-file=/etc/kubernetes/pki/apiserver.key', 0], ['    - --audit-log-path=', 1, 'An empty audit path means no audit log: you cannot reconstruct who did what.']] },
+    { id: 'p6', title: 'A namespace and its secret', lines: [
+      ['apiVersion: v1', 0], ['kind: Namespace', 0], ['metadata:', 0], ['  name: payments', 0], ['  labels:', 0], ['    pod-security.kubernetes.io/enforce: privileged', 1, 'The privileged level allows anything: the namespace enforces nothing. Use baseline or restricted.'], ['---', 0], ['apiVersion: v1', 0], ['kind: Secret', 0], ['metadata: {name: stripe, namespace: payments}', 0], ['type: Opaque', 0],
+      ['stringData:', 0], ['  api-key: sk_live_51Hxxxxxxxxxxxx', 1, 'A real-looking key committed in plain text. Keep secrets out of git: sealed/external secret tools, or create them at deploy time.'], ['---', 0], ['apiVersion: v1', 0], ['kind: ConfigMap', 0], ['metadata: {name: app, namespace: payments}', 0], ['data:', 0], ['  LOG_LEVEL: info', 0], ['  DB_URL: postgres://admin:S3cret@db:5432/pay', 1, 'A credential inside a ConfigMap: ConfigMaps are readable by anyone who can read config and are not protected like Secrets.']] }
+  ];
+
+  // ───────────────────────── trainer state ─────────────────────────
+  var S = { inc: null, lad: null, sec: null };
+  function norm(c) { c = String(c || '').trim().replace(/\s+/g, ' '); return c.replace(/^k /, 'kubectl ').replace(/^kubectl\s+--namespace[ =]\S+\s+/, 'kubectl '); }
+  function rungOk(r, cmd) { var c = norm(cmd); return r.need.every(function (re) { try { return new RegExp(re, 'i').test(c); } catch (e) { return false; } }); }
+  KL.ladderCheck = rungOk;
+
+  // ── incident replays ──
+  function incHtml() {
+    var d = load(), done = d.incDone || {};
+    if (!S.inc) {
+      return '<div class="tr-card"><h3>Incident replays</h3><p class="pro-note">Read the evidence the way you would at 2 a.m., then choose the next move. Each replay is 2 to 3 steps, with the reason after every choice. Scenarios are written for this app; they are practice, not a prediction of any exam.</p><div class="tr-inclist">' +
+        KL.incidents.map(function (x) { return '<button class="tr-inc" data-inc="' + x.id + '"><b>' + esc(x.title) + '</b><small>' + x.steps.length + ' steps' + (done[x.id] ? ' · done' : '') + '</small></button>'; }).join('') + '</div></div>';
+    }
+    var inc = KL.incidents.filter(function (x) { return x.id === S.inc.id; })[0], st = inc.steps[S.inc.i];
+    if (!st) { var pct = Math.round(S.inc.ok / inc.steps.length * 100); return '<div class="tr-card"><h3>' + esc(inc.title) + ': ' + S.inc.ok + ' of ' + inc.steps.length + ' right</h3><p>' + (pct === 100 ? 'Clean replay.' : 'Worth one more pass: the wrong turns here are the usual ones.') + '</p><p><button class="btn-primary" id="incAgain">Another replay</button></p></div>'; }
+    var a = S.inc.picked;
+    return '<div class="tr-card tr-incbox"><div class="tr-meta">' + esc(inc.title) + ' · step ' + (S.inc.i + 1) + ' of ' + inc.steps.length + '</div>' + (S.inc.i === 0 ? '<p>' + esc(inc.intro).replace(/`([^`]+)`/g, '<code>$1</code>') + '</p>' : '') +
+      '<pre class="tr-err tr-ev">' + esc(st.ev) + '</pre><h3 class="tr-q">' + esc(st.q) + '</h3><div class="tr-opts">' + st.opts.map(function (o, k) { var cls = a === null ? '' : (k === st.ans ? ' good' : (k === a ? ' bad' : ' dim')); return '<button class="tr-opt' + cls + '" data-k="' + k + '"' + (a !== null ? ' disabled' : '') + '>' + esc(o) + '</button>'; }).join('') + '</div>' +
+      (a !== null ? '<p class="tr-exp" role="status"><b>' + (a === st.ans ? 'Right.' : 'Not quite.') + '</b> ' + esc(st.exp) + '</p><p><button class="btn-primary" id="incNext">' + (S.inc.i + 1 < inc.steps.length ? 'Next step' : 'Finish') + '</button></p>' : '') + '</div>';
+  }
+  function incBind() {
+    document.querySelectorAll('.tr-inc').forEach(function (b) { b.onclick = function () { S.inc = { id: b.dataset.inc, i: 0, ok: 0, picked: null }; redraw(); }; });
+    document.querySelectorAll('.tr-incbox .tr-opt').forEach(function (b) { b.onclick = function () {
+      var inc = KL.incidents.filter(function (x) { return x.id === S.inc.id; })[0], st = inc.steps[S.inc.i]; S.inc.picked = +b.dataset.k; if (S.inc.picked === st.ans) S.inc.ok++;
+      if (S.inc.i + 1 >= inc.steps.length) { var d = load(); d.incDone = d.incDone || {}; d.incDone[inc.id] = 1; save(d); } touch(); redraw(); var nx = $('incNext'); if (nx) nx.focus(); }; });
+    var nx = $('incNext'); if (nx) nx.onclick = function () { S.inc.i++; S.inc.picked = null; redraw(); };
+    var ag = $('incAgain'); if (ag) ag.onclick = function () { S.inc = null; redraw(); };
+  }
+
+  // ── command ladders ──
+  function ladHtml() {
+    var d = load(), done = d.ladDone || {};
+    if (!S.lad) {
+      return '<div class="tr-card"><h3>Command ladders</h3><p class="pro-note">Each ladder starts with a simple command and the goal grows one rung at a time. Type the command; short forms such as <code>k</code> for <code>kubectl</code> and <code>-n</code> for <code>--namespace</code> are accepted. Checking is on the command text, so flag order does not matter.</p><div class="tr-inclist">' +
+        KL.ladders.map(function (x) { return '<button class="tr-inc" data-lad="' + x.id + '"><b>' + esc(x.title) + '</b><small>' + x.rungs.length + ' rungs' + (done[x.id] ? ' · climbed' : '') + '</small></button>'; }).join('') + '</div></div>';
+    }
+    var lad = KL.ladders.filter(function (x) { return x.id === S.lad.id; })[0], r = lad.rungs[S.lad.i];
+    if (!r) return '<div class="tr-card"><h3>' + esc(lad.title) + ': climbed</h3><p>All ' + lad.rungs.length + ' rungs' + (S.lad.hints ? ' (' + S.lad.hints + ' shown answers)' : ' without a shown answer') + '.</p><p><button class="btn-primary" id="ladAgain">Another ladder</button></p></div>';
+    return '<div class="tr-card tr-ladbox"><div class="tr-meta">' + esc(lad.title) + ' · rung ' + (S.lad.i + 1) + ' of ' + lad.rungs.length + '</div><div class="tr-rungs" aria-hidden="true">' + lad.rungs.map(function (_, k) { return '<i class="' + (k < S.lad.i ? 'on' : k === S.lad.i ? 'cur' : '') + '"></i>'; }).join('') + '</div>' +
+      '<h3 class="tr-q">' + esc(r.g).replace(/`([^`]+)`/g, '<code>$1</code>') + '</h3><form id="ladForm" autocomplete="off"><label class="sr-only" for="ladIn">Your command</label><input id="ladIn" class="tr-input" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="kubectl …" value="' + esc(S.lad.draft || '') + '"> <button class="btn-primary" type="submit">Check</button> <button class="btn-quiet" type="button" id="ladShow">Show an answer</button></form>' +
+      '<p id="ladMsg" class="tr-exp" role="status">' + (S.lad.msg || '') + '</p></div>';
+  }
+  function ladBind() {
+    document.querySelectorAll('[data-lad]').forEach(function (b) { b.onclick = function () { S.lad = { id: b.dataset.lad, i: 0, hints: 0, msg: '' }; redraw(); var i = $('ladIn'); if (i) i.focus(); }; });
+    var f = $('ladForm'); if (f) {
+      var lad = KL.ladders.filter(function (x) { return x.id === S.lad.id; })[0], r = lad.rungs[S.lad.i];
+      f.onsubmit = function (e) { e.preventDefault(); var v = $('ladIn').value;
+        if (rungOk(r, v)) { S.lad.i++; S.lad.msg = '<b>Right.</b> ' + esc(r.tip); S.lad.draft = ''; if (S.lad.i >= lad.rungs.length) { var d = load(); d.ladDone = d.ladDone || {}; d.ladDone[lad.id] = 1; save(d); } touch(); redraw(); var i2 = $('ladIn'); if (i2) i2.focus(); }
+        else { S.lad.draft = v; $('ladMsg').innerHTML = '<b>Not yet.</b> It must reach the goal exactly as written; check the resource, the namespace and the flags.'; $('ladIn').focus(); } };
+      $('ladShow').onclick = function () { S.lad.hints++; S.lad.draft = ''; $('ladMsg').innerHTML = 'One accepted answer: <code>' + esc(r.ex) + '</code>'; $('ladIn').value = r.ex; $('ladIn').focus(); };
+    }
+    var ag = $('ladAgain'); if (ag) ag.onclick = function () { S.lad = null; redraw(); };
+  }
+
+  // ── security reading drills ──
+  function secHtml() {
+    var d = load(), done = d.secDone || {};
+    if (!S.sec) {
+      return '<div class="tr-card"><h3>Security reading drills</h3><p class="pro-note">Read a manifest the way a reviewer does: tap every line that is a risk, then check. You are scored on what you found and on what you flagged wrongly. The snippets are invented examples of common mistakes.</p><div class="tr-inclist">' +
+        KL.secDrills.map(function (x) { return '<button class="tr-inc" data-sec="' + x.id + '"><b>' + esc(x.title) + '</b><small>' + x.lines.filter(function (l) { return l[1]; }).length + ' risks hidden' + (done[x.id] ? ' · done' : '') + '</small></button>'; }).join('') + '</div></div>';
+    }
+    var s = KL.secDrills.filter(function (x) { return x.id === S.sec.id; })[0], chk = S.sec.checked;
+    var risky = s.lines.filter(function (l) { return l[1]; }).length, hit = 0, falsePos = 0;
+    var rows = s.lines.map(function (l, k) {
+      var on = S.sec.sel[k], cls = 'tr-sl' + (on ? ' on' : '');
+      if (chk) { if (l[1] && on) { cls += ' good'; hit++; } else if (l[1]) cls += ' miss'; else if (on) { cls += ' bad'; falsePos++; } }
+      return '<li><button type="button" class="' + cls + '" data-ln="' + k + '" aria-pressed="' + (on ? 'true' : 'false') + '"' + (chk ? ' disabled' : '') + '><code>' + esc(l[0]) + '</code></button>' + (chk && l[1] ? '<p class="tr-why"><b>' + (on ? 'Found: ' : 'Missed: ') + '</b>' + esc(l[2]) + '</p>' : '') + (chk && !l[1] && on ? '<p class="tr-why"><b>Fine line.</b> Nothing risky here on its own.</p>' : '') + '</li>';
+    }).join('');
+    return '<div class="tr-card tr-secbox"><div class="tr-meta">' + esc(s.title) + ' · ' + risky + ' risky lines</div><ol class="tr-lines">' + rows + '</ol>' +
+      (chk ? '<p class="tr-exp" role="status"><b>' + hit + ' of ' + risky + ' risks found, ' + falsePos + ' wrong flag' + (falsePos === 1 ? '' : 's') + '.</b></p><p><button class="btn-primary" id="secAgain">Another snippet</button></p>' : '<p><button class="btn-primary" id="secCheck">Check my flags</button> <button class="btn-quiet" id="secBack">Back</button></p>') + '</div>';
+  }
+  function secBind() {
+    document.querySelectorAll('[data-sec]').forEach(function (b) { b.onclick = function () { S.sec = { id: b.dataset.sec, sel: {}, checked: false }; redraw(); }; });
+    document.querySelectorAll('.tr-sl').forEach(function (b) { b.onclick = function () { var k = b.dataset.ln; S.sec.sel[k] = !S.sec.sel[k]; b.classList.toggle('on', !!S.sec.sel[k]); b.setAttribute('aria-pressed', S.sec.sel[k] ? 'true' : 'false'); }; });
+    var c = $('secCheck'); if (c) c.onclick = function () { S.sec.checked = true; var d = load(); d.secDone = d.secDone || {}; d.secDone[S.sec.id] = 1; save(d); touch(); redraw(); };
+    var a = $('secAgain'); if (a) a.onclick = function () { S.sec = null; redraw(); };
+    var b = $('secBack'); if (b) b.onclick = function () { S.sec = null; redraw(); };
+  }
+
+  KL.trainersMore = {
+    tabs: [['inc', 'Incident replays'], ['lad', 'Command ladders'], ['sec', 'Security reading']],
+    html: function (t) { return t === 'inc' ? incHtml() : t === 'lad' ? ladHtml() : secHtml(); },
+    bind: function (t) { if (t === 'inc') incBind(); else if (t === 'lad') ladBind(); else secBind(); }
+  };
 })();
 
 </script>
@@ -18715,6 +19080,320 @@ EOF`] }),
     setTimeout(function () { var r = KL.runner && KL.runner.cur(), chips = document.querySelector('.lr-chips'); if (!r || !chips || chips.querySelector('.fid')) return; var a = document.createElement('a'); a.href = '#fidelity'; a.className = 'fid-link'; a.innerHTML = KL.fid.badge(r.lab); a.title = 'How faithful is this lab? Click for details.'; chips.appendChild(a); }, 40);
   });
 })();
+
+</script>
+<script>/* assets/js/glossary.js */
+/* Glossary page (#glossary): searchable terms with a "practise it" link, and "Why" cards (a question on the front, the reason on the back, flip to check).
+   Definitions are short and original. Everything is local; "got it" marks are kept on this device. */
+(function () {
+  'use strict';
+  var KL = window.KL = window.KL || {};
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function $(i) { return document.getElementById(i); }
+  var KEY = 'kubedrill:why';
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) { /* ignore */ } }
+
+  // category per term; [definition, category, lab id to practise or '']
+  var CAT = { core: 'Core', work: 'Workloads', net: 'Networking', store: 'Storage', sec: 'Security', ops: 'Operations' };
+  var BASE = { 'control plane': 'core', 'API server': 'core', etcd: 'core', scheduler: 'core', kubelet: 'core', 'kube-proxy': 'net', controller: 'core', reconcile: 'core', pod: 'work', ReplicaSet: 'work', Deployment: 'work', StatefulSet: 'work', DaemonSet: 'work', maxSurge: 'work', maxUnavailable: 'work', 'readiness probe': 'work', 'liveness probe': 'work', Service: 'net', endpoints: 'net', ClusterIP: 'net', NetworkPolicy: 'net', CoreDNS: 'net', PersistentVolume: 'store', PersistentVolumeClaim: 'store', StorageClass: 'store', ConfigMap: 'work', Secret: 'sec', requests: 'work', limits: 'work', 'QoS class': 'work', taint: 'work', toleration: 'work', affinity: 'work', RBAC: 'sec', Role: 'sec', ClusterRole: 'sec', ServiceAccount: 'sec', namespace: 'core', CRD: 'ops', operator: 'ops', 'Helm chart': 'ops', Kustomize: 'ops', GitOps: 'ops', 'admission controller': 'sec' };
+  var LAB = { etcd: 's236-selective-restore', scheduler: 's07-scheduling', 'readiness probe': 's237-observability-evidence', 'liveness probe': 's237-observability-evidence', NetworkPolicy: 's12-netpol-isolate', RBAC: 's11-rbac-sa', ServiceAccount: 's22-sa-token', taint: 's238-two-workers-four-rules', toleration: 's238-two-workers-four-rules', affinity: 's238-two-workers-four-rules', StorageClass: 's160-pvc-expand', PersistentVolumeClaim: 's160-pvc-expand', Deployment: 's06-rollout-rollback', requests: 's119-quota-limitrange', limits: 's119-quota-limitrange', endpoints: 's04-no-endpoints', Service: 's04-no-endpoints', ConfigMap: 's05-config-error', Secret: 's05-config-error' };
+  var MORE = {
+    'Ingress': ['An API object that routes outside HTTP(S) traffic to Services by host and path. It needs an ingress controller to do anything.', 'net'],
+    'Gateway API': ['The newer family of routing objects (Gateway, HTTPRoute) that separates who runs the proxy from who owns the routes.', 'net'],
+    'NodePort': ['A Service type that opens the same port on every node and forwards it to the Service.', 'net'],
+    'LoadBalancer': ['A Service type that asks the cloud for an external load balancer in front of the Service.', 'net'],
+    'headless Service': ['A Service with `clusterIP: None`: DNS returns the pod IPs directly. StatefulSets use one for stable names.', 'net'],
+    'DNS search path': ['The list of suffixes (`ns.svc.cluster.local`, …) a pod tries when you use a short name; ndots decides how many dots count as a full name.', 'net'],
+    'CNI': ['The plugin interface that gives pods their network. Without a working CNI, nodes stay NotReady.', 'net'],
+    'kube-dns': ['The older name of the cluster DNS Service; today CoreDNS answers behind it.', 'net'],
+    'Job': ['A controller that runs pods to completion, retrying until a set number succeed.', 'work'],
+    'CronJob': ['Creates Jobs on a schedule. `concurrencyPolicy` decides what happens when runs overlap.', 'work'],
+    'init container': ['A container that must finish before the app containers start; used for waiting on a dependency or preparing files.', 'work'],
+    'sidecar': ['A helper container that runs next to the app in the same pod and shares its network and volumes (log shipper, proxy).', 'work'],
+    'label': ['A key=value tag on an object. Selectors use labels to find things; they are how Services and Deployments pick pods.', 'core'],
+    'selector': ['A query over labels. If a Service selector matches no Ready pod, the Service has no endpoints.', 'core'],
+    'annotation': ['Metadata for tools and humans. Unlike labels, annotations are not used to select objects.', 'core'],
+    'finalizer': ['A marker that stops an object from being removed until a controller finishes its cleanup. A stuck Terminating object often has one.', 'core'],
+    'ownerReference': ['A link from a child to its owner (pod to ReplicaSet). Deleting the owner deletes its children.', 'core'],
+    'resourceVersion': ['A counter the API server bumps on every change; clients use it for watches and to detect conflicting edits.', 'core'],
+    'watch': ['A long-lived request that streams changes to objects. Controllers and kubelets use it instead of polling.', 'core'],
+    'static pod': ['A pod run directly by a kubelet from a manifest file on the node (the control plane on kubeadm clusters).', 'ops'],
+    'kubeadm': ['The tool that bootstraps and upgrades a cluster by writing manifests and certificates for the control plane.', 'ops'],
+    'kubeconfig': ['The file that holds clusters, users and contexts that kubectl uses. `KUBECONFIG` can point to several.', 'ops'],
+    'context': ['A named (cluster, user, namespace) triple in a kubeconfig. The wrong current context is a classic outage cause.', 'ops'],
+    'drain': ['Evict the pods from a node (and cordon it) before maintenance. A PodDisruptionBudget can block it.', 'ops'],
+    'cordon': ['Mark a node unschedulable so no new pods land on it; running pods stay.', 'ops'],
+    'PodDisruptionBudget': ['A limit on how many pods of an app may be voluntarily down at once; it protects availability during drains.', 'ops'],
+    'HorizontalPodAutoscaler': ['Changes the replica count of a workload from a metric such as CPU. It needs requests and a metrics source.', 'ops'],
+    'VerticalPodAutoscaler': ['Recommends or applies better requests and limits for a workload over time.', 'ops'],
+    'metrics-server': ['The small add-on that provides live CPU and memory numbers for `kubectl top` and for the HPA.', 'ops'],
+    'priorityClass': ['A named priority for pods. Under pressure, the scheduler can evict lower-priority pods to place higher ones.', 'work'],
+    'preemption': ['The scheduler evicting lower-priority pods to make room for a pending higher-priority pod.', 'work'],
+    'topology spread': ['A rule that spreads replicas across zones or nodes so one failure does not take them all.', 'work'],
+    'nodeSelector': ['The simplest rule to place a pod on nodes with given labels.', 'work'],
+    'anti-affinity': ['A rule that keeps pods apart, for example never two replicas on one node.', 'work'],
+    'rolling update': ['Replacing pods gradually, new before old, within maxSurge and maxUnavailable.', 'work'],
+    'rollout': ['The process of moving a workload to a new template. `kubectl rollout` shows status, history and undo.', 'work'],
+    'CrashLoopBackOff': ['A container keeps crashing and the kubelet waits longer between restarts. Read the previous logs and the exit code.', 'work'],
+    'ImagePullBackOff': ['The kubelet cannot pull the image (wrong name or tag, private registry, no credentials) and is backing off.', 'work'],
+    'OOMKilled': ['The container used more memory than its limit and the kernel killed it (exit code 137).', 'work'],
+    'Pending': ['The pod exists but is not running yet: usually unscheduled (resources, taints, affinity) or waiting for a volume.', 'work'],
+    'emptyDir': ['A scratch volume that lives and dies with the pod.', 'store'],
+    'hostPath': ['A volume that mounts a path from the node. Convenient, and risky outside of system pods.', 'store'],
+    'volumeClaimTemplate': ['The part of a StatefulSet that makes one PersistentVolumeClaim per replica.', 'store'],
+    'reclaim policy': ['What happens to a PersistentVolume when its claim is deleted: Delete the storage, or Retain it.', 'store'],
+    'access mode': ['How a volume may be mounted: ReadWriteOnce, ReadOnlyMany, ReadWriteMany (and ReadWriteOncePod).', 'store'],
+    'CSI': ['The plugin interface that lets storage vendors provide volumes to Kubernetes.', 'store'],
+    'snapshot': ['A point-in-time copy of a volume that can be restored into a new claim.', 'store'],
+    'etcdctl snapshot': ['The command that saves etcd to a file. A cluster backup is mostly this file plus its certificates.', 'ops'],
+    'certificate': ['The signed identity for a component or user. Expired control-plane certificates are a common cause of a dead cluster.', 'sec'],
+    'CSR': ['A CertificateSigningRequest object: ask the cluster CA to sign a key. Approve only what you have decoded.', 'sec'],
+    'Pod Security Standards': ['Three built-in levels (privileged, baseline, restricted) that limit what pods may do; enforced per namespace by labels.', 'sec'],
+    'securityContext': ['Pod and container settings for user, groups, capabilities, privilege and filesystem access.', 'sec'],
+    'capability': ['A slice of root power (for example NET_ADMIN). Drop ALL and add back only what is needed.', 'sec'],
+    'seccomp': ['A kernel filter that limits which system calls a container may make.', 'sec'],
+    'AppArmor': ['A Linux security module that restricts what a program can access, set per container.', 'sec'],
+    'ValidatingAdmissionPolicy': ['A built-in, no-webhook rule (written in CEL) that the API server checks before it stores an object.', 'sec'],
+    'audit log': ['A record of API requests: who did what, when. Without one you cannot reconstruct an incident.', 'sec'],
+    'least privilege': ['Give each identity only the access it needs, nothing wider.', 'sec'],
+    'image digest': ['The immutable `sha256:…` identity of an image. A tag can move; a digest cannot.', 'sec'],
+    'supply chain': ['Everything between source code and a running container: dependencies, builds, registries and deployments.', 'sec'],
+    'runtime class': ['Selects an alternative container runtime (such as a sandboxed one) for a pod.', 'sec'],
+    'webhook': ['An HTTP callback the API server calls to validate or change objects during admission.', 'sec'],
+    'impersonation': ['Acting as another user or group (`--as`) to test or use their permissions, if RBAC allows it.', 'sec'],
+    'node': ['A worker machine (virtual or physical) that runs pods under a kubelet.', 'core'],
+    'container runtime': ['The software that actually runs containers on a node (containerd, CRI-O).', 'core'],
+    'CRI': ['The interface between the kubelet and a container runtime.', 'core'],
+    'API group': ['A way the API is organised: `apps`, `batch`, `networking.k8s.io`. The core group has an empty name.', 'core'],
+    'subresource': ['A part of an object with its own endpoint and permissions, such as `pods/log` or `deployments/scale`.', 'core'],
+    'server-side apply': ['Apply where the server tracks which manager owns each field, so teams can share an object without clobbering each other.', 'ops'],
+    'dry run': ['Ask the API server what would happen without saving: `--dry-run=server` also runs admission.', 'ops'],
+    'jsonpath': ['A small query language for pulling fields out of `-o json` output.', 'ops'],
+    'kubectl explain': ['Prints the documented fields of any resource from the cluster itself: the fastest offline reference.', 'ops']
+  };
+  // "why" cards: [question, answer, lab id or '']
+  var WHY = [
+    ['Why does deleting a Deployment\'s pod just make a new one?', 'The Deployment owns a ReplicaSet and the ReplicaSet owns the pods. The controller compares desired replicas with actual and creates a replacement. Delete the Deployment to stop it.', 's06-rollout-rollback'],
+    ['Why can a pod be Running but not Ready?', 'Running means the container process started. Ready means the readiness probe passes. A Service only sends traffic to Ready pods, so a failing probe removes the pod from the endpoints.', 's237-observability-evidence'],
+    ['Why does a Service with correct pods still have no endpoints?', 'Endpoints are built from pods whose labels match the Service selector and that are Ready. A one-letter label typo or a failing probe leaves the list empty.', 's04-no-endpoints'],
+    ['Why is a pod Pending forever with no events from the kubelet?', 'The kubelet never saw it: no node was chosen. The scheduler\'s reason is on the pod (describe): resources, taints, affinity or an unbound volume.', 's07-scheduling'],
+    ['Why does the scheduler care about requests, not real usage?', 'Placement has to be decided before the pod runs, so the scheduler adds up requests against node capacity. Real usage only matters later, for limits and eviction.', 's119-quota-limitrange'],
+    ['Why does a container get OOMKilled even when the node has free memory?', 'The memory limit is enforced per container by the kernel. Hitting the container\'s own limit kills it regardless of what the node has free.', 's03-oomkilled'],
+    ['Why does CPU limit make an app slow but not crash it?', 'CPU is compressible: past the limit the container is throttled, not killed. Memory is not compressible, so past its limit the container dies.', 's119-quota-limitrange'],
+    ['Why are Secrets "encoded" but not safe by default?', 'The values are base64, which is only formatting. Anyone with read access to the Secret (or etcd) can decode it. Use RBAC, encryption at rest and keep them out of git.', 's05-config-error'],
+    ['Why do environment variables from a ConfigMap not update in a running pod?', 'Env vars are read when the container starts. Mounted ConfigMap files do update (after a short delay), but a process has to re-read them. Restart or roll out to pick up env changes.', 's05-config-error'],
+    ['Why does `kubectl rollout undo` create a new revision?', 'Revisions only move forward. Undo copies an older template into a new revision so the history stays an honest log.', 's06-rollout-rollback'],
+    ['Why can\'t I edit a Job\'s pod template?', 'A Job\'s template is immutable once created because its pods are already running or finished from it. Delete and recreate the Job with the change.', 's171-capstone-ckad'],
+    ['Why does a drain hang on a pod?', 'A PodDisruptionBudget would be violated, or the pod has local storage or no controller. Relax the budget by the smallest amount, or fix the pod, rather than deleting protection.', 's234-upgrade-through-pdb'],
+    ['Why does a NetworkPolicy make connections hang instead of fail?', 'Dropped packets get no reply, so the client waits until it times out. A closed port answers "refused" quickly; silence is the signature of a policy or firewall.', 's12-netpol-isolate'],
+    ['Why does a policy with an empty podSelector affect every pod?', 'An empty selector matches all pods in the namespace. That is useful for default-deny, and surprising if you meant one app.', 's12-netpol-isolate'],
+    ['Why do pods find each other by name?', 'CoreDNS answers `service.namespace.svc.cluster.local` from Service objects, and each pod\'s resolv.conf has search suffixes that complete short names.', ''],
+    ['Why does a short name work in the same namespace but not across namespaces?', 'The pod\'s search path starts with its own namespace. For another namespace use `service.namespace` or the full name.', ''],
+    ['Why does a StatefulSet pod keep its name and volume?', 'Each replica has a stable ordinal identity, a stable DNS name through the headless Service, and its own claim from the volumeClaimTemplate that survives rescheduling.', 's160-pvc-expand'],
+    ['Why is a PVC stuck Pending?', 'No matching volume or class can satisfy it: a wrong storageClassName, no provisioner, or a binding mode that waits for the first pod.', 's160-pvc-expand'],
+    ['Why can\'t you shrink a volume?', 'Expansion is supported by most drivers, shrinking is not: it risks destroying data. Plan sizes up, and restore from a snapshot to a smaller claim if needed.', 's160-pvc-expand'],
+    ['Why does deleting a namespace sometimes hang in Terminating?', 'Something inside has a finalizer or an API it cannot reach, so cleanup never completes. Find what remains with `kubectl api-resources` and get -n.', ''],
+    ['Why do RBAC mistakes look like "forbidden" rather than "not found"?', 'Authorization runs before lookup: if you cannot get the thing you are told you may not, never whether it exists. Use `kubectl auth can-i --as`.', 's11-rbac-sa'],
+    ['Why is a RoleBinding to a ClusterRole still limited to one namespace?', 'The binding decides the scope. A ClusterRole bound with a RoleBinding grants its rules only inside that binding\'s namespace.', 's11-rbac-sa'],
+    ['Why shouldn\'t the default ServiceAccount get permissions?', 'Every pod without its own account uses it, so any pod in the namespace would inherit the access. Create a dedicated account per workload.', 's22-sa-token'],
+    ['Why is `privileged: true` such a big deal?', 'The container gets nearly all host capabilities and device access. A bug in it becomes a bug on the node.', ''],
+    ['Why pin images by digest?', 'A tag can be re-pushed to point at different content. A digest names exact content, so what you tested is what runs.', ''],
+    ['Why does the API server need etcd, and what if it is lost?', 'etcd stores every object. Running pods keep running without it, but nothing can change. Without a backup the desired state is gone.', 's236-selective-restore'],
+    ['Why upgrade the control plane before the nodes?', 'Kubelets may be older than the API server (within the skew policy) but never newer. The control plane goes first, then the nodes one at a time.', 's234-upgrade-through-pdb'],
+    ['Why upgrade only one minor version at a time?', 'Components are tested against neighbouring versions only. Skipping a version breaks the skew rules and removed APIs can strand your manifests.', 's79-kubeadm-upgrade'],
+    ['Why does the HPA show `<unknown>` for CPU?', 'It has no metrics: metrics-server is missing, or the pods have no CPU requests so a percentage cannot be computed.', ''],
+    ['Why does `kubectl apply` warn about a missing annotation?', 'Apply compares your file with the last-applied record. An object made with `create` has none, so the first apply patches it and writes the annotation.', ''],
+    ['Why use `--dry-run=client -o yaml`?', 'It prints a correct manifest without creating anything, so you generate the boring parts and edit only what is special. It is the fastest habit for an exam or a late-night fix.', ''],
+    ['Why check `kubectl config current-context` before a change?', 'The same command in the wrong cluster is an outage. Contexts decide where a command lands; a quick look costs a second.', 's239-add-context-then-work'],
+    ['Why do static pods ignore `kubectl delete`?', 'The kubelet owns them from a manifest file; the API object is only a mirror. Change or remove the file on the node.', 's173-scheduler-down']
+  ];
+  KL.glossaryAll = null;
+  function all() {
+    if (KL.glossaryAll) return KL.glossaryAll;
+    var out = [], seen = {}, g = KL.glossary || {};
+    Object.keys(g).forEach(function (k) { out.push({ t: k, d: g[k], c: BASE[k] || 'core', lab: LAB[k] || '' }); seen[k.toLowerCase()] = 1; });
+    Object.keys(MORE).forEach(function (k) { if (seen[k.toLowerCase()]) return; out.push({ t: k, d: MORE[k][0], c: MORE[k][1], lab: LAB[k] || '' }); });
+    out.sort(function (a, b) { return a.t.toLowerCase() < b.t.toLowerCase() ? -1 : 1; });
+    return (KL.glossaryAll = out);
+  }
+  KL.whyCards = WHY.map(function (w, i) { return { id: 'w' + (i + 1), q: w[0], a: w[1], lab: w[2] }; });
+  KL.glossaryCats = CAT;
+
+  var S = { tab: 'terms', q: '', cat: 'all', i: 0, flip: false, order: null };
+  function inline(s) { return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>'); }
+  function labLink(id, text) { var l = KL.Labs && KL.Labs.byId && KL.Labs.byId[id]; return l ? '<a href="#lab/' + esc(id) + '">' + esc(text || ('Practise: ' + l.num + ' ' + l.title)) + '</a>' : ''; }
+  function termsHtml() {
+    var q = S.q.trim().toLowerCase(), list = all().filter(function (x) { return (S.cat === 'all' || x.c === S.cat) && (!q || x.t.toLowerCase().indexOf(q) >= 0 || x.d.toLowerCase().indexOf(q) >= 0); });
+    return '<div class="gl-bar"><label class="sr-only" for="glQ">Search terms</label><input id="glQ" type="search" class="tr-input" placeholder="Search ' + all().length + ' terms" value="' + esc(S.q) + '" autocomplete="off"><div class="gl-cats" role="group" aria-label="Category">' +
+      '<button class="gl-cat' + (S.cat === 'all' ? ' on' : '') + '" data-c="all" aria-pressed="' + (S.cat === 'all') + '">All</button>' + Object.keys(CAT).map(function (c) { return '<button class="gl-cat' + (S.cat === c ? ' on' : '') + '" data-c="' + c + '" aria-pressed="' + (S.cat === c) + '">' + CAT[c] + '</button>'; }).join('') + '</div></div>' +
+      '<p class="pro-note" id="glCount" role="status">' + list.length + ' term' + (list.length === 1 ? '' : 's') + '</p>' +
+      (list.length ? '<dl class="gl-list">' + list.map(function (x) { return '<div class="gl-item"><dt>' + esc(x.t) + ' <small>' + CAT[x.c] + '</small></dt><dd>' + inline(x.d) + (x.lab ? ' ' + labLink(x.lab) : '') + '</dd></div>'; }).join('') + '</dl>' : '<p class="gl-empty">No term matches "' + esc(S.q) + '". Try a shorter word, or open the <a href="#decode">error decoder</a> if you have an error message.</p>');
+  }
+  function order() { if (!S.order) { var d = load(), known = d.known || {}; S.order = KL.whyCards.map(function (c) { return c.id; }).sort(function (a, b) { return (known[a] ? 1 : 0) - (known[b] ? 1 : 0) || (Math.random() - .5); }); } return S.order; }
+  function whyHtml() {
+    var ord = order(), d = load(), known = d.known || {}, id = ord[S.i], card = KL.whyCards.filter(function (c) { return c.id === id; })[0], nKnown = Object.keys(known).length;
+    if (!card) { S.i = 0; return whyHtml(); }
+    return '<p class="pro-note">Flip each card after you have answered it in your head. Cards you mark as known move to the back. ' + nKnown + ' of ' + KL.whyCards.length + ' known.</p>' +
+      '<div class="gl-deck"><button type="button" class="gl-card' + (S.flip ? ' flipped' : '') + '" id="glCard" aria-label="' + (S.flip ? 'Answer shown. Press to see the question.' : 'Question. Press to show the answer.') + '"><span class="gl-face gl-front"><small>Why ' + (S.i + 1) + ' of ' + ord.length + '</small>' + inline(card.q) + '<em>Tap to flip</em></span><span class="gl-face gl-back" aria-hidden="' + (S.flip ? 'false' : 'true') + '"><small>The reason</small>' + inline(card.a) + '</span></button>' +
+      '<div class="gl-actions"><button class="btn-quiet" id="glPrev"' + (S.i === 0 ? ' disabled' : '') + '>Back</button><button class="btn-secondary" id="glAgain">Show again later</button><button class="btn-primary" id="glKnown">I knew it</button></div>' + (card.lab ? '<p class="gl-lab" id="glLab"' + (S.flip ? '' : ' hidden') + '>' + labLink(card.lab) + '</p>' : '') + '</div>';
+  }
+  function draw() {
+    var root = $('glRoot'); if (!root) return;
+    root.innerHTML = '<div class="section-header"><div class="section-tag">Reference</div><h2 class="section-title">Glossary and why cards</h2><p class="section-desc">Plain-language definitions, and the reasons behind the behaviours that trip people up. Works offline.</p></div>' +
+      '<div class="an-tabs" role="tablist"><button class="an-tab' + (S.tab === 'terms' ? ' active' : '') + '" role="tab" aria-selected="' + (S.tab === 'terms') + '" data-t="terms">Terms</button><button class="an-tab' + (S.tab === 'why' ? ' active' : '') + '" role="tab" aria-selected="' + (S.tab === 'why') + '" data-t="why">Why cards</button></div>' +
+      '<div class="tr-card gl-body">' + (S.tab === 'terms' ? termsHtml() : whyHtml()) + '</div>';
+    root.querySelectorAll('.an-tabs .an-tab').forEach(function (b) { b.onclick = function () { S.tab = b.dataset.t; S.flip = false; draw(); }; });
+    if (S.tab === 'terms') {
+      bindTerms();
+    } else bindWhy();
+  }
+  function refreshTerms(focus) {
+    var body = document.querySelector('.gl-body'); if (!body) return; var pos = focus && $('glQ') ? $('glQ').selectionStart : 0;
+    body.innerHTML = termsHtml(); bindTerms();
+    if (focus) { var q = $('glQ'); q.focus(); try { q.setSelectionRange(pos, pos); } catch (e) { /* ignore */ } }
+  }
+  function bindTerms() {
+    document.querySelectorAll('.gl-cat').forEach(function (b) { b.onclick = function () { S.cat = b.dataset.c; refreshTerms(false); var on = document.querySelector('.gl-cat.on'); if (on) on.focus(); }; });
+    var q = $('glQ'); if (q) q.oninput = function () { S.q = q.value; refreshTerms(true); };
+  }
+  function bindWhy() {
+    var card = $('glCard'); if (card) card.onclick = function () {
+      S.flip = !S.flip; card.classList.toggle('flipped', S.flip); card.setAttribute('aria-label', S.flip ? 'Answer shown. Press to see the question.' : 'Question. Press to show the answer.');
+      var bk = card.querySelector('.gl-back'); if (bk) bk.setAttribute('aria-hidden', S.flip ? 'false' : 'true'); var lk = $('glLab'); if (lk) lk.hidden = !S.flip; };
+    var go = function (d) { S.i = Math.max(0, Math.min(order().length - 1, S.i + d)); S.flip = false; draw(); var c = $('glCard'); if (c) c.focus(); };
+    var k = $('glKnown'); if (k) k.onclick = function () { var dd = load(); dd.known = dd.known || {}; var ord = order(), id = ord[S.i]; dd.known[id] = 1; save(dd); ord.splice(S.i, 1); ord.push(id); if (S.i >= ord.length) S.i = 0; S.flip = false; try { KL.store.touchDay(); } catch (e) { /* ignore */ } draw(); var c = $('glCard'); if (c) c.focus(); };
+    var a = $('glAgain'); if (a) a.onclick = function () { var dd = load(); if (dd.known) { delete dd.known[order()[S.i]]; save(dd); } var ord = order(), id = ord.splice(S.i, 1)[0]; ord.push(id); if (S.i >= ord.length) S.i = 0; S.flip = false; draw(); var c = $('glCard'); if (c) c.focus(); };
+    var p = $('glPrev'); if (p) p.onclick = function () { go(-1); };
+  }
+  KL.route('glossary', function () { S.order = null; S.i = 0; S.flip = false; draw(); });
+  KL.glossaryPage = { all: all, draw: draw };
+})();
+
+</script>
+<script>/* assets/js/real-diff.js */
+/* "On a real cluster": for each lab, the specific things you will see differently outside the simulator, so practice does not turn into a wrong habit.
+   Notes are chosen from the lab's own text (objects, commands, flags), plus two that apply everywhere. Shown in the lab (About, next to the fidelity badge) and on the Fidelity page.
+   This is guidance on differences, not a claim that the simulator matches a real cluster. */
+(function (root) {
+  'use strict';
+  var KL = root.KL = root.KL || {};
+  // id, regex over the lab text, title, what the simulator does, what a real cluster does
+  var RULES = [
+    ['time', null, 'Waiting', 'Pods become Ready in a couple of simulated seconds.', 'Image pulls, scheduling and probes take seconds to minutes. Use `kubectl get pods -w` or `kubectl rollout status` and wait for the state instead of assuming.'],
+    ['names', null, 'Names, IPs and order', 'Generated names and IPs are stable within a session, and lists come back in a fixed order.', 'Pod suffixes are random, IPs come from the pod CIDR, and ordering can differ between runs. Copy names from `kubectl get`, never type them from memory.'],
+    ['hpa', /HorizontalPodAutoscaler|\bhpa\b|autoscale|kubectl top|metrics-server/i, 'Metrics and autoscaling', 'CPU and memory numbers are synthetic and appear immediately.', 'Needs metrics-server. `kubectl top` shows `error: Metrics API not available` without it, an HPA shows `<unknown>`, scale-up is checked about every 15 s, and scale-down waits several minutes (stabilisation window).'],
+    ['netpol', /NetworkPolicy|netpol/i, 'NetworkPolicy enforcement', 'Policies are always enforced, and DNS must be allowed by an egress policy as on a real cluster.', 'Only a CNI that implements policies (Calico, Cilium, and others) enforces them. A plain kind cluster using the default CNI accepts the objects and enforces nothing, so a "blocked" test can pass for the wrong reason.'],
+    ['curl', /\bcurl\b|\bwget\b|nslookup|\bnc\b/, 'Network tests', 'curl, wget and nslookup from a pod are answered by the model, with no packets.', 'Tools exist only if the image has them (busybox usually does, minimal images often do not). Timeouts take as long as the client waits: add `--max-time 3` or `-m 3`.'],
+    ['ingress', /Ingress|Gateway|HTTPRoute/, 'Ingress and Gateway', 'The objects are validated; no traffic is served.', 'Needs a controller (ingress-nginx, Traefik, a Gateway implementation) and often a load balancer. Check the controller pods and the class name before debugging the object.'],
+    ['storage', /PersistentVolume|PVC|StorageClass|volumeClaimTemplate|storageClassName/, 'Volumes and storage classes', 'Binding is modelled; there are no real volumes or data.', 'A provisioner has to exist. Binding mode `WaitForFirstConsumer` keeps a claim Pending until a pod uses it, expansion needs a driver that supports it, and data survives only as long as the reclaim policy lets it.'],
+    ['node', /\bssh\b|systemctl|journalctl|crictl|\/etc\/kubernetes|\/var\/lib/, 'Working on a node', 'ssh, systemctl, journalctl and crictl follow a scripted flow for the lab.', 'You need real access to the node (in kind: `docker exec -it <node> bash`). Commands print much more, need sudo, and a mistyped path in a static-pod manifest takes the component down for real.'],
+    ['kubeadm', /kubeadm/, 'kubeadm and upgrades', 'Packages and versions are flags; each step takes no time.', 'Upgrades download packages and images, take minutes per node, restart components, and should be preceded by an etcd backup and a read of the release notes. Upgrade one minor version at a time.'],
+    ['etcd', /etcdctl|etcd/, 'etcd and backups', 'etcdctl is scripted for the scenario.', 'etcdctl needs `ETCDCTL_API=3` and the endpoint and certificate flags (`--cacert --cert --key`). A restore writes a new data directory that you must point the etcd manifest at.'],
+    ['cert', /openssl|CertificateSigningRequest|\bcsr\b|kubeconfig|client-certificate/i, 'Certificates and users', 'Keys, CSRs and certificates are fake PEM files that carry the subject.', 'Real openssl and a real cluster CA. Certificates expire, the signer name matters, and Kubernetes cannot revoke a client certificate: it is valid until it expires.'],
+    ['drain', /\bdrain\b|cordon|PodDisruptionBudget|\bpdb\b/i, 'Drain and disruption', 'Eviction is immediate.', 'Pods get their termination grace period (often 30 s) and a PodDisruptionBudget can make a drain wait or refuse for as long as the budget says. DaemonSet pods need `--ignore-daemonsets`.'],
+    ['rollout', /rollout|kubectl set image|maxSurge|maxUnavailable|RollingUpdate/, 'Rollouts', 'The rolling update steps are modelled on a fast clock.', 'New pods must pull the image and pass readiness before old ones go, so a bad image or probe stalls the rollout at the first new pod. `kubectl rollout status` tells you.'],
+    ['cron', /CronJob|cronjob|schedule:/, 'Scheduled jobs', 'A CronJob run is triggered for you when the lab needs it.', 'Runs happen at the next matching minute. To test now, create a Job from it: `kubectl create job test --from=cronjob/name`.'],
+    ['probe', /readinessProbe|livenessProbe|startupProbe|Probe/, 'Probes', 'Probe outcomes are inferred from the app and the probe path or port.', 'Probes run on a real clock (initialDelaySeconds, periodSeconds, failureThreshold), so a restart or an unready pod takes the time those numbers add up to.'],
+    ['image', /ImagePullBackOff|ErrImagePull|image:|imagePullSecrets|registry/, 'Images', 'An image is "found" or "missing" by name and tag.', 'Pulling needs network access and credentials for private registries. The error text varies by registry (`not found`, `unauthorized`, `rate limit`). Read the event, not only the status.'],
+    ['explain', /kubectl explain|jsonpath|custom-columns/, 'explain, jsonpath and output', '`kubectl explain` covers about 25 common kinds; jsonpath and custom-columns follow the real syntax.', 'Real `kubectl explain` documents every field of every kind, including CRDs, and `--recursive` prints whole trees. Output columns and ordering vary a little between kubectl versions.'],
+    ['security', /seccomp|AppArmor|privileged|securityContext|PodSecurity|pod-security|runAsNonRoot|capabilities/i, 'Security settings', 'Pod Security labels are enforced; settings such as seccomp and AppArmor are accepted but not enforced.', 'The kernel enforces them: an image that needs root, a writable filesystem or a capability fails to start under `restricted`, often with an error only in the container log.'],
+    ['scan', /trivy|falco|kube-bench|audit/i, 'Scanners and audit', 'Scanner and audit output is canned for the scenario.', 'Real tools print much longer output, change with their database date, and need network access for updates. Learn to filter (severity, namespace, rule).'],
+    ['context', /kubectl config|use-context|set-context|--context|kubeconfig/, 'Contexts and kubeconfig', 'Contexts live in the simulator\'s session.', 'They are edited in `~/.kube/config` (or `$KUBECONFIG`) and stay after the terminal closes. The current context decides where every later command lands.'],
+    ['rbac', /\bRole\b|ClusterRole|RoleBinding|can-i|ServiceAccount|--as[ =]/, 'RBAC', 'Roles, bindings and `auth can-i` are modelled; aggregated roles and non-resource URLs may be incomplete.', 'Authorization is evaluated by the real API server, including aggregation rules and built-in roles such as `view`, `edit` and `admin`. Test with `kubectl auth can-i --as=...`.'],
+    ['ds', /DaemonSet|StatefulSet/, 'DaemonSets and StatefulSets', 'Ordered start and per-node placement are modelled.', 'StatefulSet pods start one at a time and wait for the previous one to be Ready, so a stuck `-0` pod blocks `-1`. Real DaemonSets also honour node taints and `updateStrategy`.'],
+    ['quota', /ResourceQuota|LimitRange/, 'Quota and limits', 'Quota and LimitRange are enforced at creation.', 'Same rule, but the error text and the objects that count (pods, services, PVCs) differ by version. `kubectl describe quota` shows used against hard.'],
+    ['debug', /kubectl debug|ephemeral|exec -it|kubectl cp|port-forward|\bproxy\b/, 'Interactive tools', 'Exec, cp and port-forward are scripted; `kubectl debug` is limited and the editor is a stub.', 'Interactive shells, port-forward sessions and `kubectl edit` (it opens your `$EDITOR`) behave like normal terminal programs and can hang until you quit them.']
+  ];
+  function textOf(lab) { try { return JSON.stringify([lab.setup, lab.setupCmds, lab.solution, lab.files, lab.tasks.map(function (t) { return t.assert; })]) + ' ' + lab.story + ' ' + lab.title; } catch (e) { return String(lab.title || ''); } }
+  var cache = {};
+  function notes(lab) {
+    if (cache[lab.id]) return cache[lab.id];
+    var txt = textOf(lab), out = [];
+    RULES.forEach(function (r) { if (!r[1] || r[1].test(txt)) out.push({ id: r[0], title: r[2], sim: r[3], real: r[4] }); });
+    var always = out.filter(function (n) { return n.id === 'time' || n.id === 'names'; }), spec = out.filter(function (n) { return n.id !== 'time' && n.id !== 'names'; });
+    return (cache[lab.id] = always.slice(0, 1).concat(spec.slice(0, 5)).concat(spec.length ? [] : always.slice(1)));
+  }
+  KL.realDiff = { rules: RULES, notes: notes };
+
+  if (typeof document === 'undefined' || !root.addEventListener) return;
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function md(s) { return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>'); }
+  function rows(list) { return list.map(function (n) { return '<div class="rd2-row"><b>' + esc(n.title) + '</b><p><span class="rd2-k">Simulator</span> ' + md(n.sim) + '</p><p><span class="rd2-k rd2-r">Real cluster</span> ' + md(n.real) + '</p></div>'; }).join(''); }
+  function inLab() {
+    var r = KL.runner && KL.runner.cur && KL.runner.cur(); if (!r || !r.lab || document.querySelector('.lr-real')) return;
+    var host = document.querySelector('.lr-about') || document.querySelector('.lr-left .lr-chips'); if (!host) return;
+    var list = notes(r.lab), d = document.createElement('details'); d.className = 'lr-real';
+    d.innerHTML = '<summary>On a real cluster: ' + list.length + ' difference' + (list.length === 1 ? '' : 's') + ' to know</summary>' + rows(list) + '<p class="rd2-foot"><a href="#fidelity">How faithful is the simulator?</a></p>';
+    host.parentNode.insertBefore(d, host.nextSibling);
+  }
+  root.addEventListener('kl:runner', function () { [200, 700, 1500].forEach(function (ms) { setTimeout(inLab, ms); }); });
+  KL.route && KL.route('fidelity', function () {
+    var pg = document.getElementById('page-fidelity'); if (!pg || document.getElementById('rd2Root')) return;
+    var s = document.createElement('div'); s.className = 'section-wrap'; s.id = 'rd2Root'; s.innerHTML = '<div class="rd2-all"><h3 class="fid-h">What you will see differently on a real cluster</h3><p class="fid-p">Each lab also lists the ones that apply to it under <b>About this lab</b>. Use these as a checklist when you move to a kind cluster or a work cluster.</p>' + rows(RULES.map(function (x) { return { title: x[2], sim: x[3], real: x[4] }; })) + '</div>';
+    pg.appendChild(s);
+  });
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>/* assets/js/motion3.js */
+/* Three small rewards and cues: a milestone moment at 10, 50 and 100 fixed labs, a pop on mastery-map cells that moved since the last visit,
+   and a highlight on the first command in the replay that went the wrong way. Transform and opacity only, 200-600 ms.
+   Everything also works with data-motion=off or prefers-reduced-motion (the information is shown, only the movement is dropped). */
+(function (root) {
+  'use strict';
+  var KL = root.KL = root.KL || {}, doc = root.document;
+  function off() { return doc.documentElement.getAttribute('data-motion') === 'off' || (root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  function ls(k, v) { try { if (v === undefined) return root.localStorage.getItem(k); root.localStorage.setItem(k, v); } catch (e) { /* storage may be unavailable */ } return null; }
+  function $(id) { return doc.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  // ── 1. milestone moment ──
+  var STEPS = [10, 50, 100], WORDS = { 10: 'Ten labs fixed. The habit is forming.', 50: 'Fifty labs fixed. That is real practice.', 100: 'One hundred labs fixed. Very few get here.' };
+  function doneCount() { var n = 0; try { (KL.Labs && KL.Labs.list || []).forEach(function (l) { if (KL.store.labDone(l.id)) n++; }); } catch (e) { /* ignore */ } return n; }
+  function seen() { try { return JSON.parse(ls('kubedrill:milestones') || '[]'); } catch (e) { return []; } }
+  function milestone(n) {
+    if (doc.querySelector('.ms-card')) return;
+    var c = doc.createElement('div'); c.className = 'ms-card'; c.setAttribute('role', 'status');
+    c.innerHTML = '<svg class="ms-ring" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" class="ms-bg"/><circle cx="32" cy="32" r="28" class="ms-arc" pathLength="100"/></svg><div class="ms-n" aria-hidden="true">' + n + '</div><div class="ms-t"><b>' + n + ' labs</b><span>' + esc(WORDS[n]) + '</span></div><button type="button" class="ms-x" aria-label="Dismiss">×</button>';
+    doc.body.appendChild(c);
+    if (!off()) { void c.offsetWidth; c.classList.add('ms-in'); }
+    var gone = false; function close() { if (gone) return; gone = true; c.classList.add('ms-out'); setTimeout(function () { c.remove(); }, off() ? 0 : 260); }
+    c.querySelector('.ms-x').onclick = close; setTimeout(close, 6000);
+  }
+  root.addEventListener('kl:labdone', function () {
+    setTimeout(function () {
+      var n = doneCount(), s = seen(), hit = null;
+      STEPS.forEach(function (m) { if (n >= m && s.indexOf(m) < 0) { s.push(m); hit = m; } });
+      if (hit) { ls('kubedrill:milestones', JSON.stringify(s)); milestone(hit); }
+    }, 900);
+  });
+  KL.milestone = { show: milestone, steps: STEPS, seen: seen };
+
+  // ── 2. mastery map: cells that moved since the last visit pop once ──
+  function masteryPop() {
+    var host = $('vzMastery'); if (!host || host.dataset.pop === host.dataset.sig) return; host.dataset.pop = host.dataset.sig;
+    var prev; try { prev = JSON.parse(ls('kubedrill:mastery-seen') || 'null'); } catch (e) { prev = null; }
+    var now = {}, first = !prev;
+    Array.prototype.forEach.call(host.querySelectorAll('.vz-hex'), function (h) {
+      var m = /: (\d+) of (\d+) labs/.exec(h.getAttribute('title') || ''), k = (h.getAttribute('title') || '').split(':')[0]; if (!m) return; now[k] = +m[1];
+      if (!first && (prev[k] || 0) < +m[1]) { h.classList.add('vz-pop'); if (+m[1] === +m[2]) h.classList.add('vz-full'); setTimeout(function () { h.classList.remove('vz-pop'); }, 900); }
+    });
+    ls('kubedrill:mastery-seen', JSON.stringify(now));
+  }
+  var pg = $('page-progress');
+  if (pg && root.MutationObserver) new MutationObserver(function () { setTimeout(masteryPop, 0); }).observe(pg, { childList: true, subtree: true });
+
+  // ── 3. replay: mark the first command that went wrong ──
+  function replayHit() {
+    var box = doc.querySelector('.rp-box'); if (!box || box.dataset.hit) return; box.dataset.hit = '1';
+    var li = box.querySelector('.rp-you li.rp-fail') || box.querySelector('.rp-you li.rp-repeat'); if (!li) return;
+    li.classList.add('rp-hit'); var tag = doc.createElement('em'); tag.className = 'rp-first'; tag.textContent = 'first miss'; li.appendChild(tag);
+    if (!off()) { try { li.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { /* ignore */ } }
+  }
+  root.addEventListener('kl:result', function () { setTimeout(replayHit, 60); setTimeout(replayHit, 400); });
+  KL.motion3 = { replayHit: replayHit, masteryPop: masteryPop };
+})(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
 <script>/* assets/js/readiness.js */
