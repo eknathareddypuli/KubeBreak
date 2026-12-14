@@ -149,6 +149,22 @@
     var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) && !navigator.standalone && !(window.matchMedia && matchMedia('(display-mode: standalone)').matches);
     if (ios) { inst.hidden = false; inst.textContent = '⬇ Add to Home Screen'; }
     inst.onclick = function () { if (deferred) { deferred.prompt(); deferred.userChoice.finally(function () { deferred = null; inst.hidden = true; }); } else if (ios) KL.toast && KL.toast('Tap Share, then “Add to Home Screen” to install.', { sticky: true }); };
+    // after the third day of use, offer to install once (installable browsers, and iOS with its manual steps); "Not now" hides it for 30 days
+    var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
+    function lsx(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { /* storage unavailable */ } return null; }
+    var visits = []; try { visits = JSON.parse(lsx('kubedrill:visits') || '[]'); } catch (e) { visits = []; }
+    var todayK = new Date().toISOString().slice(0, 10); if (visits.indexOf(todayK) < 0) { visits.push(todayK); lsx('kubedrill:visits', JSON.stringify(visits.slice(-30))); }
+    function nudge() {
+      if (standalone || document.getElementById('instNudge') || visits.length < 3 || !(deferred || ios)) return;
+      var until = +(lsx('kubedrill:install-later') || 0); if (until > Date.now()) return;
+      var c = document.createElement('div'); c.id = 'instNudge'; c.className = 'inst-nudge'; c.setAttribute('role', 'region'); c.setAttribute('aria-label', 'Install KubeDrill');
+      c.innerHTML = '<span>Practise anywhere, even offline: add KubeDrill to your ' + (ios ? 'Home Screen' : 'device') + '. Free, no account.</span><button type="button" class="btn-primary" id="instGo">' + (ios ? 'Show me how' : 'Install') + '</button><button type="button" class="btn-secondary" id="instLater">Not now</button>';
+      document.body.appendChild(c);
+      document.getElementById('instGo').onclick = function () { c.remove(); inst.onclick(); };
+      document.getElementById('instLater').onclick = function () { lsx('kubedrill:install-later', String(Date.now() + 30 * 86400000)); c.remove(); };
+    }
+    window.addEventListener('beforeinstallprompt', function () { setTimeout(nudge, 1500); }); if (ios) setTimeout(nudge, 4000);
+    KL.pwa.nudge = nudge; KL.pwa.visits = function () { return visits.length; };
     function onMsg(e) { var d = e.data || {}; if (d.type === 'precache') { if (st.ready && navigator.serviceWorker.controller) return; st.done = d.done; st.total = d.total; st.version = d.version; st.ready = d.done >= d.total && d.total > 0; paint(); } else if (d.type === 'ready') { st.ready = true; st.version = d.version; paint(); persist(); } else if (d.type === 'version') { st.version = d.version; paint(); } }
     function persist() { if (KL.persistStorage) KL.persistStorage().then(function (ok) { KL.storagePersisted = ok; }); }
     if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
