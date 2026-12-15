@@ -46,3 +46,17 @@
 .lib-pre{max-width:100%;box-sizing:border-box}
 .lib-body p code,.lib-body li code,.lib-chg p code,.lib-note code{overflow-wrap:anywhere}
 .lib-body,.lib-chg p,.lib-res p{overflow-wrap:anywhere}
+
+/* teaching extras */
+.t2-lines{display:grid;gap:2px;margin:.5rem 0}
+.t2-line{display:flex;gap:.6rem;align-items:baseline;text-align:left;background:var(--bg-card,#10141c);border:1px solid var(--border,#2a3140);border-radius:6px;padding:.25rem .5rem;color:inherit;cursor:pointer;min-height:32px;overflow-wrap:anywhere}
+.t2-line:hover,.t2-line:focus-visible{border-color:var(--accent,#22d3a5)}
+.t2-line.ok{border-color:#22d3a5;background:rgba(34,211,165,.12)}
+.t2-line.no{border-color:#f87171;background:rgba(248,113,113,.12)}
+.t2-n{min-width:1.6rem;color:var(--text-muted,#9aa4b2);text-align:right}
+.t2-in{width:100%;max-width:100%;box-sizing:border-box;background:var(--bg-card,#10141c);color:inherit;border:1px solid var(--border,#2a3140);border-radius:6px;padding:.5rem;margin:.4rem 0;font:inherit}
+.pm-l{display:block;margin-top:.5rem;font-weight:600}
+.lib-ok{color:#22d3a5}.lib-no{color:#fca5a5}
+.sp-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.5rem 0}
+.sp-t{font-variant-numeric:tabular-nums;font-weight:700}
+.lr-stamp{margin:.4rem 0}
