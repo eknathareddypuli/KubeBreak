@@ -195,6 +195,12 @@
         var rules2 = {}; arr(f.rule).forEach(function (r) { var m = r.match(/^([^\/]*)(\/[^=]*)=([^:]+):(\d+)/); if (!m) return; var host = m[1]; rules2[host] = rules2[host] || []; rules2[host].push({ path: m[2].replace(/\*$/, ''), pathType: /\*$/.test(m[2]) ? 'Prefix' : 'Exact', backend: { service: { name: m[3], port: { number: parseInt(m[4], 10) } } } }); });
         return finish({ apiVersion: 'networking.k8s.io/v1', kind: 'Ingress', metadata: { name: name, namespace: ns }, spec: { ingressClassName: f['class'], rules: Object.keys(rules2).map(function (h) { var r = { http: { paths: rules2[h] } }; if (h) r.host = h; return r; }) } });
       }
+      case 'token': { // kubectl create token SA [--duration 1h]: a short-lived bound token (Kubernetes 1.24+); returned as a JWT-shaped string, not a real credential
+        if (!name) throw new KErr('error: exactly one NAME is required, got 0');
+        if (!this.get('ServiceAccount', ns, name)) throw new KErr('error: failed to create token: serviceaccounts "' + name + '" not found');
+        var dur = f.duration || '1h', tb64 = function (x) { return (typeof btoa === 'function' ? btoa(x) : Buffer.from(x).toString('base64')).replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_'); };
+        return tb64('{"alg":"RS256","kid":"sim"}') + '.' + tb64(JSON.stringify({ aud: ['https://kubernetes.default.svc.cluster.local'], iss: 'https://kubernetes.default.svc.cluster.local', sub: 'system:serviceaccount:' + ns + ':' + name, exp: 'now+' + dur, simulated: true })) + '.' + tb64('simulated-signature-' + name) + '\n';
+      }
       case 'priorityclass': case 'pc': return finish({ apiVersion: 'scheduling.k8s.io/v1', kind: 'PriorityClass', metadata: { name: name } });
     }
     throw new KErr('error: unknown resource type "' + sub + '" for "kubectl create"');

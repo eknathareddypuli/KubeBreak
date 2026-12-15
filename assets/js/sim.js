@@ -123,8 +123,10 @@
 
   function imageRepo(img) { return String(img).replace(/^(docker\.io\/|library\/)/, '').replace(/:[^:\/]*$/, '').replace(/@.*$/, ''); }
   function imageTag(img) { if (/@sha256:/.test(img)) return ''; var m = String(img).match(/:([^:\/@]+)$/); return m ? m[1] : 'latest'; }
-  function imageProblem(img, pullSecrets) {
+  function imageProblem(img, pullSecrets, flags) {
     if (!img) return 'image not set';
+    // a lab can switch on Docker Hub throttling (flags.pullLimit): images without a registry host (or from docker.io) fail with toomanyrequests unless the pod authenticates with a pull secret
+    if (flags && flags.pullLimit) { var parts = String(img).split('/'), seg = parts[0], hosted = parts.length > 1 && (/[.:]/.test(seg) || seg === 'localhost'); if ((!hosted || seg === 'docker.io') && (!pullSecrets || !pullSecrets.length)) return 'toomanyrequests: You have reached your unauthenticated pull rate limit. https://www.docker.com/increase-rate-limit'; }
     var repo = imageRepo(img), tag = imageTag(img);
     if (/(^|\/)(private\.registry|registry\.internal|gcr\.io\/private|corp\.registry)/.test(repo) || /private[-.]registry/.test(repo)) {
       if (!pullSecrets || !pullSecrets.length) return 'pull access denied, repository does not exist or may require authorization: authorization failed: no basic auth credentials';
@@ -137,6 +139,12 @@
   }
 
   function Sim(opts) { this.opts = opts || {}; this.reset(); }
+  // image pull secrets: the pod's own list, else the ServiceAccount's (what the ServiceAccount admission controller copies into the pod on a real cluster)
+  Sim.prototype.effPullSecrets = function (pod, s) {
+    if (s.imagePullSecrets && s.imagePullSecrets.length) return s.imagePullSecrets;
+    var sa = this.get('ServiceAccount', pod.metadata.namespace, s.serviceAccountName || s.serviceAccount || 'default');
+    return sa && sa.imagePullSecrets && sa.imagePullSecrets.length ? sa.imagePullSecrets : s.imagePullSecrets;
+  };
   var P = Sim.prototype;
   Sim.KDEF = KDEF; Sim.KErr = KErr; Sim.VERSION = VERSION; Sim.Y = Y;
   Sim.util = { clone: clone, parseCpu: parseCpu, parseMem: parseMem, fmtCpu: fmtCpu, matchSel: matchSel, hash: hash, imageProblem: imageProblem, VULNS: VULNS };
@@ -801,7 +809,7 @@
     for (var i = 0; i < inits.length; i++) {
       var ic = inits[i], ist = pi.init[ic.name] = pi.init[ic.name] || { st: 'creating', since: this.t, rc: 0 };
       if (ist.st === 'done') continue; initDone = false;
-      var ip = imageProblem(ic.image, s.imagePullSecrets); if (ip) { ist.st = 'pullerr'; ist.msg = ip; break; }
+      var ip = imageProblem(ic.image, this.effPullSecrets(pod, s), this.flags); if (ip) { ist.st = 'pullerr'; ist.msg = ip; break; }
       var plan = this.containerPlan(pod, ic);
       if (ist.st === 'creating') { if (this.t - ist.since >= 1) { ist.st = 'running'; ist.start = this.t; } break; }
       if (ist.st === 'pullerr') { ist.st = 'creating'; ist.since = this.t; break; }
@@ -817,7 +825,7 @@
       var cs = pi.c[c.name] = pi.c[c.name] || { st: 'creating', since: self.t, rc: 0 };
       var plan = self.containerPlan(pod, c);
       if (cs.st === 'creating' || cs.st === 'pullerr' || cs.st === 'cfgerr') {
-        var ip = imageProblem(c.image, s.imagePullSecrets);
+        var ip = imageProblem(c.image, self.effPullSecrets(pod, s), self.flags);
         if (ip) { if (cs.st !== 'pullerr') { cs.st = 'pullerr'; cs.since = self.t; self.ev(pod, 'Normal', 'Pulling', 'Pulling image "' + c.image + '"'); self.ev(pod, 'Warning', 'Failed', 'Failed to pull image "' + c.image + '": ' + ip); } else { self.ev(pod, 'Normal', 'BackOff', 'Back-off pulling image "' + c.image + '"'); self.ev(pod, 'Warning', 'Failed', 'Error: ImagePullBackOff'); } cs.msg = ip; return; }
         var cp = self.cfgProblem(pod, c);
         if (cp) { if (cs.st !== 'cfgerr') { cs.st = 'cfgerr'; } cs.msg = cp; self.ev(pod, 'Warning', 'Failed', 'Error: ' + cp); return; }

@@ -15,6 +15,7 @@
     var prev = sim.ctxNs, cp = !!(lab.flags && lab.flags.cp);
     // control-plane labs: the fault is live while the objects are created (pods stay Pending, no ReplicaSet appears), but setup itself is not refused by it
     if (cp) { sim.flags = JSON.parse(JSON.stringify(lab.flags)); (lab.files || []).forEach(function (f) { sim.writeFile(f.path, f.content); }); sim._cpSetup = true; }
+    if (!cp && lab.flags && lab.flags.pullLimit) sim.flags = JSON.parse(JSON.stringify(lab.flags)); // the throttle is live while the pods are first created
     (lab.setup || []).forEach(function (txt) { var r = sim.exec('kubectl apply -f - <<EOF\n' + txt + '\nEOF'); if (r.code) throw new Error('lab ' + lab.id + ' setup failed: ' + r.stderr); });
     (lab.setupCmds || []).forEach(function (c) { var r = sim.exec(c); if (r.code) throw new Error('lab ' + lab.id + ' setup cmd failed: ' + c + ' → ' + r.stderr); });
     if (cp) sim._cpSetup = false; else (lab.files || []).forEach(function (f) { sim.writeFile(f.path, f.content); });

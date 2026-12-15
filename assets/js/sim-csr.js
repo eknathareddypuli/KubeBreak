@@ -423,6 +423,18 @@
     return rp0.apply(this, arguments);
   };
 
+  // ── PersistentVolume lifecycle: when the claim of a Bound volume is gone, Retain keeps the volume as Released (data kept, not reusable until claimRef is cleared) and Delete removes it ──
+  var rc0 = P.reconcile;
+  P.reconcile = function () {
+    var r = rc0.apply(this, arguments), self = this;
+    this.lc('PersistentVolume', function (pv) {
+      var cr = pv.spec.claimRef;
+      if (pv.status.phase === 'Bound' && cr) { var c = self.get('PersistentVolumeClaim', cr.namespace, cr.name); if (!c || (cr.uid && c.metadata.uid !== cr.uid)) { if (pv.spec.persistentVolumeReclaimPolicy === 'Delete') self.remove(pv); else pv.status.phase = 'Released'; } }
+      else if (pv.status.phase === 'Released' && !cr) pv.status.phase = 'Available';
+    });
+    return r;
+  };
+
   // ── NetworkPolicy: ipBlock (cidr + except), port ranges (endPort), protocol, and the from/to element semantics:
   //    one element with namespaceSelector AND podSelector = both must match; separate elements = either (OR). ──
   function ip2n(ip) { var p = String(ip || '').split('.').map(Number); return p.length === 4 && p.every(function (x) { return x >= 0 && x < 256; }) ? ((p[0] * 16777216) + (p[1] * 65536) + (p[2] * 256) + p[3]) : null; }
