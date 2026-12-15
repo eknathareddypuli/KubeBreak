@@ -1651,6 +1651,55 @@ html[data-motion=off] .gl-card{transition:none}
 .gl-item dd a,.gl-card a,.tr-inc a,.tr-why a{color:#7dd3fc;text-decoration:underline;text-underline-offset:2px}
 [data-theme=light] .gl-item dd a,[data-theme=light] .gl-card a,[data-theme=light] .tr-inc a,[data-theme=light] .tr-why a{color:#0369a1}
 </style>
+<style>/* Library pages: incidents, mistakes, changes, resources, install and backup. Motion is opacity/transform only and respects reduced motion. */
+.lib-list{display:grid;gap:10px;margin:12px 0}
+.lib-card{border:1px solid var(--border);border-radius:12px;background:var(--bg2,var(--bg));padding:0}
+.lib-card>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px;min-height:44px}
+.lib-card>summary::-webkit-details-marker{display:none}
+.lib-card>summary::after{content:"+";margin-left:auto;color:var(--text2);font-weight:700}
+.lib-card[open]>summary::after{content:"−"}
+.lib-card>summary:focus-visible{outline:2px solid #60a5fa;outline-offset:2px;border-radius:10px}
+.lib-meta{flex-basis:100%;font-size:.8rem;color:var(--text2)}
+.lib-body{padding:2px 14px 14px;color:var(--text2);line-height:1.55}
+.lib-body h4{margin:12px 0 4px;color:var(--text);font-size:.92rem}
+.lib-body ul,.lib-body ol{margin:4px 0 4px 20px;padding:0}.lib-body li{margin:3px 0}
+.lib-body code,.lib-note code,.lib-chg code{font-family:var(--mono,monospace);font-size:.86em}
+.lib-note{font-size:.84rem;color:var(--text2);margin:2px 0 6px}
+.lib-pre{margin:6px 0;padding:10px 12px;border-radius:8px;background:#0b1220;color:#d6e2f5;overflow:auto;font-size:.82rem;line-height:1.5;border:1px solid var(--border)}
+[data-theme=light] .lib-pre{background:#eef2f7;color:#0f172a}
+.lib-pre code{white-space:pre}
+.lib-tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.72rem;font-weight:700;background:#1e3a5f;color:#bfdbfe;border:1px solid #2b4f7e}
+[data-theme=light] .lib-tag{background:#e0ecff;color:#1e3a8a;border-color:#bcd2fb}
+.lib-security,.lib-removed{background:#4a1d1d;color:#fecaca;border-color:#7f2d2d}[data-theme=light] .lib-security,[data-theme=light] .lib-removed{background:#fee2e2;color:#7f1d1d;border-color:#fca5a5}
+.lib-containers,.lib-changed{background:#3b2f10;color:#fde68a;border-color:#6b5316}[data-theme=light] .lib-containers,[data-theme=light] .lib-changed{background:#fef3c7;color:#78350f;border-color:#f3d37a}
+.lib-on{background:#14452b;color:#bbf7d0;border-color:#1f6b43}[data-theme=light] .lib-on{background:#dcfce7;color:#14532d;border-color:#86d9a6}
+.lib-labs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.lib-lab{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border:1px solid var(--border);border-radius:999px;text-decoration:none;color:#7dd3fc}
+[data-theme=light] .lib-lab{color:#0369a1}
+.lib-body a,.lib-foot a,.lib-res a,.lib-chg a{color:#7dd3fc;text-decoration:underline;text-underline-offset:2px}
+[data-theme=light] .lib-body a,[data-theme=light] .lib-foot a,[data-theme=light] .lib-res a,[data-theme=light] .lib-chg a{color:#0369a1}
+.lib-lab{text-decoration:none!important}
+.lib-src,.lib-foot,.lib-lic{font-size:.86rem;color:var(--text2)}
+.lib-ext{font-size:.8em}
+.lib-tools{display:grid;gap:10px;margin:8px 0}
+.lib-chg,.lib-res{padding:12px 14px}.lib-chg p,.lib-res p{margin:6px 0;color:var(--text2);line-height:1.55}
+.lib-chg-h{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lib-ver{font-family:var(--mono,monospace);font-weight:700;padding:2px 8px;border-radius:6px;background:#0b3b66;color:#e0f2fe}
+[data-theme=light] .lib-ver{background:#dbeafe;color:#1e3a8a}
+.lr-lib{margin:8px 0;border:1px solid var(--border);border-radius:10px;padding:0}.lr-lib>summary{cursor:pointer;padding:10px 12px;min-height:40px}
+.lr-lib .lib-body{padding-top:0}
+.dv-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:12px 0}
+.dv-card{border:1px solid var(--border);border-radius:12px;padding:14px;background:var(--bg2,var(--bg))}.dv-card h3{margin:0 0 6px;font-size:1rem}.dv-card p,.dv-card li{color:var(--text2);line-height:1.55;font-size:.92rem}.dv-card ol{margin:6px 0 6px 20px;padding:0}
+.dv-sum{margin:8px 0;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--bg)}.dv-sum b{color:var(--text)}
+.dv-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.dv-state{font-weight:700}
+@media (prefers-reduced-motion:no-preference){html:not([data-motion=off]) .lib-card[open] .lib-body{animation:libIn .22s ease-out}}
+@keyframes libIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.lib-list{grid-template-columns:minmax(0,1fr)}.lib-card,.lib-body{min-width:0}
+.lib-pre{max-width:100%;box-sizing:border-box}
+.lib-body p code,.lib-body li code,.lib-chg p code,.lib-note code{overflow-wrap:anywhere}
+.lib-body,.lib-chg p,.lib-res p{overflow-wrap:anywhere}
+</style>
 </head>
 <body data-build="offline-single-file">
 <div id="main" tabindex="-1"></div>
@@ -1717,6 +1766,11 @@ html[data-motion=off] .gl-card{transition:none}
         <li><a href="#reading" data-page="reading">Read &amp; diff</a></li>
         <li><a href="#errors" data-page="errors">Errors</a></li>
         <li><a href="#glossary" data-page="glossary">Glossary</a></li>
+        <li><a href="#incidents" data-page="incidents">Incidents</a></li>
+        <li><a href="#mistakes" data-page="mistakes">Common mistakes</a></li>
+        <li><a href="#changes" data-page="changes">What changed</a></li>
+        <li><a href="#resources" data-page="resources">Free resources</a></li>
+        <li><a href="#device" data-page="device">Install &amp; backup</a></li>
         <li><a href="#fidelity" data-page="fidelity">Fidelity</a></li>
         <li><a href="#coverage" data-page="coverage">Coverage</a></li>
         <li><a href="#progress" data-page="progress">Progress</a></li>
@@ -2009,6 +2063,11 @@ html[data-motion=off] .gl-card{transition:none}
 <div class="page" id="page-coverage" role="main"><div class="section-wrap" id="covRoot"></div></div>
 <div class="page" id="page-fidelity" role="main"><div class="section-wrap" id="fidRoot"></div></div>
 <div class="page" id="page-glossary" role="main"><div class="section-wrap" id="glRoot"></div></div>
+<div class="page" id="page-incidents" role="main"><div class="section-wrap" id="incRoot"></div></div>
+<div class="page" id="page-mistakes" role="main"><div class="section-wrap" id="misRoot"></div></div>
+<div class="page" id="page-changes" role="main"><div class="section-wrap" id="chgRoot"></div></div>
+<div class="page" id="page-resources" role="main"><div class="section-wrap" id="resRoot"></div></div>
+<div class="page" id="page-device" role="main"><div class="section-wrap" id="dvRoot"></div></div>
 <div class="page" id="page-decode" role="main"><div class="section-wrap" id="decodeRoot"></div></div>
 <div class="page" id="page-trainers" role="main"><div class="section-wrap" id="trRoot"></div></div>
 <div class="page" id="page-drills" role="main"><div class="section-wrap" id="drillRoot"></div></div>
@@ -15777,11 +15836,11 @@ EOF`] }),
       '<div class="pg-grid"><div class="pg-card"><b>' + labsDone + ' / ' + L.length + '</b><span>interactive labs</span></div><div class="pg-card"><b>' + modDone + ' / ' + md + '</b><span>modules</span></div><div class="pg-card"><b>' + seen + ' / ' + ((KL.quizAll || []).length) + '</b><span>questions seen</span></div><div class="pg-card"><b>' + due + '</b><span>due for review</span></div><div class="pg-card"><b>🔥 ' + store.streak() + '</b><span>day streak</span></div><div class="pg-card"><b>' + (d.exams.length ? bestExam + '%' : '—') + '</b><span>best exam</span></div></div>' +
       '<h3 class="path-h">Last 28 days</h3><div class="pg-days">' + days.join('') + '</div><h3 class="path-h">Quiz boxes (spaced repetition)</h3><div class="pg-boxes">' + boxes.map(function (n, i) { return '<div><i style="height:' + Math.min(100, n * 3 + 4) + 'px"></i><span>Box ' + (i + 1) + '</span><b>' + n + '</b></div>'; }).join('') + '</div>' +
       (due ? '<button class="btn-primary" id="pgDue">Review ' + due + ' due questions</button> ' : '') +
-      '<div class="pg-actions"><button class="btn-secondary" id="pgExp">⬇ Export progress (JSON)</button><label class="btn-secondary" style="cursor:pointer">⬆ Import<input type="file" id="pgImp" accept="application/json" hidden></label><button class="btn-secondary" id="pgRst">Reset all</button></div><p class="ex-note" id="pgMsg">' + (store.persistent() ? '' : '⚠ Browser storage is blocked (private mode?) — progress will be lost when you close the tab. Use Export.') + '</p>';
+      '<div class="pg-actions"><button class="btn-secondary" id="pgExp">⬇ Export progress (JSON)</button><label class="btn-secondary" style="cursor:pointer">⬆ Import<input type="file" id="pgImp" accept="application/json" hidden></label><button class="btn-secondary" id="pgRst">Reset all</button><a class="btn-secondary" href="#device">Install &amp; backup</a></div><p class="ex-note" id="pgMsg">' + (store.persistent() ? '' : '⚠ Browser storage is blocked (private mode?) — progress will be lost when you close the tab. Use Export.') + '</p>';
     if (navigator.storage && navigator.storage.estimate) Promise.all([navigator.storage.estimate(), navigator.storage.persisted ? navigator.storage.persisted() : false, KL.sessions ? KL.sessions.keys() : []]).then(function (r) { var el = $('pgStore'); if (el) el.textContent = 'Storage: ' + (r[1] ? '🔒 persistent (the browser will not clear it automatically)' : '⚠ not marked persistent — the browser may clear it if the device is low on space; export a backup') + ' · using ' + Math.round((r[0].usage || 0) / 1024 / 1024 * 10) / 10 + ' MB · ' + r[2].length + ' saved lab session(s)'; }).catch(function () { /* ignore */ });
     if ($('pgDue')) $('pgDue').onclick = function () { showPage('quiz'); startQuiz({ mode: 'due' }); };
-    $('pgExp').onclick = function () { try { localStorage.setItem('kubedrill:lastExport', String(Date.now())); } catch (e) { /* ignore */ } var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([store.exportJSON()], { type: 'application/json' })); a.download = 'kubedrill-progress-' + new Date().toISOString().slice(0, 10) + '.json'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000); };
-    $('pgImp').onchange = function () { var f = this.files[0]; if (!f) return; var rd = new FileReader(); rd.onload = function () { try { store.importJSON(rd.result); $('pgMsg').textContent = '✓ Progress imported.'; renderProgress(); } catch (e) { $('pgMsg').textContent = '✗ ' + e.message; } }; rd.readAsText(f); };
+    $('pgExp').onclick = function () { try { localStorage.setItem('kubedrill:lastExport', String(Date.now())); } catch (e) { /* ignore */ } var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([KL.progressIO ? KL.progressIO.exportAll() : store.exportJSON()], { type: 'application/json' })); a.download = 'kubedrill-progress-' + new Date().toISOString().slice(0, 10) + '.json'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000); };
+    $('pgImp').onchange = function () { var f = this.files[0]; if (!f) return; var rd = new FileReader(); rd.onload = function () { try { if (KL.progressIO) KL.progressIO.apply(KL.progressIO.parse(rd.result)); else store.importJSON(rd.result); $('pgMsg').textContent = '✓ Progress imported.'; renderProgress(); } catch (e) { $('pgMsg').textContent = '✗ ' + e.message; } }; rd.readAsText(f); };
     $('pgRst').onclick = function () { if (confirm('Delete ALL saved progress in this browser?')) { store.reset(); renderProgress(); } };
   }
   KL.route('progress', renderProgress);
@@ -19268,6 +19327,356 @@ EOF`] }),
   }
   KL.route('glossary', function () { S.order = null; S.i = 0; S.flip = false; draw(); });
   KL.glossaryPage = { all: all, draw: draw };
+})();
+
+</script>
+<script>/* assets/js/data/incidents.js */
+/* Real-world incident library. Every entry is a PUBLIC incident with a primary source; the summaries are written in our own words
+   (what happened, the chain of causes, what to take away) and each one points to labs that practise the same failure class.
+   cat: k8s = cluster/control plane, containers = images/runtime, security = access/exposure.
+   Checked by tests/incidents.test.js (ids, lab links, https sources, required fields). Add a new one by appending an object. */
+(function (root) {
+  'use strict';
+  var KL = root.KL = root.KL || {};
+  KL.incidentLib = [
+    {
+      id: 'reddit-pi-day-2023', cat: 'k8s', org: 'Reddit', date: '2023-03-14', title: 'The Pi-Day outage: an upgrade renamed a node label',
+      what: 'Reddit was down for about five hours after a Kubernetes upgrade from 1.23 to 1.24. Pod networking stopped working across the cluster.',
+      chain: [
+        'Kubernetes 1.24 dropped the old `node-role.kubernetes.io/master` label in favour of `node-role.kubernetes.io/control-plane`.',
+        'The Calico route reflectors were chosen by a selector on the old label, so after the upgrade no node matched and routes stopped being distributed.',
+        'Rolling back was not an option: Kubernetes does not support downgrading a control plane, and the route-reflector setup was not stored anywhere they could re-apply.'
+      ],
+      lessons: [
+        'Read the release notes for removed labels, APIs and flags, and search your own manifests and add-ons for each one before the upgrade.',
+        'Anything that selects on a label is a hidden dependency. Keep add-on configuration in version control so it can be rebuilt.',
+        'Plan a rebuild path, not a rollback: take an etcd snapshot, rehearse the upgrade on a copy first.'
+      ],
+      check: ['kubectl get nodes --show-labels', 'kubectl get nodes -l node-role.kubernetes.io/control-plane', 'kubectl get all -A -o yaml | grep -n "node-role.kubernetes.io/master"'],
+      labs: ['s79-kubeadm-upgrade', 's235-half-finished-upgrade', 's177-cni-missing', 's185-labels-at-scale', 's63-etcd-backup'],
+      src: { t: 'Reddit Engineering: You Broke Reddit, the Pi-Day outage', u: 'https://www.reddit.com/r/RedditEng/comments/11xx5o0/you_broke_reddit_the_piday_outage/' }
+    },
+    {
+      id: 'openai-control-plane-2024', cat: 'k8s', org: 'OpenAI', date: '2024-12-11', title: 'A new telemetry service overloaded the API servers',
+      what: 'For roughly four hours, OpenAI services were degraded or unavailable. The trigger was a monitoring change, not a code release of the product itself.',
+      chain: [
+        'A newly deployed telemetry service made a very large number of Kubernetes API requests on big clusters.',
+        'The API servers became overloaded and the control plane stopped answering reliably.',
+        'DNS-based service discovery depends on the control plane, so even healthy workloads could not find each other. The change had looked fine on smaller staging clusters.'
+      ],
+      lessons: [
+        'A "read-only" agent can still take down the API server if it lists or watches everything on every node.',
+        'Staging must look like production in size, or load problems only show up in production.',
+        'Keep data-plane features (DNS, traffic) from needing the control plane at request time, and keep a way to reach the control plane when it is struggling.'
+      ],
+      check: ['kubectl get --raw /readyz?verbose', 'kubectl get --raw /metrics | grep apiserver_current_inflight_requests', 'kubectl -n kube-system get pods -l k8s-app=kube-dns'],
+      labs: ['s82-coredns-down', 's117-corefile', 's175-apiserver-etcd', 's211-ndots-dnsconfig'],
+      src: { t: 'OpenAI status: incident report for 11 December 2024', u: 'https://status.openai.com/incidents/ctrsv3lwd797' }
+    },
+    {
+      id: 'datadog-networkd-2023', cat: 'k8s', org: 'Datadog', date: '2023-03-08', title: 'An OS security update erased the pod routes',
+      what: 'A multi-region outage hit Datadog across five regions when nodes lost their network routes after an automatic operating-system update.',
+      chain: [
+        'A systemd security update was applied automatically through a legacy update channel that was meant to be off.',
+        'The update restarted `systemd-networkd`, which removed routes that the Cilium CNI had added itself.',
+        'Nodes lost pod connectivity and many became unusable at the same moment, so the failure was fleet-wide rather than one machine.'
+      ],
+      lessons: [
+        'Unattended OS updates on nodes are a change to production. Control when and how they happen, and stagger them.',
+        'The node network is shared between the OS and the CNI; tell the OS not to manage routes it does not own.',
+        'Roll changes out in waves with a health check between waves, even for "just a security patch".'
+      ],
+      check: ['kubectl get nodes', 'kubectl describe node <node> | grep -A8 Conditions', 'kubectl -n kube-system get pods -o wide | grep -i cilium\\|calico\\|flannel'],
+      labs: ['s70-kubelet-down', 's177-cni-missing', 's17-drain-cordon', 's80-node-replace'],
+      src: { t: 'Datadog engineering: the 8 March 2023 multi-region incident', u: 'https://www.datadoghq.com/blog/engineering/2023-03-08-multiregion-infrastructure-connectivity-issue/' }
+    },
+    {
+      id: 'tesla-open-console-2018', cat: 'security', org: 'Tesla', date: '2018-02-20', title: 'An admin console with no password',
+      what: 'Researchers found a Kubernetes administration console at Tesla that required no password. Attackers had already used the access to run cryptocurrency mining.',
+      chain: [
+        'The management console was reachable from the internet and had no authentication in front of it.',
+        'Through it, credentials for the company\'s cloud account were exposed, which opened the way to resources outside the cluster.',
+        'The attackers used the access to run cryptocurrency mining on the company\'s cloud bill.'
+      ],
+      lessons: [
+        'Never expose a dashboard or API without authentication, and prefer not to expose it at all.',
+        'Treat anything a pod can read (environment, mounted tokens, instance metadata) as reachable by an attacker who gets into that pod.',
+        'Watch for unexplained CPU use and for unusual egress, and audit who can create pods.'
+      ],
+      check: ['kubectl get svc -A | grep -i "LoadBalancer\\|NodePort"', 'kubectl get clusterrolebinding -o wide | grep -i "default\\|anonymous"', 'kubectl auth can-i --list --as=system:anonymous'],
+      labs: ['s78-default-sa-admin', 's113-open-binding', 's190-kubelet-hardening', 's74-privileged-hunt', 's112-audit-hunt'],
+      src: { t: 'TechCrunch: Tesla cloud account used to mine cryptocurrency (RedLock research)', u: 'https://techcrunch.com/2018/02/20/poor-cloud-security-let-hackers-mine-cryptocurrency-on-teslas-dime/' }
+    },
+    {
+      id: 'ingressnightmare-2025', cat: 'security', org: 'ingress-nginx', date: '2025-03-24', title: 'IngressNightmare: the admission webhook as a way in',
+      what: 'Researchers disclosed a set of vulnerabilities in the ingress-nginx admission controller, including CVE-2025-1974 (critical, CVSS 9.8), that could let an attacker run code in the controller pod.',
+      chain: [
+        'The admission controller is a webhook that validates Ingress objects. It was reachable from other pods on the network, not only from the API server.',
+        'A crafted request could make the validation step load attacker-controlled configuration.',
+        'By default the controller can read Secrets cluster-wide, so running code in it can expose the whole cluster.'
+      ],
+      lessons: [
+        'Upgrade to a patched release. If you cannot yet, allow only the API server to reach the webhook, or turn the admission controller off.',
+        'Run network policies that default to deny, so one pod cannot freely call another namespace\'s webhooks.',
+        'Give controllers the least RBAC they need; broad Secret access turns a controller bug into a cluster bug.'
+      ],
+      check: ['kubectl get validatingwebhookconfigurations', 'kubectl -n ingress-nginx get deploy -o jsonpath=\'{.items[*].spec.template.spec.containers[*].image}\'', 'kubectl get networkpolicy -A'],
+      labs: ['s12-netpol-isolate', 's52-netpol-namespace', 's72-dead-webhook', 's158-vap-binding', 's75-rbac-least-privilege'],
+      src: { t: 'Wiz Research: IngressNightmare, the ingress-nginx vulnerabilities', u: 'https://www.wiz.io/blog/ingress-nginx-kubernetes-vulnerabilities' }
+    },
+    {
+      id: 'runc-cve-2019-5736', cat: 'containers', org: 'runc / Docker', date: '2019-02-11', title: 'A container that overwrote the host\'s runc',
+      what: 'CVE-2019-5736 let a malicious container replace the runc binary on its host and so gain root on the node.',
+      chain: [
+        'runc is the low-level tool that starts containers; it runs as root on the host.',
+        'A process inside the container could reach runc through `/proc/self/exe` while it was starting and write to it.',
+        'The next time runc ran, it executed the attacker\'s code as host root.'
+      ],
+      lessons: [
+        'A container is a process on a shared kernel, not a virtual machine. Keep the runtime and the kernel patched.',
+        'Reduce what a compromised container can do: non-root, read-only root filesystem, dropped capabilities, seccomp, user namespaces.',
+        'Only run images you trust, and use a sandboxed runtime class for code you do not.'
+      ],
+      check: ['kubectl get nodes -o wide', 'kubectl get pods -A -o jsonpath=\'{range .items[*]}{.metadata.namespace}/{.metadata.name}{" "}{.spec.securityContext.runAsNonRoot}{"\\n"}{end}\'', 'kubectl get runtimeclass'],
+      labs: ['s77-hardened-pod', 's109-seccomp-default', 's124-runtimeclass', 's166-user-namespace', 's205-readonly-rootfs', 's53-psa-baseline'],
+      src: { t: 'oss-security announcement of CVE-2019-5736', u: 'https://www.openwall.com/lists/oss-security/2019/02/11/2' }
+    },
+    {
+      id: 'docker-hub-pull-limits', cat: 'containers', org: 'Docker Hub', date: '2020-11-02', title: 'Rate limits on image pulls broke deployments',
+      what: 'When Docker Hub began to limit anonymous and free pulls, clusters that pulled public images straight from it started failing with `toomanyrequests`.',
+      chain: [
+        'Many nodes share one outbound IP address, so a whole cluster counted as one anonymous user.',
+        'A rollout or a node replacement pulls many images at once and hits the limit.',
+        'Pods then sit in ErrImagePull and ImagePullBackOff while the registry refuses new pulls.'
+      ],
+      lessons: [
+        'Do not depend on a public registry for production. Mirror the images you need into a registry you control.',
+        'Authenticate pulls with an image pull secret, and pin images by digest so that a mirror holds exactly what you tested.',
+        'Limits and plans change over time: read the current registry documentation instead of trusting remembered numbers.'
+      ],
+      check: ['kubectl get events -A --field-selector reason=Failed | grep -i toomanyrequests', 'kubectl get pods -A | grep -i "ImagePull\\|ErrImage"', 'kubectl get sa default -o yaml | grep -A2 imagePullSecrets'],
+      labs: ['s02-imagepull', 's55-image-pull-secret', 's192-registry-policy', 's41-job-bad-image'],
+      src: { t: 'Docker documentation: Docker Hub usage and pull limits', u: 'https://docs.docker.com/docker-hub/usage/pulls/' }
+    }
+  ];
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>/* assets/js/data/changes.js */
+/* "What changed by release": removals and behaviour changes that break real clusters and old manifests. Facts come from the Kubernetes
+   release notes, deprecation guide and dockershim announcements; the wording is ours. Not a full changelog, only changes a learner is likely to meet.
+   kind: removed | changed | stable. labs: lab ids that practise it. re: matched against a lab's text to show a version note in the lab. */
+(function (root) {
+  'use strict';
+  var KL = root.KL = root.KL || {};
+  KL.changes = [
+    { v: '1.21', kind: 'stable', title: 'CronJob and PodDisruptionBudget reach v1', body: 'batch/v1 CronJob and policy/v1 PodDisruptionBudget became the supported versions. Their beta versions were removed in 1.25.', check: 'kubectl api-resources | grep -i "cronjob\\|poddisruptionbudget"', labs: ['s46-pdb-blocks-drain', 's09-jobs'], re: /cronjob|poddisruptionbudget/i },
+    { v: '1.22', kind: 'removed', title: 'Ingress v1beta1 is gone', body: 'Manifests with `apiVersion: networking.k8s.io/v1beta1` or `extensions/v1beta1` for Ingress are rejected. Use `networking.k8s.io/v1`, which also needs `pathType` and the `service.name` / `service.port` form.', check: 'kubectl get ingress -A -o jsonpath=\'{.items[*].apiVersion}\'', labs: [], re: /kind: Ingress\b/i },
+    { v: '1.24', kind: 'removed', title: 'dockershim is removed', body: 'The kubelet no longer talks to Docker Engine directly. Nodes need a CRI runtime such as containerd or CRI-O (or cri-dockerd as an adapter). Images built with Docker still run; `docker` commands on a node no longer show Kubernetes containers.', check: 'kubectl get nodes -o wide   # the CONTAINER-RUNTIME column', labs: ['s70-kubelet-down'], re: /container-runtime|containerd|crictl/i },
+    { v: '1.24', kind: 'changed', title: 'The master node label is gone', body: 'Control-plane nodes carry `node-role.kubernetes.io/control-plane`; the old `node-role.kubernetes.io/master` label and taint were removed. Selectors, tolerations and add-on config that still use the old name stop matching. This is what broke Reddit in 2023.', check: 'kubectl get nodes --show-labels | grep -c "node-role.kubernetes.io/master"', labs: ['s07-scheduling', 's35-taint-toleration', 's185-labels-at-scale'], re: /node-role\.kubernetes\.io\/(master|control-plane)/i },
+    { v: '1.24', kind: 'changed', title: 'ServiceAccounts no longer get a token Secret', body: 'A new ServiceAccount does not receive an automatic long-lived token Secret. Request a short-lived one with `kubectl create token <sa>`, or create a token Secret on purpose if you really need a long-lived one.', check: 'kubectl create token default -n default', labs: ['s22-sa-token', 's218-missing-sa-view'], re: /serviceaccount|create token/i },
+    { v: '1.25', kind: 'removed', title: 'PodSecurityPolicy is removed', body: 'The PSP API and its admission controller are gone. Pod Security Admission, driven by namespace labels (`pod-security.kubernetes.io/enforce`), replaces it.', check: 'kubectl get ns --show-labels | grep pod-security', labs: ['s21-psa-restricted', 's53-psa-baseline', 's114-psa-rollout'], re: /pod-security\.kubernetes\.io|podsecuritypolic/i },
+    { v: '1.25', kind: 'removed', title: 'Several v1beta1 APIs are removed', body: 'batch/v1beta1 CronJob, policy/v1beta1 PodDisruptionBudget, discovery.k8s.io/v1beta1 EndpointSlice, events.k8s.io/v1beta1 Event and node.k8s.io/v1beta1 RuntimeClass no longer exist. Move manifests to the v1 versions before upgrading.', check: 'kubectl get --raw /metrics | grep apiserver_requested_deprecated_apis', labs: ['s124-runtimeclass', 's46-pdb-blocks-drain'], re: /runtimeclass|endpointslice/i },
+    { v: '1.26', kind: 'removed', title: 'HPA autoscaling/v2beta2 is no longer served', body: 'Use `autoscaling/v2` (available since 1.23). Old HorizontalPodAutoscaler manifests with v2beta2 fail to apply.', check: 'kubectl get hpa -A -o jsonpath=\'{.items[*].apiVersion}\'', labs: ['s88-hpa-vs-quota'], re: /horizontalpodautoscaler|\bhpa\b|autoscale/i }
+  ];
+  KL.changesFor = function (lab) {
+    var t = JSON.stringify([lab.title, lab.story, lab.setup, lab.setupCmds, lab.solution]);
+    return KL.changes.filter(function (c) { return c.labs.indexOf(lab.id) >= 0 || (c.re && c.re.test(t)); });
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>/* assets/js/library.js */
+/* Library pages: real-world incidents (#incidents), common mistakes per lab (#mistakes, #mistakes/<lab id>), what changed by release (#changes)
+   and free resources (#resources: official Kubernetes docs and openly licensed books only). Also adds a short panel inside each lab.
+   Everything is local and works offline; the external links need a connection and are marked as such. */
+(function () {
+  'use strict';
+  var KL = window.KL = window.KL || {};
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function md(s) { return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>'); }
+  function $(i) { return document.getElementById(i); }
+  function lab(id) { return KL.Labs && KL.Labs.byId && KL.Labs.byId[id]; }
+  function labLinks(ids) { return ids.map(function (id) { var l = lab(id); return l ? '<a class="lib-lab" href="#lab/' + esc(id) + '">' + esc(l.num) + ' ' + esc(l.title) + '</a>' : ''; }).join(''); }
+  function ext(u, t) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(t) + ' <span class="lib-ext" aria-hidden="true">↗</span><span class="sr-only"> (opens a new tab, needs internet)</span></a>'; }
+  function head(tag, title, desc) { return '<div class="section-header"><div class="section-tag">' + tag + '</div><h2 class="section-title">' + title + '</h2><p class="section-desc">' + desc + '</p></div>'; }
+  function chips(list, cur, attr) { return '<div class="gl-cats" role="group" aria-label="Filter">' + list.map(function (c) { return '<button type="button" class="gl-cat' + (cur === c[0] ? ' on' : '') + '" ' + attr + '="' + c[0] + '" aria-pressed="' + (cur === c[0]) + '">' + esc(c[1]) + '</button>'; }).join('') + '</div>'; }
+
+  // ── Incidents ──
+  var INC = { cat: 'all', open: '' };
+  var CATS = [['all', 'All'], ['k8s', 'Kubernetes'], ['containers', 'Containers'], ['security', 'Security']];
+  function incHtml() {
+    var list = (KL.incidentLib || []).filter(function (i) { return INC.cat === 'all' || i.cat === INC.cat; });
+    return list.map(function (i) {
+      return '<details class="lib-card" id="inc-' + esc(i.id) + '"' + (INC.open === i.id ? ' open' : '') + '><summary><span class="lib-tag lib-' + i.cat + '">' + esc(CATS.filter(function (c) { return c[0] === i.cat; })[0][1]) + '</span> <b>' + esc(i.title) + '</b><span class="lib-meta">' + esc(i.org) + ' · ' + esc(i.date) + '</span></summary>' +
+        '<div class="lib-body"><p>' + md(i.what) + '</p><h4>How it unfolded</h4><ol>' + i.chain.map(function (c) { return '<li>' + md(c) + '</li>'; }).join('') + '</ol><h4>What to take from it</h4><ul>' + i.lessons.map(function (c) { return '<li>' + md(c) + '</li>'; }).join('') + '</ul>' +
+        '<h4>Check your own cluster</h4><p class="lib-note">Read-only commands. Run them on a real cluster you own; in the simulator some will show nothing.</p><pre class="lib-pre" tabindex="0" aria-label="Commands"><code>' + esc(i.check.join('\n')) + '</code></pre>' +
+        '<h4>Practise the same failure class</h4><div class="lib-labs">' + labLinks(i.labs) + '</div><p class="lib-src">Primary source: ' + ext(i.src.u, i.src.t) + '</p></div></details>';
+    }).join('') || '<p class="pro-note">Nothing in this filter.</p>';
+  }
+  function drawInc(rest) {
+    var root = $('incRoot'); if (!root) return; if (rest) INC.open = rest.split('/')[0];
+    root.innerHTML = head('Library', 'Real-world incidents', 'Public post-mortems from Kubernetes and container outages and security issues, each retold briefly with the chain of causes, what to take away, read-only commands to check your own cluster, and labs that practise the same kind of fault. These are learning summaries, not the companies\' own words: read the linked primary source for the full account.') +
+      chips(CATS, INC.cat, 'data-c') + '<div class="lib-list" id="incList">' + incHtml() + '</div>' +
+      '<p class="lib-foot">More public write-ups: ' + ext('https://k8s.af/', 'Kubernetes Failure Stories') + ', a collection of links to post-mortems.</p>';
+    root.querySelectorAll('[data-c]').forEach(function (b) { b.onclick = function () { INC.cat = b.dataset.c; INC.open = ''; drawInc(); var on = root.querySelector('.gl-cat.on'); if (on) on.focus(); }; });
+    if (INC.open) { var el = $('inc-' + INC.open); if (el) { el.open = true; try { el.scrollIntoView({ block: 'start' }); } catch (e) { /* ignore */ } } }
+  }
+  KL.route('incidents', function (rest) { INC.open = ''; if (rest) INC.cat = 'all'; drawInc(rest); });
+
+  // ── Mistakes ──
+  var MS = { q: '', track: 'all', open: '' };
+  function withTrap() { return (KL.Labs ? KL.Labs.list : []).filter(function (l) { return l.trap && l.why && l.why.m; }); }
+  function mistakeCard(l) {
+    return '<details class="lib-card" id="mis-' + esc(l.id) + '"' + (MS.open === l.id ? ' open' : '') + '><summary><span class="lib-tag">' + esc(l.num) + '</span> <b>' + esc(l.title) + '</b></summary><div class="lib-body">' +
+      '<h4>The tempting wrong move</h4><p>' + md(l.trap) + '</p><h4>Why it fails</h4><ul>' + l.why.m.map(function (m) { return '<li>' + md(m) + '</li>'; }).join('') + '</ul>' +
+      (l.why.p ? '<h4>Check it yourself</h4><pre class="lib-pre" tabindex="0" aria-label="Commands"><code>' + esc(l.why.p) + '</code></pre>' : '') + '<p><a class="btn-secondary" href="#lab/' + esc(l.id) + '">Practise this lab</a></p></div></details>';
+  }
+  function misList() {
+    var q = MS.q.trim().toLowerCase(), all = withTrap();
+    var list = all.filter(function (l) { return (MS.track === 'all' || String(l.track).indexOf(MS.track) >= 0) && (!q || (l.title + ' ' + l.trap + ' ' + l.why.m.join(' ')).toLowerCase().indexOf(q) >= 0); });
+    return '<p class="pro-note" id="misCount" aria-live="polite">' + list.length + ' of ' + all.length + ' labs shown. Read one before you start the lab, or after, to see what a quick fix would have cost.</p>' + list.map(mistakeCard).join('');
+  }
+  function drawMis(rest) {
+    var root = $('misRoot'); if (!root) return; if (rest) MS.open = rest.split('/')[0];
+    root.innerHTML = head('Library', 'Common mistakes', 'For each lab: the fix that looks right, why it is not, and a command that shows it. This is a page you can read in a minute per lab; there are no videos in the app, so it stays light, free and fully offline.') +
+      '<div class="lib-tools"><label class="sr-only" for="misQ">Search mistakes</label><input id="misQ" class="tr-input" type="search" placeholder="Search, for example “restart”, “delete”, “selector”" value="' + esc(MS.q) + '" autocomplete="off">' + chips([['all', 'All tracks'], ['CKA', 'CKA'], ['CKAD', 'CKAD'], ['CKS', 'CKS']], MS.track, 'data-t') + '</div><div class="lib-list" id="misList">' + misList() + '</div>';
+    var q = $('misQ'); q.oninput = function () { MS.q = q.value; $('misList').innerHTML = misList(); };
+    root.querySelectorAll('[data-t]').forEach(function (b) { b.onclick = function () { MS.track = b.dataset.t; drawMis(); var on = root.querySelector('.gl-cat.on'); if (on) on.focus(); }; });
+    if (MS.open) { var el = $('mis-' + MS.open); if (el) { el.open = true; try { el.scrollIntoView({ block: 'start' }); } catch (e) { /* ignore */ } } }
+  }
+  KL.route('mistakes', function (rest) { MS.open = ''; if (rest) { MS.q = ''; MS.track = 'all'; } drawMis(rest); });
+
+  // ── What changed by release ──
+  function target() { try { return KL.versions && KL.versions.getTarget ? KL.versions.getTarget() : ''; } catch (e) { return ''; } }
+  function num(v) { var p = String(v).split('.'); return parseInt(p[0], 10) * 1000 + parseInt(p[1], 10); }
+  var KIND = { removed: 'Removed', changed: 'Behaviour changed', stable: 'Became stable' };
+  function drawChg() {
+    var root = $('chgRoot'); if (!root) return; var t = target();
+    root.innerHTML = head('Reference', 'What changed by release', 'The removals and behaviour changes that most often break old manifests and runbooks. ' + (t ? 'Your target version is <b>' + esc(t) + '</b>; changes at or before it are marked <b>in effect</b>.' : 'Set a target version on the Labs page to see which changes already apply to you.') + ' Always confirm against the official release notes for your exact version.') +
+      '<div class="lib-list">' + KL.changes.map(function (c) {
+        var on = t && num(c.v) <= num(t);
+        return '<article class="lib-card lib-chg"><div class="lib-chg-h"><span class="lib-ver">' + esc(c.v) + '</span><span class="lib-tag lib-' + c.kind + '">' + KIND[c.kind] + '</span>' + (on ? '<span class="lib-tag lib-on">in effect</span>' : '') + '<b>' + esc(c.title) + '</b></div><p>' + md(c.body) + '</p><pre class="lib-pre" tabindex="0" aria-label="Commands"><code>' + esc(c.check) + '</code></pre>' + (c.labs.length ? '<div class="lib-labs">' + labLinks(c.labs) + '</div>' : '') + '</article>';
+      }).join('') + '</div><p class="lib-foot">Official lists: ' + ext('https://kubernetes.io/docs/reference/using-api/deprecation-guide/', 'Kubernetes deprecated API migration guide') + ' · ' + ext('https://kubernetes.io/docs/', 'Kubernetes documentation') + '</p>';
+  }
+  KL.route('changes', drawChg);
+
+  // ── Resources ──
+  var DOCS = [
+    ['Workloads: Pods, Deployments, Jobs', 'https://kubernetes.io/docs/concepts/workloads/', ['s02-imagepull', 's06-rollout-rollback', 's09-jobs']],
+    ['Services, networking and DNS', 'https://kubernetes.io/docs/concepts/services-networking/', ['s04-no-endpoints', 's12-netpol-isolate', 's82-coredns-down']],
+    ['Storage: volumes and claims', 'https://kubernetes.io/docs/concepts/storage/', []],
+    ['Configuration: ConfigMaps, Secrets, resources', 'https://kubernetes.io/docs/concepts/configuration/', ['s05-config-error', 's18-secret-env', 's15-quota-limits']],
+    ['Security: RBAC, Pod Security, secrets', 'https://kubernetes.io/docs/concepts/security/', ['s11-rbac-sa', 's21-psa-restricted', 's77-hardened-pod']],
+    ['Debugging pods, services and nodes', 'https://kubernetes.io/docs/tasks/debug/', ['s01-pending-cpu', 's70-kubelet-down', 's177-cni-missing']],
+    ['Administering a cluster (upgrades, certificates, etcd)', 'https://kubernetes.io/docs/tasks/administer-cluster/', ['s79-kubeadm-upgrade', 's63-etcd-backup', 's115-etcd-restore']],
+    ['kubectl quick reference', 'https://kubernetes.io/docs/reference/kubectl/quick-reference/', []],
+    ['Deprecated API migration guide', 'https://kubernetes.io/docs/reference/using-api/deprecation-guide/', []]
+  ];
+  var BOOKS = [
+    { t: 'Kubernetes documentation', u: 'https://kubernetes.io/docs/', lic: 'CC BY 4.0', why: 'The reference for everything. Official, versioned, free to read and reuse with credit.' },
+    { t: 'Cloud Native Glossary (CNCF)', u: 'https://glossary.cncf.io/', lic: 'Documentation CC BY 4.0, code Apache 2.0', why: 'Short, plain definitions of cloud-native terms. A good companion to the glossary in this app.' },
+    { t: 'The Illustrated Children\'s Guide to Kubernetes (CNCF)', u: 'https://www.cncf.io/phippy/the-childrens-illustrated-guide-to-kubernetes/', lic: 'CC BY 4.0', why: 'A gentle story that explains why Kubernetes exists. Free to read and share.' },
+    { t: 'Kubernetes The Hard Way (Kelsey Hightower)', u: 'https://github.com/kelseyhightower/kubernetes-the-hard-way', lic: 'Creative Commons per its README: check the repository for the exact terms before reuse', why: 'Build a cluster by hand to see what every component does. A tutorial more than a book.' },
+    { t: 'Docker documentation', u: 'https://docs.docker.com/', lic: 'Source repository under Apache 2.0', why: 'For the container side: images, Dockerfiles, networking and the runtime.' }
+  ];
+  function drawRes() {
+    var root = $('resRoot'); if (!root) return;
+    root.innerHTML = head('Library', 'Free resources', 'Only the official Kubernetes documentation and openly licensed material. Nothing paid, no affiliate links, nothing from leaked or private exam content. Links open on the other site and need an internet connection; the rest of KubeDrill keeps working offline.') +
+      '<h3 class="path-h">Read next to the labs</h3><div class="lib-list">' + BOOKS.map(function (b) { return '<article class="lib-card lib-res"><b>' + ext(b.u, b.t) + '</b><p>' + esc(b.why) + '</p><p class="lib-lic"><span class="lib-tag">Licence</span> ' + esc(b.lic) + '</p></article>'; }).join('') + '</div>' +
+      '<h3 class="path-h">Official docs by topic, with matching labs</h3><div class="lib-list">' + DOCS.map(function (d) { return '<article class="lib-card lib-res"><b>' + ext(d[1], d[0]) + '</b>' + (d[2].length ? '<div class="lib-labs">' + labLinks(d[2]) + '</div>' : '') + '</article>'; }).join('') + '</div>' +
+      '<p class="lib-foot">Licences are taken from each project\'s own site or repository and can change: check them before you copy anything. KubeDrill does not use or link leaked exam questions, and nothing here promises an exam result. See also ' + '<a href="#incidents">real-world incidents</a> and <a href="#changes">what changed by release</a>.</p>';
+  }
+  KL.route('resources', drawRes);
+
+  // ── Panel inside a lab ──
+  function inLab() {
+    var r = KL.runner && KL.runner.cur && KL.runner.cur(); if (!r || !r.lab || document.querySelector('.lr-lib')) return;
+    var host = document.querySelector('.lr-real') || document.querySelector('.lr-about') || document.querySelector('.lr-left .lr-chips'); if (!host) return;
+    var l = r.lab, inc = (KL.incidentLib || []).filter(function (i) { return i.labs.indexOf(l.id) >= 0; }), chg = KL.changesFor ? KL.changesFor(l) : [], mis = !!(l.trap && l.why);
+    if (!inc.length && !chg.length && !mis) return;
+    var d = document.createElement('details'); d.className = 'lr-lib';
+    var n = inc.length + chg.length + (mis ? 1 : 0);
+    d.innerHTML = '<summary>Real world and versions: ' + n + ' note' + (n === 1 ? '' : 's') + '</summary><div class="lib-body">' +
+      (mis ? '<p>' + '<a href="#mistakes/' + esc(l.id) + '">Common mistakes for this lab</a></p>' : '') +
+      (inc.length ? '<h4>Seen in the real world</h4><ul>' + inc.map(function (i) { return '<li><a href="#incidents/' + esc(i.id) + '">' + esc(i.org) + ': ' + esc(i.title) + '</a></li>'; }).join('') + '</ul>' : '') +
+      (chg.length ? '<h4>Version notes</h4><ul>' + chg.map(function (c) { return '<li><b>' + esc(c.v) + '</b> ' + md(c.title) + '. <a href="#changes">Details</a></li>'; }).join('') + '</ul>' : '') + '</div>';
+    host.parentNode.insertBefore(d, host.nextSibling);
+  }
+  window.addEventListener('kl:runner', function () { [250, 800, 1600].forEach(function (ms) { setTimeout(inLab, ms); }); });
+  KL.library = { drawInc: drawInc, drawMis: drawMis, drawChg: drawChg, drawRes: drawRes, withTrap: withTrap };
+})();
+
+</script>
+<script>/* assets/js/device.js */
+/* Install and backup page (#device): put KubeDrill on a phone, check offline readiness, export a backup, preview an import before it is applied.
+   Uses KL.progressIO (format 2 backups; older files still import). Nothing leaves the device. */
+(function () {
+  'use strict';
+  var KL = window.KL = window.KL || {};
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function $(i) { return document.getElementById(i); }
+  var deferred = null;
+  window.addEventListener('beforeinstallprompt', function (e) { deferred = e; if ($('dvInstall')) draw(); });
+  window.addEventListener('appinstalled', function () { deferred = null; if ($('dvRoot')) draw(); });
+  var pending = null;
+  function standalone() { return !!(navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches)); }
+  function platform() { var u = navigator.userAgent || ''; return /iphone|ipad|ipod/i.test(u) ? 'ios' : /android/i.test(u) ? 'android' : 'desktop'; }
+  function last() { try { var t = parseInt(localStorage.getItem('kubedrill:lastExport'), 10); return t ? new Date(t) : null; } catch (e) { return null; } }
+  function ago(d) { var days = Math.floor((Date.now() - d.getTime()) / 864e5); return d.toISOString().slice(0, 10) + (days <= 0 ? ' (today)' : ' (' + days + ' day' + (days === 1 ? '' : 's') + ' ago)'); }
+  function offline() {
+    var s = KL.pwa && KL.pwa.status ? KL.pwa.status() : null, sw = 'serviceWorker' in navigator;
+    if (!sw) return 'This browser does not support offline install.';
+    if (s && s.ready) return 'Ready: everything is saved on this device. You can use KubeDrill with no connection.';
+    if (s && s.total) return 'Saving for offline: ' + s.done + ' of ' + s.total + ' files. Keep this page open until it finishes.';
+    return 'Offline copy starts after the first visit over a normal (https) connection.';
+  }
+  function installCard() {
+    var p = platform(), done = standalone();
+    var steps = p === 'ios' ? '<ol><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button.</li><li>Choose <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol>' :
+      p === 'android' ? '<ol><li>Open this page in <b>Chrome</b>.</li><li>Tap the <b>⋮</b> menu.</li><li>Choose <b>Install app</b> (or <b>Add to Home screen</b>).</li></ol>' :
+      '<ol><li>In Chrome or Edge, look for the install icon at the right end of the address bar, or open the browser menu and choose <b>Install KubeDrill</b>.</li><li>On a phone, open this same address and follow the steps for your phone.</li></ol>';
+    return '<div class="dv-card"><h3>Install on your phone</h3><p class="dv-state" id="dvState">' + (done ? '✓ You are running the installed app.' : deferred ? 'Your browser can install it with one tap.' : 'Install it from your browser menu.') + '</p>' +
+      (deferred && !done ? '<div class="dv-row"><button class="btn-primary" id="dvInstall">Install KubeDrill</button></div>' : '') + (done ? '' : steps) +
+      '<p>' + esc(offline()) + '</p><p>It opens full screen, keeps working offline, and stores your progress on the phone.</p></div>';
+  }
+  function backupCard() {
+    var L = (KL.Labs && KL.Labs.list) || [], d = {}; try { d = KL.store.data ? KL.store.data() : {}; } catch (e) { /* ignore */ }
+    var done = d && d.labs ? Object.keys(d.labs).length : 0, keys = KL.progressIO ? KL.progressIO.keys().length : 0, lx = last();
+    return '<div class="dv-card"><h3>Back up or move your progress</h3><p>' + done + ' of ' + L.length + ' labs have progress, ' + keys + ' saved items on this device. Last backup: <b id="dvLast">' + (lx ? esc(ago(lx)) : 'never') + '</b>.</p>' +
+      '<div class="dv-row"><button class="btn-primary" id="dvExp">⬇ Export backup (JSON)</button><label class="btn-secondary" style="cursor:pointer" for="dvImp">⬆ Import backup</label><input type="file" id="dvImp" accept="application/json,.json" class="sr-only"></div>' +
+      '<div id="dvPrev" aria-live="polite"></div><p>To move to a new phone: export here, send the file to yourself, open KubeDrill on the new phone, import it. The file stays on your devices; nothing is uploaded.</p>' +
+      '<div class="dv-row"><button class="btn-secondary" id="dvPersist">Ask the browser to keep my data</button></div><p id="dvPMsg" aria-live="polite"></p></div>';
+  }
+  function draw() {
+    var root = $('dvRoot'); if (!root) return;
+    root.innerHTML = '<div class="section-header"><div class="section-tag">Your device</div><h2 class="section-title">Install and back up</h2><p class="section-desc">Free, no account, no ads. Put KubeDrill on your phone like an app, and keep a backup so a cleared browser does not cost you your progress.</p></div><div class="dv-grid">' + installCard() + backupCard() + '</div>';
+    var i = $('dvInstall'); if (i) i.onclick = function () { if (deferred) { deferred.prompt(); deferred.userChoice.finally(function () { deferred = null; draw(); }); } };
+    $('dvExp').onclick = function () {
+      try { localStorage.setItem('kubedrill:lastExport', String(Date.now())); } catch (e) { /* ignore */ }
+      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([KL.progressIO.exportAll()], { type: 'application/json' })); a.download = 'kubedrill-backup-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      $('dvLast').textContent = ago(new Date());
+    };
+    $('dvImp').onchange = function () {
+      var f = this.files[0]; if (!f) return; var rd = new FileReader(), box = $('dvPrev');
+      rd.onload = function () {
+        try {
+          pending = KL.progressIO.parse(rd.result);
+          box.innerHTML = '<div class="dv-sum"><b>This backup contains</b>: ' + pending.labs + ' lab' + (pending.labs === 1 ? '' : 's') + ' with progress' + (pending.kind === 'full' ? ', ' + pending.extraKeys + ' other saved item' + (pending.extraKeys === 1 ? '' : 's') : ' (older format, main progress only)') + (pending.saved ? ', saved ' + esc(String(pending.saved).slice(0, 10)) : '') + '.<br>Importing <b>replaces</b> the progress on this device with the file. Export first if you want to keep the current one.</div><div class="dv-row"><button class="btn-primary" id="dvApply">Replace my progress</button><button class="btn-secondary" id="dvCancel">Cancel</button></div>';
+          $('dvApply').onclick = function () { try { KL.progressIO.apply(pending); box.innerHTML = '<p class="dv-state">✓ Imported. Reloading…</p>'; setTimeout(function () { location.reload(); }, 700); } catch (e) { box.innerHTML = '<p role="alert">✗ ' + esc(e.message) + '</p>'; } };
+          $('dvCancel').onclick = function () { pending = null; box.innerHTML = ''; $('dvImp').value = ''; };
+        } catch (e) { pending = null; box.innerHTML = '<p role="alert">✗ That file is not a KubeDrill backup (' + esc(e.message) + ').</p>'; }
+      };
+      rd.readAsText(f);
+    };
+    $('dvPersist').onclick = function () {
+      var m = $('dvPMsg'); if (!(navigator.storage && navigator.storage.persist)) { m.textContent = 'This browser cannot do that. Export a backup instead.'; return; }
+      navigator.storage.persist().then(function (ok) { m.textContent = ok ? '✓ The browser will keep your data unless you clear it yourself.' : 'The browser declined. Installing the app often helps; keep a backup either way.'; }).catch(function () { m.textContent = 'Could not ask. Export a backup instead.'; });
+    };
+  }
+  KL.route('device', draw);
+  window.addEventListener('kl:pwa', function () { if ($('dvState')) { var p = document.querySelector('#dvRoot .dv-card p:nth-of-type(2)'); if (p) p.textContent = offline(); } });
+  KL.device = { draw: draw, platform: platform };
 })();
 
 </script>
