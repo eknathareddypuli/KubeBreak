@@ -2,9 +2,11 @@
 const fs = require('fs'), path = require('path'), root = path.join(__dirname, '..'), out = path.join(root, 'lab-packs');
 global.window = undefined; const Labs = require(path.join(root, 'assets/js/labs-engine.js'));
 fs.readdirSync(path.join(root, 'assets/js/data')).filter(f => /^labs-sim-.*\.js$/.test(f)).sort().forEach(f => require(path.join(root, 'assets/js/data', f)));
-const PL = Labs.list.filter(l => !l.simOnly);
+const PL = Labs.list; // every lab; simulator-only ones are flagged below
+const simPart = l => /simulator-only/.test(Labs.genPack(l)['check.sh']);
+const NOTE = '> **Partly simulator-based.** This lab uses things a plain kind cluster cannot reproduce (node shell access, control-plane faults, or host files). Setup creates what it can; checks marked `simulator-only` always pass here, so rely on the task text and your own `kubectl` verification. Host files are written under `$HOME/`.\n\n';
 fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
-PL.forEach(l => { const d = path.join(out, l.id); fs.mkdirSync(d); const pack = Labs.genPack(l); Object.keys(pack).forEach(n => { fs.writeFileSync(path.join(d, n), pack[n], { mode: n.endsWith('.sh') ? 0o755 : 0o644 }); }); });
+PL.forEach(l => { const d = path.join(out, l.id); fs.mkdirSync(d); const pack = Labs.genPack(l); if (simPart(l)) { const m = pack['README.md'].match(/^(# .*\n\n?)/); pack['README.md'] = m ? m[1] + NOTE + pack['README.md'].slice(m[1].length) : NOTE + pack['README.md']; } Object.keys(pack).forEach(n => { fs.writeFileSync(path.join(d, n), pack[n], { mode: n.endsWith('.sh') ? 0o755 : 0o644 }); }); });
 const runner = [
   '#!/usr/bin/env bash',
   '# Run KubeDrill labs on a real local cluster (kind). Usage:',
@@ -36,5 +38,5 @@ fs.writeFileSync(path.join(out, 'README.md'), [
   '- Check scripts assert the same end state as the in-browser Check button. Real clusters converge slower: re-run `check.sh` after a few seconds.',
   '- These packs are generated, and have been syntax-checked (`bash -n`) but **not every lab has been run end-to-end against a real cluster** — please open an issue if one misbehaves.', '',
   '## Labs (' + PL.length + ')', '', '| Lab | Level | Tracks | Time |', '|---|---|---|---|',
-  PL.map(l => '| [' + l.num + ' ' + l.title + '](' + l.id + '/README.md) | ' + l.diff + ' | ' + l.track.join(', ') + ' | ' + l.time + ' |').join('\n'), ''].join('\n'));
+  PL.map(l => '| [' + l.num + ' ' + l.title + '](' + l.id + '/README.md)' + (simPart(l) ? ' ⚠ partly simulator-based' : '') + ' | ' + l.diff + ' | ' + l.track.join(', ') + ' | ' + l.time + ' |').join('\n'), ''].join('\n'));
 console.log('packs:', PL.length);
