@@ -31,16 +31,17 @@
   }, true);
 
   // ── terminal skins ──
-  var SKINS = [['default', 'Default'], ['matrix', 'Green phosphor'], ['amber', 'Amber'], ['solar', 'Solarized dark'], ['paper', 'Paper (light)'], ['contrast', 'High contrast']];
+  var SKINS = [['default', 'Default'], ['matrix', 'Green phosphor'], ['amber', 'Amber'], ['solar', 'Solarized dark'], ['paper', 'Paper (light)'], ['contrast', 'High contrast'], ['dracula', 'Dracula'], ['nord', 'Nord'], ['gruvbox', 'Gruvbox'], ['monokai', 'Monokai'], ['tokyo', 'Tokyo night']];
   function applySkin() {
     var t = $('lrTerm'); if (!t) return; var s = ls('kl.skin') || 'default', fs = +(ls('kl.tfs') || 13);
     if (s === 'default') t.removeAttribute('data-skin'); else t.setAttribute('data-skin', s); t.style.fontSize = fs + 'px';
+    var fv = $('lrFsV'); if (fv) fv.textContent = fs + 'px'; var m = $('lrFsM'), pl = $('lrFsP'); if (m) { m.disabled = fs <= 10; m.setAttribute('aria-label', 'Smaller terminal text, now ' + fs + ' pixels'); } if (pl) { pl.disabled = fs >= 22; pl.setAttribute('aria-label', 'Larger terminal text, now ' + fs + ' pixels'); }
     var sel = $('lrSkin'); if (sel) sel.value = s;
   }
   function skinPicker() {
     var bar = document.querySelector('.lr-bar'); if (!bar || $('lrSkinBox')) { applySkin(); return; }
     var box = document.createElement('span'); box.id = 'lrSkinBox'; box.className = 'lr-skinbox';
-    box.innerHTML = '<label class="sr-only" for="lrSkin">Terminal skin</label><select id="lrSkin" title="Terminal skin">' + SKINS.map(function (s) { return '<option value="' + s[0] + '">' + s[1] + '</option>'; }).join('') + '</select><button type="button" class="btn-secondary" id="lrFsM" aria-label="Smaller terminal text">A−</button><button type="button" class="btn-secondary" id="lrFsP" aria-label="Larger terminal text">A+</button>';
+    box.innerHTML = '<label class="sr-only" for="lrSkin">Terminal skin</label><select id="lrSkin" title="Terminal skin">' + SKINS.map(function (s) { return '<option value="' + s[0] + '">' + s[1] + '</option>'; }).join('') + '</select><button type="button" class="btn-secondary" id="lrFsM" aria-label="Smaller terminal text">A−</button><button type="button" class="btn-secondary" id="lrFsP" aria-label="Larger terminal text">A+</button><output id="lrFsV" class="lr-fsv" aria-live="polite"></output>';
     var timer = bar.querySelector(':scope > #lrTimer'); bar.insertBefore(box, timer || null);
     $('lrSkin').onchange = function () { ls('kl.skin', this.value); applySkin(); var tt = $('lrTerm'); if (tt && /^(matrix|amber)$/.test(this.value)) { tt.classList.remove('crt-flick'); void tt.offsetWidth; tt.classList.add('crt-flick'); } };
     function fs(d) { var v = Math.max(10, Math.min(22, +(ls('kl.tfs') || 13) + d)); ls('kl.tfs', String(v)); applySkin(); }
