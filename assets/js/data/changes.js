@@ -1,0 +1,21 @@
+/* "What changed by release": removals and behaviour changes that break real clusters and old manifests. Facts come from the Kubernetes
+   release notes, deprecation guide and dockershim announcements; the wording is ours. Not a full changelog, only changes a learner is likely to meet.
+   kind: removed | changed | stable. labs: lab ids that practise it. re: matched against a lab's text to show a version note in the lab. */
+(function (root) {
+  'use strict';
+  var KL = root.KL = root.KL || {};
+  KL.changes = [
+    { v: '1.21', kind: 'stable', title: 'CronJob and PodDisruptionBudget reach v1', body: 'batch/v1 CronJob and policy/v1 PodDisruptionBudget became the supported versions. Their beta versions were removed in 1.25.', check: 'kubectl api-resources | grep -i "cronjob\\|poddisruptionbudget"', labs: ['s46-pdb-blocks-drain', 's09-jobs'], re: /cronjob|poddisruptionbudget/i },
+    { v: '1.22', kind: 'removed', title: 'Ingress v1beta1 is gone', body: 'Manifests with `apiVersion: networking.k8s.io/v1beta1` or `extensions/v1beta1` for Ingress are rejected. Use `networking.k8s.io/v1`, which also needs `pathType` and the `service.name` / `service.port` form.', check: 'kubectl get ingress -A -o jsonpath=\'{.items[*].apiVersion}\'', labs: [], re: /kind: Ingress\b/i },
+    { v: '1.24', kind: 'removed', title: 'dockershim is removed', body: 'The kubelet no longer talks to Docker Engine directly. Nodes need a CRI runtime such as containerd or CRI-O (or cri-dockerd as an adapter). Images built with Docker still run; `docker` commands on a node no longer show Kubernetes containers.', check: 'kubectl get nodes -o wide   # the CONTAINER-RUNTIME column', labs: ['s70-kubelet-down'], re: /container-runtime|containerd|crictl/i },
+    { v: '1.24', kind: 'changed', title: 'The master node label is gone', body: 'Control-plane nodes carry `node-role.kubernetes.io/control-plane`; the old `node-role.kubernetes.io/master` label and taint were removed. Selectors, tolerations and add-on config that still use the old name stop matching. This is what broke Reddit in 2023.', check: 'kubectl get nodes --show-labels | grep -c "node-role.kubernetes.io/master"', labs: ['s07-scheduling', 's35-taint-toleration', 's185-labels-at-scale'], re: /node-role\.kubernetes\.io\/(master|control-plane)/i },
+    { v: '1.24', kind: 'changed', title: 'ServiceAccounts no longer get a token Secret', body: 'A new ServiceAccount does not receive an automatic long-lived token Secret. Request a short-lived one with `kubectl create token <sa>`, or create a token Secret on purpose if you really need a long-lived one.', check: 'kubectl create token default -n default', labs: ['s22-sa-token', 's218-missing-sa-view'], re: /serviceaccount|create token/i },
+    { v: '1.25', kind: 'removed', title: 'PodSecurityPolicy is removed', body: 'The PSP API and its admission controller are gone. Pod Security Admission, driven by namespace labels (`pod-security.kubernetes.io/enforce`), replaces it.', check: 'kubectl get ns --show-labels | grep pod-security', labs: ['s21-psa-restricted', 's53-psa-baseline', 's114-psa-rollout'], re: /pod-security\.kubernetes\.io|podsecuritypolic/i },
+    { v: '1.25', kind: 'removed', title: 'Several v1beta1 APIs are removed', body: 'batch/v1beta1 CronJob, policy/v1beta1 PodDisruptionBudget, discovery.k8s.io/v1beta1 EndpointSlice, events.k8s.io/v1beta1 Event and node.k8s.io/v1beta1 RuntimeClass no longer exist. Move manifests to the v1 versions before upgrading.', check: 'kubectl get --raw /metrics | grep apiserver_requested_deprecated_apis', labs: ['s124-runtimeclass', 's46-pdb-blocks-drain'], re: /runtimeclass|endpointslice/i },
+    { v: '1.26', kind: 'removed', title: 'HPA autoscaling/v2beta2 is no longer served', body: 'Use `autoscaling/v2` (available since 1.23). Old HorizontalPodAutoscaler manifests with v2beta2 fail to apply.', check: 'kubectl get hpa -A -o jsonpath=\'{.items[*].apiVersion}\'', labs: ['s88-hpa-vs-quota'], re: /horizontalpodautoscaler|\bhpa\b|autoscale/i }
+  ];
+  KL.changesFor = function (lab) {
+    var t = JSON.stringify([lab.title, lab.story, lab.setup, lab.setupCmds, lab.solution]);
+    return KL.changes.filter(function (c) { return c.labs.indexOf(lab.id) >= 0 || (c.re && c.re.test(t)); });
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
