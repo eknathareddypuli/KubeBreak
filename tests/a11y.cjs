@@ -2,7 +2,7 @@
 // Covers what axe can detect (contrast, names, roles, landmarks, labels); it is not a substitute for screen-reader testing.
 const {chromium}=require('playwright-core');const fs=require('fs');const path=require('path');
 const AXE=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');const BASE='file://'+path.resolve(__dirname,'..','index.html');
-const PAGES=['','#labs','#lab/s239-add-context-then-work','#trainers','#exam','#drills','#quiz','#visualize','#settings','#field','#glossary','#fidelity'];
+const PAGES=['','#labs','#lab/s239-add-context-then-work','#trainers','#exam','#drills','#quiz','#visualize','#settings','#field','#glossary','#fidelity','#incidents','#mistakes','#changes','#resources','#device'];
 (async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
 const sum={};let total=0;const verbose=process.argv.includes('-v');
 for(const theme of ['light','dark'])for(const [vn,vp,m] of [['desk',{width:1300,height:820},false],['phone',{width:390,height:800},true]]){
