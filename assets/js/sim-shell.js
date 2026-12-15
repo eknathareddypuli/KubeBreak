@@ -50,6 +50,7 @@
       }
       if (ch === '~' && !has && (line[i + 1] === '/' || line[i + 1] === undefined || line[i + 1] === ' ')) { cur += '/home/student'; has = true; i++; continue; }
       if (/\s/.test(ch)) { push(); i++; continue; }
+      if (line.substr(i, 3) === '<<<') { push(); toks.push({ op: '<<<' }); i += 3; continue; }
       var two = line.substr(i, 2);
       if (two === '&&' || two === '||' || two === '>>' || two === '<<' || two === '2>') {
         if (two === '2>' && line[i + 2] === '&') { push(); toks.push({ op: '2>&1' }); i += 4; continue; }
@@ -75,6 +76,14 @@
       var line = lines[i++], hd = null, m = line.match(/<<-?\s*['"]?([A-Za-z_][A-Za-z0-9_]*)['"]?/);
       if (m) { var body = []; while (i < lines.length && lines[i].trim() !== m[1]) body.push(lines[i++]); i++; hd = body.join('\n') + '\n'; if (!/<<-?\s*['"]/.test(line)) hd = this.expandHeredoc(hd, depth); }
       if (!line.trim() || line.trim()[0] === '#') continue;
+      var fm = line.match(/^\s*for\s+([A-Za-z_]\w*)\s+in\s+(.*?)\s*;?\s*do\b\s*(.*)$/);
+      if (fm && !hd) { // for VAR in LIST; do BODY; done (one line, or the body on the following lines)
+        var text = fm[3]; while (!/(^|[;\s])done\s*$/.test(text) && i < lines.length) text += '\n' + lines[i++];
+        var fbody = text.replace(/[;\s]*done\s*$/, ''), items = [], toks0 = this.tokenize(fm[2].replace(/;\s*$/, ''), depth);
+        toks0.forEach(function (t) { if (t.w === undefined) return; var bm = t.w.match(/^\{(-?\d+)\.\.(-?\d+)\}$/), bl = t.w.match(/^\{([^{}]*,[^{}]*)\}$/); if (bm) { var x0 = +bm[1], x1 = +bm[2], st = x0 <= x1 ? 1 : -1; for (var q = x0; st > 0 ? q <= x1 : q >= x1; q += st) items.push(String(q)); } else if (bl) bl[1].split(',').forEach(function (z) { items.push(z); }); else items.push(t.w); });
+        for (var fi = 0; fi < items.length; fi++) { this.env[fm[1]] = items[fi]; var fr = this.exec(fbody, depth + 1); out += fr.stdout; err += fr.stderr; code = fr.code; }
+        continue;
+      }
       var r = this.runLine(line, hd, depth);
       out += r.stdout; err += r.stderr; code = r.code; if (r.edit) { edit = r.edit; applyOnSave = r.applyOnSave; }
     }
@@ -103,6 +112,7 @@
         var t = s[j];
         if (t.op === '>' || t.op === '>>') { redirOut = s[++j] && s[j].w; append = t.op === '>>'; }
         else if (t.op === '<') inFile = s[++j] && s[j].w;
+        else if (t.op === '<<<') { hdUse = (s[++j] && s[j].w !== undefined ? s[j].w : '') + '\n'; }
         else if (t.op === '<<') { j++; hdUse = heredoc; }
         else if (t.op === '2>') { j++; }
         else if (t.op === '2>&1') merge = true;
@@ -169,7 +179,12 @@
       case 'tr': { var trExp = function (x) { x = String(x || '').replace(/\[:upper:\]/g, 'A-Z').replace(/\[:lower:\]/g, 'a-z').replace(/\[:digit:\]/g, '0-9').replace(/\[:space:\]/g, ' \\t\\n\\r').replace(/\\n/g, '\n').replace(/\\t/g, '\t').replace(/\\r/g, '\r'); var o2 = '', k; for (k = 0; k < x.length; k++) { if (x[k + 1] === '-' && k + 2 < x.length) { for (var c2 = x.charCodeAt(k); c2 <= x.charCodeAt(k + 2); c2++) o2 += String.fromCharCode(c2); k += 2; } else o2 += x[k]; } return o2; }, flags = a.filter(function (x) { return /^-[a-z]+$/.test(x); }), sets = a.filter(function (x) { return !/^-[a-z]+$/.test(x); }), inp = stdin || '';
         if (flags.some(function (x) { return x.indexOf('d') >= 0; })) { var del = trExp(sets[0]); return ok(inp.split('').filter(function (ch) { return del.indexOf(ch) < 0; }).join('')); }
         var f1 = trExp(sets[0]), t1 = trExp(sets[1]); if (!t1) return ok(inp); var sq = flags.some(function (x) { return x.indexOf('s') >= 0; }); var r1 = inp.split('').map(function (ch) { var ix = f1.indexOf(ch); return ix < 0 ? ch : (t1[Math.min(ix, t1.length - 1)]); }).join(''); return ok(r1); }
-      case 'cut': { var di = a.indexOf('-d'), fi = a.indexOf('-f'); var dl = di >= 0 ? a[di + 1] : '\t', fn = fi >= 0 ? parseInt(a[fi + 1], 10) : 1; return ok((stdin || '').replace(/\n$/, '').split('\n').map(function (l) { return l.split(dl)[fn - 1] || ''; }).join('\n') + '\n'); }
+      case 'cut': { // -d DELIM and -f LIST (N, N,M, N-M, N-), written attached (-d. -f1) or separate (-d . -f 1)
+        var dl = '\t', fl = null, k, cm;
+        for (k = 0; k < a.length; k++) { if ((cm = a[k].match(/^-d(.*)$/))) { dl = cm[1] !== '' ? cm[1] : (a[++k] || '\t'); } else if ((cm = a[k].match(/^-f(.*)$/))) { fl = cm[1] !== '' ? cm[1] : (a[++k] || '1'); } }
+        if (fl === null) return { stdout: '', stderr: 'cut: you must specify a list of bytes, characters, or fields\n', code: 1 };
+        var want = function (n) { return fl.split(',').some(function (r) { var m = r.match(/^(\d*)-(\d*)$/); if (m) return n >= (m[1] ? +m[1] : 1) && (m[2] === '' || n <= +m[2]); return +r === n; }); };
+        return ok((stdin || '').replace(/\n$/, '').split('\n').map(function (l) { return l.indexOf(dl) < 0 ? l : l.split(dl).filter(function (x, n) { return want(n + 1); }).join(dl); }).join('\n') + '\n'); }
       case 'awk': { var mm2 = (a[0] || '').match(/\{print \$(\d+)\}/); if (!mm2) return bad('awk: only {print $N} is supported in the simulator\n'); var nth = parseInt(mm2[1], 10); return ok((stdin || '').replace(/\n$/, '').split('\n').map(function (l) { return nth === 0 ? l : (l.trim().split(/\s+/)[nth - 1] || ''); }).join('\n') + '\n'); }
       case 'base64': { var dec = a.indexOf('-d') >= 0 || a.indexOf('--decode') >= 0 || a.indexOf('-D') >= 0, raw = stdin !== undefined && stdin !== null && stdin !== '' ? stdin : a.filter(function (x) { return x[0] !== '-'; }).join(' '), wi = a.indexOf('-w'), wrap = wi >= 0 ? parseInt(a[wi + 1], 10) : (a.filter(function (x) { return /^--wrap(=|$)/.test(x); })[0] ? parseInt(String(a.filter(function (x) { return /^--wrap/.test(x); })[0]).split('=')[1], 10) : 76); try { if (dec) { var inp = raw.replace(/\s+/g, ''); return ok(typeof Buffer !== 'undefined' ? Buffer.from(inp, 'base64').toString() : decodeURIComponent(escape(atob(inp)))); } var enc = typeof Buffer !== 'undefined' ? Buffer.from(raw).toString('base64') : btoa(unescape(encodeURIComponent(raw))); return ok((wrap > 0 ? (enc.match(new RegExp('.{1,' + wrap + '}', 'g')) || ['']).join('\n') : enc) + '\n'); } catch (e) { return bad('base64: invalid input\n'); } }
       case 'sed': return this.sed(a, stdin);
@@ -250,4 +265,188 @@
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = Sim;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* Text utilities for the simulator shell: sort (-r -n -u -k -t), uniq (-c -d -u), awk (a small but real subset), sed address commands (-n, p, d, ranges),
+   xargs, tee, seq, column -t and wc/head/tail on files. These are common in CKA/CKAD one-liners such as
+   `kubectl get pods -o name | awk -F/ '{print $2}' | sort | uniq -c`. Anything outside the subset says so instead of printing nothing. */
+(function (root) {
+  'use strict';
+  var Sim = root.KL && root.KL.Sim || require('./sim.js'), P = Sim.prototype, run0 = P.runCmd;
+  function ok(s) { return { stdout: s === undefined ? '' : s, stderr: '', code: 0 }; }
+  function bad(s, c) { return { stdout: '', stderr: s, code: c || 1 }; }
+  function lines(t) { t = t || ''; return t === '' ? [] : t.replace(/\n$/, '').split('\n'); }
+  function out(ls) { return ls.length ? ls.join('\n') + '\n' : ''; }
+  function input(self, name, files, stdin) { // text from the file arguments, or stdin when none; null + message on a missing file
+    if (!files.length) return { text: stdin || '' };
+    var all = '', k; for (k = 0; k < files.length; k++) { var c = files[k] === '-' ? (stdin || '') : self.readFile(files[k]); if (c === null) return { err: name + ': ' + files[k] + ': No such file or directory\n' }; all += c.replace(/\n?$/, '\n'); }
+    return { text: all };
+  }
+  function fmtNum(n) { if (typeof n !== 'number') return String(n); if (Number.isInteger(n)) return String(n); var s = String(+n.toPrecision(6)); return s; }
+
+  // ── sort ──
+  function sortCmd(self, a, stdin) {
+    var rev = false, num = false, uniq = false, sep = null, keys = [], files = [], k, m;
+    for (k = 0; k < a.length; k++) {
+      var x = a[k];
+      if ((m = x.match(/^-k(.*)$/))) { keys.push(m[1] !== '' ? m[1] : a[++k]); continue; }
+      if ((m = x.match(/^-t(.*)$/))) { sep = m[1] !== '' ? m[1] : a[++k]; continue; }
+      if (/^-[rnuhVfbs]+$/.test(x)) { if (x.indexOf('r') >= 0) rev = true; if (x.indexOf('n') >= 0 || x.indexOf('h') >= 0) num = true; if (x.indexOf('u') >= 0) uniq = true; continue; }
+      if (x[0] === '-' && x.length > 1) return bad('sort: option not supported by the simulator: ' + x + '\n');
+      files.push(x);
+    }
+    var inp = input(self, 'sort', files, stdin); if (inp.err) return bad(inp.err, 2);
+    var ls = lines(inp.text), spec = keys.map(function (kk) { var mm = String(kk).match(/^(\d+)(?:,(\d+))?([nrh]*)$/); return mm ? { from: +mm[1], to: mm[2] ? +mm[2] : +mm[1], n: mm[3].indexOf('n') >= 0 || mm[3].indexOf('h') >= 0, r: mm[3].indexOf('r') >= 0 } : null; });
+    if (spec.some(function (z) { return !z; })) return bad('sort: this -k form is not supported by the simulator (use -k N[,M][n][r])\n');
+    function keyOf(line, sp) { var parts = sep !== null ? line.split(sep) : line.trim().split(/\s+/); return parts.slice(sp.from - 1, sp.to).join(sep !== null ? sep : ' '); }
+    function cmp(x, y, n) { if (n) { var a1 = parseFloat(x), b1 = parseFloat(y); a1 = isNaN(a1) ? 0 : a1; b1 = isNaN(b1) ? 0 : b1; return a1 - b1; } return x < y ? -1 : x > y ? 1 : 0; }
+    var dec = ls.map(function (l, i) { return { l: l, i: i }; });
+    dec.sort(function (p, q) {
+      var r = 0, z;
+      for (z = 0; z < spec.length && !r; z++) { r = cmp(keyOf(p.l, spec[z]), keyOf(q.l, spec[z]), spec[z].n || num); if (spec[z].r) r = -r; }
+      if (!r && !spec.length) r = cmp(p.l, q.l, num);
+      if (!r && spec.length) r = cmp(p.l, q.l, false); // last-resort whole-line comparison, like GNU sort
+      if (r && rev) r = -r; return r || p.i - q.i;
+    });
+    var res = dec.map(function (d) { return d.l; });
+    if (uniq) res = res.filter(function (l, i, ar) { return i === 0 || (spec.length ? keyOf(ar[i - 1], spec[0]) !== keyOf(l, spec[0]) : ar[i - 1] !== l); });
+    return ok(out(res));
+  }
+  // ── uniq ──
+  function uniqCmd(self, a, stdin) {
+    var c = false, d = false, u = false, ic = false, files = [];
+    a.forEach(function (x) { if (/^-[cduiD]+$/.test(x)) { c = c || x.indexOf('c') >= 0; d = d || x.indexOf('d') >= 0; u = u || x.indexOf('u') >= 0; ic = ic || x.indexOf('i') >= 0; } else if (x[0] !== '-') files.push(x); });
+    var inp = input(self, 'uniq', files.slice(0, 1), stdin); if (inp.err) return bad(inp.err);
+    var groups = []; lines(inp.text).forEach(function (l) { var g = groups[groups.length - 1], same = g && (ic ? g.l.toLowerCase() === l.toLowerCase() : g.l === l); if (same) g.n++; else groups.push({ l: l, n: 1 }); });
+    if (d) groups = groups.filter(function (g) { return g.n > 1; }); if (u) groups = groups.filter(function (g) { return g.n === 1; });
+    return ok(out(groups.map(function (g) { return c ? ('      ' + g.n).slice(-7) + ' ' + g.l : g.l; })));
+  }
+  // ── awk: [BEGIN{..}] [pattern]{..} [END{..}] with print/printf, assignments, arrays, for (k in a), NR NF $N $NF, substr length toupper tolower int ──
+  function awkCmd(self, a, stdin) {
+    var FS = null, prog = null, files = [], k, m;
+    for (k = 0; k < a.length; k++) { if ((m = a[k].match(/^-F(.*)$/))) FS = m[1] !== '' ? m[1] : a[++k]; else if (a[k] === '-v') { k++; } else if (prog === null) prog = a[k]; else files.push(a[k]); }
+    if (prog === null) return bad('usage: awk [-F fs] \'program\' [file ...]\n');
+    var inp = input(self, 'awk', files, stdin); if (inp.err) return bad(inp.err);
+    var rules = [], pos = 0, src = prog;
+    function ws() { while (pos < src.length && /[\s;]/.test(src[pos])) pos++; }
+    function block() { var d = 0, st = pos; if (src[pos] !== '{') return null; for (; pos < src.length; pos++) { if (src[pos] === '"') { pos++; while (pos < src.length && src[pos] !== '"') { if (src[pos] === '\\') pos++; pos++; } } else if (src[pos] === '{') d++; else if (src[pos] === '}') { d--; if (!d) { pos++; return src.slice(st + 1, pos - 1); } } } throw new Error('unbalanced braces'); }
+    try {
+      for (ws(); pos < src.length; ws()) {
+        var rest = src.slice(pos), r;
+        if ((r = rest.match(/^(BEGIN|END)\s*/))) { pos += r[0].length; rules.push({ kind: r[1], body: block() }); continue; }
+        var st0 = pos, d2 = 0, inRe = false, inStr = false; while (pos < src.length && !(src[pos] === '{' && !inRe && !inStr)) { if (src[pos] === '"' && !inRe) inStr = !inStr; else if (src[pos] === '/' && !inStr && (pos === st0 || /[\s(!&|~=]/.test(src[pos - 1]))) inRe = !inRe; else if (src[pos] === '/' && inRe) inRe = false; pos++; } void d2;
+        var pat = src.slice(st0, pos).trim(), body = src[pos] === '{' ? block() : 'print';
+        rules.push({ kind: 'MAIN', pat: pat, body: body });
+      }
+    } catch (e) { return bad('awk: could not parse the program: ' + e.message + '\n'); }
+    var V = { NR: 0, NF: 0 }, ARR = {}, F = [], outp = '', exitNow = false;
+    function toVal(s) { return typeof s === 'string' && /^\s*[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?\s*$/.test(s) ? parseFloat(s) : s; }
+    function fld(n) { n = Math.floor(+n); return n === 0 ? F[0] : toVal(F[n] === undefined ? '' : F[n]); }
+    function setRec(line) { F = [line]; var parts = FS === null ? line.trim().split(/\s+/).filter(function (x) { return x !== ''; }) : (FS.length === 1 && FS !== ' ' ? line.split(FS) : (FS === ' ' ? line.trim().split(/\s+/) : line.split(new RegExp(FS)))); parts.forEach(function (x) { F.push(x); }); V.NF = F.length - 1; }
+    // expression → JavaScript
+    function compile(expr) {
+      var toks = [], i = 0, e = expr, mm;
+      while (i < e.length) {
+        var ch = e[i];
+        if (/\s/.test(ch)) { i++; continue; }
+        if (ch === '"') { var j = i + 1, sv = ''; while (j < e.length && e[j] !== '"') { if (e[j] === '\\') { j++; sv += ({ n: '\n', t: '\t' }[e[j]] || e[j]); } else sv += e[j]; j++; } toks.push({ t: 'v', s: JSON.stringify(sv) }); i = j + 1; continue; }
+        if ((mm = e.slice(i).match(/^\$NF\b/))) { toks.push({ t: 'v', s: 'fld(V.NF)' }); i += mm[0].length; continue; }
+        if ((mm = e.slice(i).match(/^\$(\d+)/))) { toks.push({ t: 'v', s: 'fld(' + mm[1] + ')' }); i += mm[0].length; continue; }
+        if (e.slice(i, i + 2) === '$(') { var d = 1, j2 = i + 2; while (j2 < e.length && d) { if (e[j2] === '(') d++; else if (e[j2] === ')') d--; j2++; } toks.push({ t: 'v', s: 'fld(' + compile(e.slice(i + 2, j2 - 1)) + ')' }); i = j2; continue; }
+        if ((mm = e.slice(i).match(/^\/((?:[^\/\\]|\\.)*)\//)) && (!toks.length || toks[toks.length - 1].t === 'o')) { toks.push({ t: 'v', s: '(new RegExp(' + JSON.stringify(mm[1]) + ').test(F[0]))' }); i += mm[0].length; continue; }
+        if ((mm = e.slice(i).match(/^(\d+\.?\d*|\.\d+)/))) { toks.push({ t: 'v', s: mm[1] }); i += mm[0].length; continue; }
+        if ((mm = e.slice(i).match(/^([A-Za-z_]\w*)\s*\(/)) && /^(substr|length|toupper|tolower|int|sprintf)$/.test(mm[1])) { toks.push({ t: 'f', s: 'fn_' + mm[1] }); i += mm[1].length; continue; }
+        if ((mm = e.slice(i).match(/^([A-Za-z_]\w*)\s*\(/)) && !/^(substr|length|toupper|tolower|int|sprintf)$/.test(mm[1])) throw new Error('function ' + mm[1] + '() is not supported');
+        if ((mm = e.slice(i).match(/^length\b/))) { toks.push({ t: 'v', s: 'fn_length(F[0])' }); i += 6; continue; }
+        if ((mm = e.slice(i).match(/^([A-Za-z_]\w*)\[/))) { toks.push({ t: 'v', s: 'arr(' + JSON.stringify(mm[1]) + ')[' }); i += mm[0].length; toks.push({ t: 'ab' }); continue; }
+        if ((mm = e.slice(i).match(/^[A-Za-z_]\w*/))) { toks.push({ t: 'v', s: /^(NR|NF)$/.test(mm[0]) ? 'V.' + mm[0] : 'vr(' + JSON.stringify(mm[0]) + ')' }); i += mm[0].length; continue; }
+        var op3 = e.slice(i, i + 2);
+        if (/^(==|!=|<=|>=|&&|\|\||!~)$/.test(op3)) { toks.push({ t: 'o', s: op3 === '!~' ? '!~' : op3 }); i += 2; continue; }
+        if ('+-*/%<>()!~?:,]'.indexOf(ch) >= 0) { toks.push({ t: ch === ')' || ch === ']' ? 'c' : 'o', s: ch }); i++; continue; }
+        throw new Error('unsupported syntax near "' + e.slice(i, i + 8) + '"');
+      }
+      var js = '', prevVal = false;
+      toks.forEach(function (t) {
+        if (t.t === 'ab') { prevVal = false; return; }
+        var isVal = t.t === 'v' || t.t === 'f' || (t.t === 'o' && t.s === '(');
+        if (isVal && prevVal && !(t.t === 'o' && t.s === '(' && false)) js += '+""+';
+        if (t.t === 'o' && t.s === '~') js += ' ~ '; else js += t.s;
+        prevVal = t.t === 'v' || t.t === 'c';
+        if (t.t === 'v' && /\[$/.test(t.s)) prevVal = false;
+      });
+      js = js.replace(/([^\s~!]+?) ~ ([^\s&|]+)/g, 'new RegExp($2).test($1)').replace(/([^\s~]+?) !~ ([^\s&|]+)/g, '!new RegExp($2).test($1)');
+      return js;
+    }
+    var scope = { V: V, fld: fld, F: null, arr: function (n) { return ARR[n] = ARR[n] || {}; }, vr: function (n) { return V[n] === undefined ? '' : V[n]; },
+      fn_substr: function (s, st, ln) { s = String(s); st = Math.max(1, Math.floor(st)); return ln === undefined ? s.slice(st - 1) : s.substr(st - 1, Math.floor(ln)); }, fn_length: function (s) { return String(s === undefined ? F[0] : s).length; },
+      fn_toupper: function (s) { return String(s).toUpperCase(); }, fn_tolower: function (s) { return String(s).toLowerCase(); }, fn_int: function (n) { return Math.trunc(parseFloat(n) || 0); } };
+    function evalJs(js) { var names = Object.keys(scope); var fnc = new Function(names.join(','), 'F', 'return (' + js + ');'); return fnc.apply(null, names.map(function (n) { return n === 'F' ? F : scope[n]; }).concat([F])); }
+    function splitTop(s, sepCh) { var parts = [], d = 0, q = false, cur = ''; for (var i = 0; i < s.length; i++) { var c = s[i]; if (c === '"') q = !q; if (!q) { if ('([{'.indexOf(c) >= 0) d++; else if (')]}'.indexOf(c) >= 0) d--; if (c === sepCh && !d) { parts.push(cur); cur = ''; continue; } } cur += c; } parts.push(cur); return parts; }
+    function exec(stmts) {
+      splitTop(stmts, ';').forEach(function (raw) {
+        var st = raw.trim(), mm; if (!st || exitNow) return;
+        if (/^\n/.test(raw)) { /* newline-separated statements */ }
+        if (st.indexOf('\n') >= 0) { st.split('\n').forEach(function (z) { exec(z); }); return; }
+        if ((mm = st.match(/^for\s*\(\s*(\w+)\s+in\s+(\w+)\s*\)\s*([\s\S]*)$/))) { var bodyS = mm[3].trim().replace(/^\{([\s\S]*)\}$/, '$1'); Object.keys(ARR[mm[2]] || {}).forEach(function (key) { V[mm[1]] = key; exec(bodyS); }); return; }
+        if ((mm = st.match(/^print(?:f)?\b\s*([\s\S]*)$/)) && !/^(printf)/.test(st)) { var args = mm[1].trim() === '' ? ['$0'] : splitTop(mm[1], ','); outp += args.map(function (z) { z = z.trim(); return z === '$0' ? F[0] : fmtNum(evalJs(compile(z))); }).join(' ') + '\n'; return; }
+        if ((mm = st.match(/^printf\s*([\s\S]*)$/))) { var pa = splitTop(mm[1], ','), fmt = String(evalJs(compile(pa[0].trim()))), vals = pa.slice(1).map(function (z) { return evalJs(compile(z.trim())); }), vi = 0; outp += fmt.replace(/%(-?)(\d*)(?:\.(\d+))?([sdif%])/g, function (_, left, w, pr, cv) { if (cv === '%') return '%'; var v = vals[vi++], t2 = cv === 's' ? String(v) : cv === 'f' ? (+v).toFixed(pr === undefined ? 6 : +pr) : String(Math.trunc(+v)); while (w && t2.length < +w) t2 = left ? t2 + ' ' : ' ' + t2; return t2; }); return; }
+        if ((mm = st.match(/^([A-Za-z_]\w*)(\[[^\]]*\])?\s*(\+\+|--)$/))) { var tgt0 = mm[2] ? ARR[mm[1]] = ARR[mm[1]] || {} : V, key0 = mm[2] ? String(evalJs(compile(mm[2].slice(1, -1)))) : mm[1]; tgt0[key0] = (+tgt0[key0] || 0) + (mm[3] === '++' ? 1 : -1); return; }
+        if ((mm = st.match(/^([A-Za-z_]\w*)(\[([^\]]*)\])?\s*([-+*\/%]?=)\s*([\s\S]+)$/))) { var tgt = mm[2] ? ARR[mm[1]] = ARR[mm[1]] || {} : V, key = mm[2] ? String(evalJs(compile(mm[3]))) : mm[1], val = evalJs(compile(mm[5])), opx = mm[4]; if (opx !== '=') { var cur = +tgt[key] || 0; val = opx === '+=' ? cur + (+val) : opx === '-=' ? cur - val : opx === '*=' ? cur * val : opx === '/=' ? cur / val : cur % val; } tgt[key] = val; return; }
+        if (/^next$/.test(st)) { throw { next: true }; } if (/^exit/.test(st)) { exitNow = true; return; }
+        evalJs(compile(st));
+      });
+    }
+    try {
+      rules.filter(function (r) { return r.kind === 'BEGIN'; }).forEach(function (r) { exec(r.body); });
+      var main = rules.filter(function (r) { return r.kind === 'MAIN'; });
+      if (main.length) lines(inp.text).forEach(function (line) {
+        if (exitNow) return; V.NR++; setRec(line);
+        main.forEach(function (r) { try { if (!r.pat || evalJs(compile(r.pat))) exec(r.body); } catch (e) { if (!(e && e.next)) throw e; } });
+      }); else if (rules.some(function (r) { return r.kind === 'END'; })) lines(inp.text).forEach(function (line) { V.NR++; setRec(line); });
+      rules.filter(function (r) { return r.kind === 'END'; }).forEach(function (r) { exec(r.body); });
+    } catch (e) { return bad('awk: ' + (e.message || 'could not run this program') + ' (the simulator supports a subset of awk)\n'); }
+    return ok(outp);
+  }
+  // ── sed address commands: -n, p, d, N, N,M, /re/, $ ; anything else goes to the original sed ──
+  function sedCmd(self, a, stdin, orig) {
+    var quiet = false, scripts = [], files = [], inplace = false, k;
+    for (k = 0; k < a.length; k++) { var x = a[k]; if (x === '-n') quiet = true; else if (x === '-e') scripts.push(a[++k]); else if (/^-i/.test(x)) inplace = true; else if (x === '-E' || x === '-r') { /* ignored */ } else if (x[0] === '-' && x.length > 1) return orig(); else if (!scripts.length) scripts.push(x); else files.push(x); }
+    var cmds = scripts.join('\n').split(/\n|;(?=\s*(?:\d|\/|\$))/), addrRe = /^\s*(\$|\d+|\/(?:[^\/\\]|\\.)*\/)?(?:\s*,\s*(\$|\d+|\/(?:[^\/\\]|\\.)*\/))?\s*([pd=])\s*$/;
+    if (inplace || !cmds.every(function (c) { return addrRe.test(c); })) return orig();
+    var inp = input(self, 'sed', files, stdin); if (inp.err) return bad(inp.err);
+    var ls = lines(inp.text), res = [], parsed = cmds.map(function (c) { var m = c.match(addrRe); return { a: m[1], b: m[2], c: m[3], on: false }; });
+    function hit(ad, n, line) { if (ad === '$') return n === ls.length; if (/^\d+$/.test(ad)) return n === +ad; return new RegExp(ad.slice(1, -1)).test(line); }
+    ls.forEach(function (line, i) {
+      var n = i + 1, del = false, pr = 0;
+      parsed.forEach(function (p) {
+        var sel; if (!p.a) sel = true; else if (!p.b) sel = hit(p.a, n, line); else { if (p.on) { sel = true; if (hit(p.b, n, line) || (/^\d+$/.test(p.b) && n >= +p.b)) p.on = false; } else if (hit(p.a, n, line)) { sel = true; p.on = !(hit(p.b, n, line) && /^\d+$/.test(p.b) === false ? false : (/^\d+$/.test(p.b) && n >= +p.b)); } else sel = false; }
+        if (!sel) return; if (p.c === 'd') del = true; else if (p.c === 'p') pr++; else if (p.c === '=') res.push(String(n));
+      });
+      if (!quiet && !del) res.push(line); for (var z = 0; z < pr; z++) res.push(line);
+    });
+    return ok(out(res));
+  }
+  P.runCmd = function (w, stdin) {
+    var c = w && w[0], a = w ? w.slice(1) : [], self = this, files;
+    switch (c) {
+      case 'sort': return sortCmd(this, a, stdin);
+      case 'uniq': return uniqCmd(this, a, stdin);
+      case 'awk': case 'gawk': return awkCmd(this, a, stdin);
+      case 'sed': return sedCmd(this, a, stdin, function () { return run0.call(self, w, stdin); });
+      case 'seq': { var nums = a.filter(function (x) { return /^-?\d+$/.test(x); }).map(Number); if (!nums.length) return bad('seq: missing operand\n'); var from = nums.length > 1 ? nums[0] : 1, step = nums.length === 3 ? nums[1] : 1, to = nums[nums.length - 1], r = []; if (!step) return bad('seq: invalid zero increment\n'); for (var q = from; step > 0 ? q <= to : q >= to; q += step) r.push(q); return ok(out(r.map(String))); }
+      case 'tee': { files = a.filter(function (x) { return x[0] !== '-'; }); var app = a.indexOf('-a') >= 0; files.forEach(function (f) { self.writeFile(f, stdin || '', app); }); return ok(stdin || ''); }
+      case 'xargs': {
+        var n = 0, I = null, pre = [], k = 0, noRun = false; while (k < a.length && a[k][0] === '-') { if (a[k] === '-n') n = parseInt(a[++k], 10); else if (/^-n\d+$/.test(a[k])) n = parseInt(a[k].slice(2), 10); else if (a[k] === '-I') I = a[++k]; else if (/^-I.+/.test(a[k])) I = a[k].slice(2); else if (a[k] === '-r' || a[k] === '--no-run-if-empty') noRun = true; k++; }
+        pre = a.slice(k); if (!pre.length) pre = ['echo']; var items = I ? lines(stdin) : String(stdin || '').split(/\s+/).filter(Boolean); if (!items.length && noRun) return ok('');
+        var outS = '', errS = '', code = 0, batches = [];
+        if (I) items.forEach(function (it) { batches.push(pre.map(function (t) { return t.split(I).join(it); })); }); else if (n) { for (var b = 0; b < items.length; b += n) batches.push(pre.concat(items.slice(b, b + n))); } else batches.push(pre.concat(items));
+        batches.forEach(function (cmd) { var r = self.runCmd(cmd, ''); outS += r.stdout || ''; errS += r.stderr || ''; code = r.code || code; });
+        return { stdout: outS, stderr: errS, code: code };
+      }
+      case 'column': { if (a.indexOf('-t') < 0) return bad('column: the simulator supports only column -t\n'); var rows = lines(stdin).map(function (l) { return l.trim().split(/\s+/); }), wd = []; rows.forEach(function (r) { r.forEach(function (cell, i) { wd[i] = Math.max(wd[i] || 0, cell.length); }); }); return ok(out(rows.map(function (r) { return r.map(function (cell, i) { return i === r.length - 1 ? cell : (cell + new Array(wd[i] + 3).join(' ')).slice(0, wd[i] + 2); }).join(''); }))); }
+      case 'wc': { files = a.filter(function (x) { return x[0] !== '-'; }); if (!files.length) return run0.call(this, w, stdin); var fl = a.filter(function (x) { return x[0] === '-'; }).join(''), res = [], tot = [0, 0, 0]; for (var f = 0; f < files.length; f++) { var t = this.readFile(files[f]); if (t === null) return bad('wc: ' + files[f] + ': No such file or directory\n'); var cnt = [lines(t).length, t.split(/\s+/).filter(Boolean).length, t.length]; tot = tot.map(function (v, i) { return v + cnt[i]; }); var cols = /l/.test(fl) || /w/.test(fl) || /c/.test(fl) ? [/l/.test(fl) ? cnt[0] : null, /w/.test(fl) ? cnt[1] : null, /c/.test(fl) ? cnt[2] : null].filter(function (v) { return v !== null; }) : cnt; res.push(cols.join(' ') + ' ' + files[f]); } return ok(out(res)); }
+      case 'watch': return bad('watch: not available in the simulator. Use `kubectl get <resource> -w`, or run the command again.\n', 127);
+    }
+    return run0.apply(this, arguments);
+  };
 })(typeof window !== 'undefined' ? window : globalThis);
