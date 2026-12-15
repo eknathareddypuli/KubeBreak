@@ -1,0 +1,48 @@
+/* Library pages: incidents, mistakes, changes, resources, install and backup. Motion is opacity/transform only and respects reduced motion. */
+.lib-list{display:grid;gap:10px;margin:12px 0}
+.lib-card{border:1px solid var(--border);border-radius:12px;background:var(--bg2,var(--bg));padding:0}
+.lib-card>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px;min-height:44px}
+.lib-card>summary::-webkit-details-marker{display:none}
+.lib-card>summary::after{content:"+";margin-left:auto;color:var(--text2);font-weight:700}
+.lib-card[open]>summary::after{content:"−"}
+.lib-card>summary:focus-visible{outline:2px solid #60a5fa;outline-offset:2px;border-radius:10px}
+.lib-meta{flex-basis:100%;font-size:.8rem;color:var(--text2)}
+.lib-body{padding:2px 14px 14px;color:var(--text2);line-height:1.55}
+.lib-body h4{margin:12px 0 4px;color:var(--text);font-size:.92rem}
+.lib-body ul,.lib-body ol{margin:4px 0 4px 20px;padding:0}.lib-body li{margin:3px 0}
+.lib-body code,.lib-note code,.lib-chg code{font-family:var(--mono,monospace);font-size:.86em}
+.lib-note{font-size:.84rem;color:var(--text2);margin:2px 0 6px}
+.lib-pre{margin:6px 0;padding:10px 12px;border-radius:8px;background:#0b1220;color:#d6e2f5;overflow:auto;font-size:.82rem;line-height:1.5;border:1px solid var(--border)}
+[data-theme=light] .lib-pre{background:#eef2f7;color:#0f172a}
+.lib-pre code{white-space:pre}
+.lib-tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.72rem;font-weight:700;background:#1e3a5f;color:#bfdbfe;border:1px solid #2b4f7e}
+[data-theme=light] .lib-tag{background:#e0ecff;color:#1e3a8a;border-color:#bcd2fb}
+.lib-security,.lib-removed{background:#4a1d1d;color:#fecaca;border-color:#7f2d2d}[data-theme=light] .lib-security,[data-theme=light] .lib-removed{background:#fee2e2;color:#7f1d1d;border-color:#fca5a5}
+.lib-containers,.lib-changed{background:#3b2f10;color:#fde68a;border-color:#6b5316}[data-theme=light] .lib-containers,[data-theme=light] .lib-changed{background:#fef3c7;color:#78350f;border-color:#f3d37a}
+.lib-on{background:#14452b;color:#bbf7d0;border-color:#1f6b43}[data-theme=light] .lib-on{background:#dcfce7;color:#14532d;border-color:#86d9a6}
+.lib-labs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.lib-lab{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border:1px solid var(--border);border-radius:999px;text-decoration:none;color:#7dd3fc}
+[data-theme=light] .lib-lab{color:#0369a1}
+.lib-body a,.lib-foot a,.lib-res a,.lib-chg a{color:#7dd3fc;text-decoration:underline;text-underline-offset:2px}
+[data-theme=light] .lib-body a,[data-theme=light] .lib-foot a,[data-theme=light] .lib-res a,[data-theme=light] .lib-chg a{color:#0369a1}
+.lib-lab{text-decoration:none!important}
+.lib-src,.lib-foot,.lib-lic{font-size:.86rem;color:var(--text2)}
+.lib-ext{font-size:.8em}
+.lib-tools{display:grid;gap:10px;margin:8px 0}
+.lib-chg,.lib-res{padding:12px 14px}.lib-chg p,.lib-res p{margin:6px 0;color:var(--text2);line-height:1.55}
+.lib-chg-h{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lib-ver{font-family:var(--mono,monospace);font-weight:700;padding:2px 8px;border-radius:6px;background:#0b3b66;color:#e0f2fe}
+[data-theme=light] .lib-ver{background:#dbeafe;color:#1e3a8a}
+.lr-lib{margin:8px 0;border:1px solid var(--border);border-radius:10px;padding:0}.lr-lib>summary{cursor:pointer;padding:10px 12px;min-height:40px}
+.lr-lib .lib-body{padding-top:0}
+.dv-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:12px 0}
+.dv-card{border:1px solid var(--border);border-radius:12px;padding:14px;background:var(--bg2,var(--bg))}.dv-card h3{margin:0 0 6px;font-size:1rem}.dv-card p,.dv-card li{color:var(--text2);line-height:1.55;font-size:.92rem}.dv-card ol{margin:6px 0 6px 20px;padding:0}
+.dv-sum{margin:8px 0;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--bg)}.dv-sum b{color:var(--text)}
+.dv-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.dv-state{font-weight:700}
+@media (prefers-reduced-motion:no-preference){html:not([data-motion=off]) .lib-card[open] .lib-body{animation:libIn .22s ease-out}}
+@keyframes libIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.lib-list{grid-template-columns:minmax(0,1fr)}.lib-card,.lib-body{min-width:0}
+.lib-pre{max-width:100%;box-sizing:border-box}
+.lib-body p code,.lib-body li code,.lib-chg p code,.lib-note code{overflow-wrap:anywhere}
+.lib-body,.lib-chg p,.lib-res p{overflow-wrap:anywhere}
