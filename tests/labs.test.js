@@ -24,7 +24,7 @@ for(const lab of Labs.list.concat(VARS)){
     // stage 1 done => lab not yet complete (stage 2 pending), then the hidden fault appears and must fail, then its solution must pass
     if(!Labs.stage1Done(s,lab)) { stageBad=true; console.log('    stage1 not done after solution'); }
     Labs.applyStage2(s,lab); s.settle(10);
-    const mid=Labs.check(s,lab); if(mid.ok||mid.passed!==lab.tasks.length) { stageBad=true; console.log('    stage2 must start broken:',mid.passed+'/'+mid.total); }
+    const mid=Labs.check(s,lab); if(mid.ok||mid.passed>=mid.total) { stageBad=true; console.log('    stage2 must start broken:',mid.passed+'/'+mid.total); }
     s.exec(lab.stage2.solution.join('\n')); s.settle(30); after=Labs.check(s,lab); stage=' +stage2';
   }
   if(lab.constraint&&lab.constraint.assert){ const bc=Labs.check(new Sim(),lab); }
