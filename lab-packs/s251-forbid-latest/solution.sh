@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: Pin the image, then forbid `:latest` for the namespace (s251-forbid-latest)
+# KubeBreak lab pack: Pin the image, then forbid `:latest` for the namespace (s251-forbid-latest)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 # Spoiler: the reference solution for s251-forbid-latest. Try the lab first.

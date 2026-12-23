@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: Debug a crashing pod with a copy, then fix the real cause (s157-debug-copy)
+# KubeBreak lab pack: Debug a crashing pod with a copy, then fix the real cause (s157-debug-copy)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 pass=0; fail=0
@@ -15,5 +15,5 @@ chk 'Deployment `billing` is fixed and Ready' '[ "$(kubectl get pods -n dbgcopy 
 echo 'Task 3: The debug pod is cleaned up'
 chk 'The debug pod is cleaned up' '! kubectl get pod/billing-debug -n dbgcopy >/dev/null 2>&1'
 echo 'Constraint: Keep the Deployment (do not delete and recreate it) and keep image `nginx:1.25`.'
-chk 'Keep the Deployment (do not delete and recreate it) and keep image `nginx:1.25`.' '[ "$(kubectl get deployment/billing -n dbgcopy -o jsonpath='\''{.metadata.annotations.kubedrill/original}'\'' 2>/dev/null)" = '\''yes'\'' ] && [ "$(kubectl get deployment/billing -n dbgcopy -o jsonpath='\''{.spec.template.spec.containers[0].image}'\'' 2>/dev/null)" = '\''nginx:1.25'\'' ]'
+chk 'Keep the Deployment (do not delete and recreate it) and keep image `nginx:1.25`.' '[ "$(kubectl get deployment/billing -n dbgcopy -o jsonpath='\''{.metadata.annotations.kubebreak/original}'\'' 2>/dev/null)" = '\''yes'\'' ] && [ "$(kubectl get deployment/billing -n dbgcopy -o jsonpath='\''{.spec.template.spec.containers[0].image}'\'' 2>/dev/null)" = '\''nginx:1.25'\'' ]'
 echo; echo "Result: $pass passed, $fail failed"; [ "$fail" -eq 0 ] && echo "🎉 Lab complete!"; exit $fail
