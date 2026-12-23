@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: Onboard a developer: client certificate, RBAC, kubeconfig (s130-cert-user)
+# KubeBreak lab pack: Onboard a developer: client certificate, RBAC, kubeconfig (s130-cert-user)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 echo "Removing lab namespaces…"

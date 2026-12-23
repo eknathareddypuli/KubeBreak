@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: Ingress: /api/v1 returns 404 and / returns 503 (s220-ingress-pathtype-port)
+# KubeBreak lab pack: Ingress: /api/v1 returns 404 and / returns 503 (s220-ingress-pathtype-port)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 echo "▶ Setting up lab: Ingress: /api/v1 returns 404 and / returns 503"
 kubectl create namespace shop --dry-run=client -o yaml | kubectl apply -f -
-kubectl apply -f - <<'KUBEDRILL_EOF'
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Namespace
 metadata:
   name: shop
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -31,8 +31,8 @@ spec:
       - name: web
         image: nginx:1.25
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Service
 metadata:
@@ -45,8 +45,8 @@ spec:
   - port: 80
     targetPort: 80
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -66,8 +66,8 @@ spec:
       - name: api
         image: nginx:1.25
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Service
 metadata:
@@ -80,8 +80,8 @@ spec:
   - port: 80
     targetPort: 80
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
@@ -108,7 +108,7 @@ spec:
             port:
               number: 8080
 
-KUBEDRILL_EOF
+KUBEBREAK_EOF
 
 
 kubectl config set-context --current --namespace=shop >/dev/null

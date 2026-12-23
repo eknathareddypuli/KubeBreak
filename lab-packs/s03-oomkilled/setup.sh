@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: CrashLoopBackOff: OOMKilled (s03-oomkilled)
+# KubeBreak lab pack: CrashLoopBackOff: OOMKilled (s03-oomkilled)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 echo "▶ Setting up lab: CrashLoopBackOff: OOMKilled"
 kubectl create namespace batch --dry-run=client -o yaml | kubectl apply -f -
-kubectl apply -f - <<'KUBEDRILL_EOF'
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -31,22 +31,22 @@ spec:
           limits:
             memory: 100Mi
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Namespace
 metadata:
   name: kd-noise
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: batch/v1
 kind: Job
 metadata:
   name: nightly-export
   namespace: kd-noise
   labels:
-    kubedrill/noise: "true"
+    kubebreak/noise: "true"
 spec:
   backoffLimit: 0
   template:
@@ -57,7 +57,7 @@ spec:
         image: busybox:1.36
         command: ["sh", "-c", "echo export failed: upstream timeout >&2; exit 2"]
 
-KUBEDRILL_EOF
+KUBEBREAK_EOF
 
 
 kubectl config set-context --current --namespace=batch >/dev/null

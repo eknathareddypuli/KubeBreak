@@ -46,7 +46,7 @@ Jane joins the `dev` team and needs read-only access to pods in namespace `dev`,
 <details><summary>Task 4 hints</summary>
 
 1. `kubectl config set-credentials jane --client-certificate=jane.crt --client-key=jane.key --embed-certs=true`
-2. `kubectl config set-context jane-dev --cluster=kubedrill --user=jane --namespace=dev` (the cluster name comes from `kubectl config get-contexts`).
+2. `kubectl config set-context jane-dev --cluster=kubebreak --user=jane --namespace=dev` (the cluster name comes from `kubectl config get-contexts`).
 3. Test as Jane: `kubectl --context jane-dev get pods` works, `... delete pod x` is Forbidden.
 </details>
 
@@ -71,7 +71,7 @@ kubectl certificate approve jane
 kubectl get csr jane -o jsonpath='{.status.certificate}' | base64 -d > jane.crt
 kubectl create rolebinding dev-pod-readers --role=pod-reader --group=dev -n dev
 kubectl config set-credentials jane --client-certificate=jane.crt --client-key=jane.key --embed-certs=true
-kubectl config set-context jane-dev --cluster=kubedrill --user=jane --namespace=dev
+kubectl config set-context jane-dev --cluster=kubebreak --user=jane --namespace=dev
 kubectl --context jane-dev get pods
 ```
 </details>
