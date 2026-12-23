@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: Auditors cannot read pods: bind the group the certificate carries (s135-cert-group-rbac)
+# KubeBreak lab pack: Auditors cannot read pods: bind the group the certificate carries (s135-cert-group-rbac)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 echo "▶ Setting up lab: Auditors cannot read pods: bind the group the certificate carries"
 kubectl create namespace default --dry-run=client -o yaml | kubectl apply -f -
-kubectl apply -f - <<'KUBEDRILL_EOF'
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
@@ -14,8 +14,8 @@ rules:
   resources: ["pods"]
   verbs: ["get", "list", "watch"]
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
 metadata:
@@ -24,7 +24,7 @@ roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: pod-view
 subjects:
 - {apiGroup: rbac.authorization.k8s.io, kind: User, name: auditors}
 
-KUBEDRILL_EOF
+KUBEBREAK_EOF
 openssl genrsa -out audit-bot.key 2048
 openssl req -new -key audit-bot.key -out audit-bot.csr -subj "/CN=audit-bot/O=auditors"
 kubectl apply -f - <<EOF

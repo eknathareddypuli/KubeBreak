@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: Symptom set: three CreateContainerConfigError pods, three different causes (s232-configerror-three-causes)
+# KubeBreak lab pack: Symptom set: three CreateContainerConfigError pods, three different causes (s232-configerror-three-causes)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 echo "▶ Setting up lab: Symptom set: three CreateContainerConfigError pods, three different causes"
 kubectl create namespace triage-k --dry-run=client -o yaml | kubectl apply -f -
-kubectl apply -f - <<'KUBEDRILL_EOF'
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Namespace
 metadata:
   name: triage-k
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -34,8 +34,8 @@ spec:
         - configMapRef:
             name: front-config
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Secret
 metadata:
@@ -44,8 +44,8 @@ metadata:
 stringData:
   TOKEN: abc123
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -71,8 +71,8 @@ spec:
               name: jobs-secret
               key: API_KEY
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -81,8 +81,8 @@ metadata:
 data:
   smtp_host: mail.internal
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -108,7 +108,7 @@ spec:
               name: mail-config
               key: SMTP_HOST
 
-KUBEDRILL_EOF
+KUBEBREAK_EOF
 
 
 kubectl config set-context --current --namespace=triage-k >/dev/null

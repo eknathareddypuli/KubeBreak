@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: Symptom set: three pods Pending, three different causes (s229-pending-three-causes)
+# KubeBreak lab pack: Symptom set: three pods Pending, three different causes (s229-pending-three-causes)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 # Spoiler: the reference solution for s229-pending-three-causes. Try the lab first.
