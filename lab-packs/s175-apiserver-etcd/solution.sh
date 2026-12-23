@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: kubectl says connection refused: the API server is down (s175-apiserver-etcd)
+# KubeBreak lab pack: kubectl says connection refused: the API server is down (s175-apiserver-etcd)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 # Spoiler: the reference solution for s175-apiserver-etcd. Try the lab first.

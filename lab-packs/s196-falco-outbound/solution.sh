@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: Falco: alert on unexpected outbound connections from containers (s196-falco-outbound)
+# KubeBreak lab pack: Falco: alert on unexpected outbound connections from containers (s196-falco-outbound)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 # Spoiler: the reference solution for s196-falco-outbound. Try the lab first.

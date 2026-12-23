@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: Incident: the release that never finishes (s93-release-gone-wrong)
+# KubeBreak lab pack: Incident: the release that never finishes (s93-release-gone-wrong)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 # Spoiler: the reference solution for s93-release-gone-wrong. Try the lab first.

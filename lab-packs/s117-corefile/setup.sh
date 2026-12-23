@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: DNS is up but Service names do not resolve: the Corefile (s117-corefile)
+# KubeBreak lab pack: DNS is up but Service names do not resolve: the Corefile (s117-corefile)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 echo "▶ Setting up lab: DNS is up but Service names do not resolve: the Corefile"
 kubectl create namespace dns-lab --dry-run=client -o yaml | kubectl apply -f -
-kubectl apply -f - <<'KUBEDRILL_EOF'
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -28,8 +28,8 @@ data:
         loadbalance
     }
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -49,8 +49,8 @@ spec:
       - name: backend
         image: nginx:1.25
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Service
 metadata:
@@ -63,8 +63,8 @@ spec:
   - port: 80
     targetPort: 80
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Pod
 metadata:
@@ -78,7 +78,7 @@ spec:
     image: busybox:1.36
     command: ["sleep", "3600"]
 
-KUBEDRILL_EOF
+KUBEBREAK_EOF
 
 
 kubectl config set-context --current --namespace=dns-lab >/dev/null

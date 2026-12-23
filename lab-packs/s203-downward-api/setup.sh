@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: Downward API: pass the node name and pod IP to the container (s203-downward-api)
+# KubeBreak lab pack: Downward API: pass the node name and pod IP to the container (s203-downward-api)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 echo "▶ Setting up lab: Downward API: pass the node name and pod IP to the container"
 kubectl create namespace down-lab --dry-run=client -o yaml | kubectl apply -f -
-kubectl apply -f - <<'KUBEDRILL_EOF'
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Namespace
 metadata:
   name: down-lab
 
-KUBEDRILL_EOF
+KUBEBREAK_EOF
 
-cat > '/root/agent/pod.yaml' <<'KUBEDRILL_EOF'
+cat > '/root/agent/pod.yaml' <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Pod
 metadata:
@@ -33,6 +33,6 @@ spec:
         fieldRef:
           fieldPath: status.podIP
 
-KUBEDRILL_EOF
+KUBEBREAK_EOF
 kubectl config set-context --current --namespace=down-lab >/dev/null
 echo "✔ Ready. Namespace: down-lab. Read README.md, fix the cluster, then run ./check.sh"

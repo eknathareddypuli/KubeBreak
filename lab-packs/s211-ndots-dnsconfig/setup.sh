@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: DNS: every external lookup tries five search domains first (s211-ndots-dnsconfig)
+# KubeBreak lab pack: DNS: every external lookup tries five search domains first (s211-ndots-dnsconfig)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 echo "▶ Setting up lab: DNS: every external lookup tries five search domains first"
 kubectl create namespace dns-lab --dry-run=client -o yaml | kubectl apply -f -
-kubectl apply -f - <<'KUBEDRILL_EOF'
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Namespace
 metadata:
   name: dns-lab
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -33,7 +33,7 @@ spec:
         image: busybox:1.36
         command: ["sleep", "3600"]
 
-KUBEDRILL_EOF
+KUBEBREAK_EOF
 
 
 kubectl config set-context --current --namespace=dns-lab >/dev/null

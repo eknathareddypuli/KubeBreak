@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: Registry rate limit: three Deployments stuck on pulls (s250-registry-rate-limit)
+# KubeBreak lab pack: Registry rate limit: three Deployments stuck on pulls (s250-registry-rate-limit)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 # Spoiler: the reference solution for s250-registry-rate-limit. Try the lab first.
