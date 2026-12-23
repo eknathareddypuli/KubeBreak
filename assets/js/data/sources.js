@@ -1,6 +1,6 @@
 /* Source credits: where each skill is documented upstream. Every lab shows the official pages for the skills it is tagged with
    (see competencies.js) plus a few lab-specific pages. Links go to kubernetes.io and the projects' own docs, which are also the pages
-   you may open during the real exams. KubeDrill does not copy their text. Run `node tools/check-links.cjs` to test every link. */
+   you may open during the real exams. KubeBreak does not copy their text. Run `node tools/check-links.cjs` to test every link. */
 (function (root) {
   'use strict';
   var KL = root.KL = root.KL || {}, K = 'https://kubernetes.io/docs/';

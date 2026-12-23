@@ -116,7 +116,7 @@
       story: 'The release `shop` (chart `kd/web`) in `helm-lab` was installed with `replicaCount=3` and `service.type=NodePort`. Release notes say to move to image tag `1.26`. Upgrade the release so that **only** the image tag changes: it must still run 3 replicas and keep the NodePort Service. Check `helm get values shop` before and after. The chart names its objects `<release>-web`: the Deployment and the Service are both called `shop-web`.',
       caution: 'Without `--reuse-values` (or `-f` with every value), `helm upgrade` resets all values you gave at install to the chart defaults: replicas drop to 1 and the Service type reverts, silently. Always read the current values before upgrading.',
       setup: [NSY('helm-lab')],
-      setupCmds: ['helm repo add kd https://charts.kubedrill.example', 'helm install shop kd/web -n helm-lab --set replicaCount=3 --set service.type=NodePort'],
+      setupCmds: ['helm repo add kd https://charts.kubebreak.example', 'helm install shop kd/web -n helm-lab --set replicaCount=3 --set service.type=NodePort'],
       tasks: [
         T('Read the values the release was installed with', ['`helm get values shop -n helm-lab`'], [{ t: 'jp', ref: 'svc/shop-web', ns: 'helm-lab', path: '.spec.type', eq: 'NodePort', msg: 'the Service must still be a NodePort' }]),
         T('Upgrade to image tag 1.26 keeping 3 replicas and the NodePort Service', ['`helm upgrade shop kd/web -n helm-lab --reuse-values --set image.tag=1.26`'], [{ t: 'jp', ref: 'deploy/shop-web', ns: 'helm-lab', path: '.spec.template.spec.containers[0].image', eq: 'nginx:1.26' }, { t: 'jp', ref: 'deploy/shop-web', ns: 'helm-lab', path: '.spec.replicas', eq: '3' }, { t: 'jp', ref: 'svc/shop-web', ns: 'helm-lab', path: '.spec.type', eq: 'NodePort' }])

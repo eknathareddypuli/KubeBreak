@@ -90,18 +90,18 @@
 
     // ── S239 multi-context ──
     L({ id: 's239-add-context-then-work', num: 'S239', title: 'Add a context, then do three jobs in three clusters', diff: 'Intermediate', track: ['CKA', 'CKAD'], domain: 'Cluster', time: '15 min', ns: 'default',
-      story: 'Your kubeconfig has contexts `dev` and `staging`; the `prod` context does not exist yet. **A:** add context `prod` (cluster `kubedrill`, user `ops`, namespace `payments`). **B:** in `prod`, scale Deployment `api` to 3. **C:** in `staging`, create ConfigMap `banner` with `TEXT=freeze`. End on `dev`. Do not use `-n`: the contexts carry the namespace. (In the simulator the three "clusters" are three namespaces.)',
+      story: 'Your kubeconfig has contexts `dev` and `staging`; the `prod` context does not exist yet. **A:** add context `prod` (cluster `kubebreak`, user `ops`, namespace `payments`). **B:** in `prod`, scale Deployment `api` to 3. **C:** in `staging`, create ConfigMap `banner` with `TEXT=freeze`. End on `dev`. Do not use `-n`: the contexts carry the namespace. (In the simulator the three "clusters" are three namespaces.)',
       caution: 'Confirm with `kubectl config current-context` before every change. The same command in the wrong context is a zero in an exam and an outage in production; ending on the least dangerous context (`dev`) limits the damage of the next stray command.',
-      flags: { contexts: [{ name: 'dev', cluster: 'kubedrill', user: 'dev', ns: 'dev' }, { name: 'staging', cluster: 'kubedrill', user: 'dev', ns: 'staging' }], current: 'dev' },
+      flags: { contexts: [{ name: 'dev', cluster: 'kubebreak', user: 'dev', ns: 'dev' }, { name: 'staging', cluster: 'kubebreak', user: 'dev', ns: 'staging' }], current: 'dev' },
       setup: [NSY('dev'), NSY('staging'), NSY('payments'), D('api', 'dev', 'nginx:1.25', 1), D('api', 'staging', 'nginx:1.25', 1), D('api', 'payments', 'nginx:1.25', 1)],
       constraint: { text: 'Nothing else changes: `api` in `dev` and `staging` stays at 1 replica.', assert: [{ t: 'jp', ref: 'deployment/api', ns: 'dev', path: '.spec.replicas', eq: '1' }, { t: 'jp', ref: 'deployment/api', ns: 'staging', path: '.spec.replicas', eq: '1' }] },
       tasks: [
-        T('Context `prod` exists with namespace `payments`', ['`kubectl config set-context prod --cluster=kubedrill --user=ops --namespace=payments`', '`kubectl config get-contexts` to check.'], [{ t: 'ctx', name: 'prod', ns: 'payments' }]),
+        T('Context `prod` exists with namespace `payments`', ['`kubectl config set-context prod --cluster=kubebreak --user=ops --namespace=payments`', '`kubectl config get-contexts` to check.'], [{ t: 'ctx', name: 'prod', ns: 'payments' }]),
         T('In `prod`, `api` has 3 replicas', ['`kubectl config use-context prod`, then `kubectl scale deploy api --replicas=3`.'], [{ t: 'jp', ref: 'deployment/api', ns: 'payments', path: '.spec.replicas', eq: '3' }]),
         T('In `staging`, ConfigMap `banner` has `TEXT=freeze`', ['`kubectl config use-context staging`', '`kubectl create configmap banner --from-literal=TEXT=freeze`'], [{ t: 'jp', ref: 'configmap/banner', ns: 'staging', path: '.data.TEXT', eq: 'freeze' }]),
         T('You end on `dev`', ['`kubectl config use-context dev`'], [{ t: 'ctx', current: 'dev' }])
       ],
-      solution: ['kubectl config get-contexts', 'kubectl config set-context prod --cluster=kubedrill --user=ops --namespace=payments', 'kubectl config use-context prod', 'kubectl config current-context', 'kubectl scale deploy api --replicas=3', 'kubectl config use-context staging', 'kubectl create configmap banner --from-literal=TEXT=freeze', 'kubectl config use-context dev', 'kubectl config current-context'] })
+      solution: ['kubectl config get-contexts', 'kubectl config set-context prod --cluster=kubebreak --user=ops --namespace=payments', 'kubectl config use-context prod', 'kubectl config current-context', 'kubectl scale deploy api --replicas=3', 'kubectl config use-context staging', 'kubectl create configmap banner --from-literal=TEXT=freeze', 'kubectl config use-context dev', 'kubectl config current-context'] })
   ]);
   if (KL.COMP) KL.COMP.add({ 's234-upgrade-through-pdb': 'cka-upgrade cka-kubeadm cka-drain', 's235-half-finished-upgrade': 'cka-upgrade cka-kubeadm cka-node', 's236-selective-restore': 'cka-etcd cka-pod', 's237-observability-evidence': 'cka-logs ckad-probe ckad-debug', 's238-two-workers-four-rules': 'cka-sched cka-pod', 's239-add-context-then-work': 'cka-ctx' });
 })(typeof window !== 'undefined' ? window : globalThis);

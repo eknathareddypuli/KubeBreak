@@ -39,7 +39,7 @@
     var tv = num(target), blockers = featuresOf(lab).filter(function (f) { return num(f.on) > tv; });
     return { ok: blockers.length === 0, blockers: blockers };
   }
-  var KEY = 'kubedrill:target-version';
+  var KEY = 'kubebreak:target-version';
   function getTarget() { try { var v = localStorage.getItem(KEY); return /^1\.\d{2}$/.test(v || '') ? v : ''; } catch (e) { return ''; } }
   function setTarget(v) { try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) { /* ignore */ } }
   var VERSIONS = ['1.28', '1.29', '1.30', '1.31', '1.32', '1.33', '1.34', '1.35', '1.36', '1.37'];

@@ -1,5 +1,5 @@
 /* Competency model: every lab is tagged with the skills it exercises. Powers the #coverage page.
-   The skill lists are KubeDrill's own wording of the PUBLIC curriculum outlines (cncf.io) — not exam questions. */
+   The skill lists are KubeBreak's own wording of the PUBLIC curriculum outlines (cncf.io) — not exam questions. */
 (function (root) {
   'use strict';
   var KL = root.KL = root.KL || {};
