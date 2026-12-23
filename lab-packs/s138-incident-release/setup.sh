@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: INCIDENT: release 42 broke `api` and `worker` (s138-incident-release)
+# KubeBreak lab pack: INCIDENT: release 42 broke `api` and `worker` (s138-incident-release)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 echo "▶ Setting up lab: INCIDENT: release 42 broke `api` and `worker`"
 kubectl create namespace inc-api --dry-run=client -o yaml | kubectl apply -f -
-kubectl apply -f - <<'KUBEDRILL_EOF'
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Namespace
 metadata:
   name: inc-api
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Secret
 metadata:
@@ -20,8 +20,8 @@ metadata:
 stringData:
   password: s3cret
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -51,8 +51,8 @@ spec:
             path: /
             port: 8081
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -79,7 +79,7 @@ spec:
           limits:
             memory: 80Mi
 
-KUBEDRILL_EOF
+KUBEBREAK_EOF
 
 
 kubectl config set-context --current --namespace=inc-api >/dev/null

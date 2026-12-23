@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: Read-only root filesystem: nginx crashes at start (s205-readonly-rootfs)
+# KubeBreak lab pack: Read-only root filesystem: nginx crashes at start (s205-readonly-rootfs)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 # Spoiler: the reference solution for s205-readonly-rootfs. Try the lab first.

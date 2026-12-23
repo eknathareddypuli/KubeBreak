@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: INCIDENT: release 42 broke `api` and `worker` (s138-incident-release)
+# KubeBreak lab pack: INCIDENT: release 42 broke `api` and `worker` (s138-incident-release)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 pass=0; fail=0

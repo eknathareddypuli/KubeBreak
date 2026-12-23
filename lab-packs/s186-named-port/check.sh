@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: Service targetPort by name: no endpoints (s186-named-port)
+# KubeBreak lab pack: Service targetPort by name: no endpoints (s186-named-port)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 pass=0; fail=0
