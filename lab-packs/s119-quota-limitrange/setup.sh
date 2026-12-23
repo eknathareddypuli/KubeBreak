@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: Quota and LimitRange: who spent the CPU? (s119-quota-limitrange)
+# KubeBreak lab pack: Quota and LimitRange: who spent the CPU? (s119-quota-limitrange)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 echo "▶ Setting up lab: Quota and LimitRange: who spent the CPU?"
 kubectl create namespace team-b --dry-run=client -o yaml | kubectl apply -f -
-kubectl apply -f - <<'KUBEDRILL_EOF'
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: ResourceQuota
 metadata:
@@ -16,8 +16,8 @@ spec:
     limits.cpu: "2"
     pods: "10"
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: LimitRange
 metadata:
@@ -31,8 +31,8 @@ spec:
     default:
       cpu: 500m
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -52,7 +52,7 @@ spec:
       - name: web
         image: nginx:1.25
 
-KUBEDRILL_EOF
+KUBEBREAK_EOF
 
 
 kubectl config set-context --current --namespace=team-b >/dev/null

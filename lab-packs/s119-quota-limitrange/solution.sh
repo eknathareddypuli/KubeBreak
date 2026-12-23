@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: Quota and LimitRange: who spent the CPU? (s119-quota-limitrange)
+# KubeBreak lab pack: Quota and LimitRange: who spent the CPU? (s119-quota-limitrange)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 # Spoiler: the reference solution for s119-quota-limitrange. Try the lab first.

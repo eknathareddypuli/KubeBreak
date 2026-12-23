@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: Ambassador pattern: talk to localhost, let a proxy do the rest (s120-ambassador)
+# KubeBreak lab pack: Ambassador pattern: talk to localhost, let a proxy do the rest (s120-ambassador)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 echo "▶ Setting up lab: Ambassador pattern: talk to localhost, let a proxy do the rest"
 kubectl create namespace ambassador --dry-run=client -o yaml | kubectl apply -f -
-kubectl apply -f - <<'KUBEDRILL_EOF'
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Service
 metadata:
@@ -17,8 +17,8 @@ spec:
   - port: 5432
     targetPort: 80
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -38,8 +38,8 @@ spec:
       - name: db
         image: nginx:1.25
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -64,7 +64,7 @@ spec:
         - name: DB_PORT
           value: "5432"
 
-KUBEDRILL_EOF
+KUBEBREAK_EOF
 
 
 kubectl config set-context --current --namespace=ambassador >/dev/null

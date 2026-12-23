@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: Insufficient memory (s38-memory-too-high)
+# KubeBreak lab pack: Insufficient memory (s38-memory-too-high)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 echo "▶ Setting up lab: Insufficient memory"
 kubectl create namespace mem --dry-run=client -o yaml | kubectl apply -f -
-kubectl apply -f - <<'KUBEDRILL_EOF'
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -27,22 +27,22 @@ spec:
           requests:
             memory: 64Gi
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Namespace
 metadata:
   name: kd-noise
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: metrics-agent-old
   namespace: kd-noise
   labels:
-    kubedrill/noise: "true"
+    kubebreak/noise: "true"
 spec:
   replicas: 1
   selector:
@@ -58,15 +58,15 @@ spec:
         image: nginx:1.25
         command: ["sh", "-c", "echo agent v1 is retired; exit 1"]
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: batch/v1
 kind: Job
 metadata:
   name: nightly-export
   namespace: kd-noise
   labels:
-    kubedrill/noise: "true"
+    kubebreak/noise: "true"
 spec:
   backoffLimit: 0
   template:
@@ -77,7 +77,7 @@ spec:
         image: busybox:1.36
         command: ["sh", "-c", "echo export failed: upstream timeout >&2; exit 2"]
 
-KUBEDRILL_EOF
+KUBEBREAK_EOF
 
 
 kubectl config set-context --current --namespace=mem >/dev/null

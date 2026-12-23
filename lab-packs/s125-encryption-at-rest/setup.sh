@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: Encrypt Secrets at rest in etcd (s125-encryption-at-rest)
+# KubeBreak lab pack: Encrypt Secrets at rest in etcd (s125-encryption-at-rest)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 echo "▶ Setting up lab: Encrypt Secrets at rest in etcd"
 kubectl create namespace secops --dry-run=client -o yaml | kubectl apply -f -
 
 
-cat > '/etc/kubernetes/manifests/kube-apiserver.yaml' <<'KUBEDRILL_EOF'
+cat > '/etc/kubernetes/manifests/kube-apiserver.yaml' <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Pod
 metadata:
@@ -31,6 +31,6 @@ spec:
       type: DirectoryOrCreate
     name: k8s-certs
 
-KUBEDRILL_EOF
+KUBEBREAK_EOF
 kubectl config set-context --current --namespace=secops >/dev/null
 echo "✔ Ready. Namespace: secops. Read README.md, fix the cluster, then run ./check.sh"
