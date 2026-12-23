@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: Manifests from the old cluster: removed API versions (s184-removed-apis)
+# KubeBreak lab pack: Manifests from the old cluster: removed API versions (s184-removed-apis)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 # Spoiler: the reference solution for s184-removed-apis. Try the lab first.

@@ -24,7 +24,7 @@ You work on `staging-app` and `prod-app`. Create two contexts, `staging` and `pr
 <details><summary>Task 1 hints</summary>
 
 1. `kubectl config get-contexts`
-2. `kubectl config set-context staging --cluster=kubedrill --user=dev --namespace=staging-app`
+2. `kubectl config set-context staging --cluster=kubebreak --user=dev --namespace=staging-app`
 </details>
 
 <details><summary>Task 2 hints</summary>
@@ -43,8 +43,8 @@ You work on `staging-app` and `prod-app`. Create two contexts, `staging` and `pr
 
 ```bash
 kubectl config get-contexts
-kubectl config set-context staging --cluster=kubedrill --user=dev --namespace=staging-app
-kubectl config set-context prod --cluster=kubedrill --user=dev --namespace=prod-app
+kubectl config set-context staging --cluster=kubebreak --user=dev --namespace=staging-app
+kubectl config set-context prod --cluster=kubebreak --user=dev --namespace=prod-app
 kubectl config use-context staging
 kubectl config current-context
 kubectl scale deploy api --replicas=3

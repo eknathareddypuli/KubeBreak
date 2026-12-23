@@ -1,31 +1,31 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: Incident: the Pi-Day replay (s95-pi-day-replay)
+# KubeBreak lab pack: Incident: the Pi-Day replay (s95-pi-day-replay)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 echo "▶ Setting up lab: Incident: the Pi-Day replay"
 kubectl create namespace shop --dry-run=client -o yaml | kubectl apply -f -
-kubectl apply -f - <<'KUBEDRILL_EOF'
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Namespace
 metadata:
   name: policy
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Namespace
 metadata:
   name: shop
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Namespace
 metadata:
   name: legacy
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -36,8 +36,8 @@ metadata:
 data:
   a: "1"
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -58,8 +58,8 @@ spec:
         image: nginx:1.25
 
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Service
 metadata:
@@ -72,7 +72,7 @@ spec:
   - port: 443
     targetPort: 80
 
-KUBEDRILL_EOF
+KUBEBREAK_EOF
 kubectl label ns policy policy-hook=skip
 kubectl scale deploy policy-hook -n policy --replicas=0
 kubectl apply -f - <<EOF

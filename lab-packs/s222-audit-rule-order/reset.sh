@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: Audit policy: the first matching rule wins (s222-audit-rule-order)
+# KubeBreak lab pack: Audit policy: the first matching rule wins (s222-audit-rule-order)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 echo "Removing lab namespaces…"

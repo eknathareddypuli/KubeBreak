@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: Manifests from the old cluster: removed API versions (s184-removed-apis)
+# KubeBreak lab pack: Manifests from the old cluster: removed API versions (s184-removed-apis)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 echo "▶ Setting up lab: Manifests from the old cluster: removed API versions"
 kubectl create namespace api-lab --dry-run=client -o yaml | kubectl apply -f -
-kubectl apply -f - <<'KUBEDRILL_EOF'
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Namespace
 metadata:
   name: api-lab
 
-KUBEDRILL_EOF
+KUBEBREAK_EOF
 
-cat > '/root/old/deploy.yaml' <<'KUBEDRILL_EOF'
+cat > '/root/old/deploy.yaml' <<'KUBEBREAK_EOF'
 apiVersion: extensions/v1beta1
 kind: Deployment
 metadata:
@@ -29,8 +29,8 @@ spec:
       - name: web
         image: nginx:1.25
 
-KUBEDRILL_EOF
-cat > '/root/old/ingress.yaml' <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+cat > '/root/old/ingress.yaml' <<'KUBEBREAK_EOF'
 apiVersion: networking.k8s.io/v1beta1
 kind: Ingress
 metadata:
@@ -46,8 +46,8 @@ spec:
           serviceName: shop
           servicePort: 80
 
-KUBEDRILL_EOF
-cat > '/root/old/cronjob.yaml' <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+cat > '/root/old/cronjob.yaml' <<'KUBEBREAK_EOF'
 apiVersion: batch/v1beta1
 kind: CronJob
 metadata:
@@ -65,6 +65,6 @@ spec:
             image: busybox:1.36
             command: ["sh", "-c", "echo cleaning"]
 
-KUBEDRILL_EOF
+KUBEBREAK_EOF
 kubectl config set-context --current --namespace=api-lab >/dev/null
 echo "✔ Ready. Namespace: api-lab. Read README.md, fix the cluster, then run ./check.sh"

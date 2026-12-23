@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: Restore etcd from the right snapshot (s115-etcd-restore)
+# KubeBreak lab pack: Restore etcd from the right snapshot (s115-etcd-restore)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 echo "▶ Setting up lab: Restore etcd from the right snapshot"
 kubectl create namespace ops --dry-run=client -o yaml | kubectl apply -f -
 
 
-cat > '/backup/etcd-0900.db' <<'KUBEDRILL_EOF'
+cat > '/backup/etcd-0900.db' <<'KUBEBREAK_EOF'
 {"etcd":"snapshot","rev":4121,"taken":"09:00"}
-KUBEDRILL_EOF
-cat > '/backup/etcd-1100.db' <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+cat > '/backup/etcd-1100.db' <<'KUBEBREAK_EOF'
 {"etcd":"snapshot","rev":5033,"taken":"11:00"}
-KUBEDRILL_EOF
-cat > '/etc/kubernetes/manifests/etcd.yaml' <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+cat > '/etc/kubernetes/manifests/etcd.yaml' <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Pod
 metadata:
@@ -35,6 +35,6 @@ spec:
       type: DirectoryOrCreate
     name: etcd-data
 
-KUBEDRILL_EOF
+KUBEBREAK_EOF
 kubectl config set-context --current --namespace=ops >/dev/null
 echo "✔ Ready. Namespace: ops. Read README.md, fix the cluster, then run ./check.sh"

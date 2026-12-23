@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: Incident: the Pi-Day replay (s95-pi-day-replay)
+# KubeBreak lab pack: Incident: the Pi-Day replay (s95-pi-day-replay)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 # Spoiler: the reference solution for s95-pi-day-replay. Try the lab first.
