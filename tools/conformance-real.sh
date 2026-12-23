@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Run every KubeDrill lab pack against a REAL cluster and record whether it behaves like the simulator says:
+# Run every KubeBreak lab pack against a REAL cluster and record whether it behaves like the simulator says:
 #   setup.sh  -> check.sh must FAIL (the lab is broken)
 #   solution.sh -> check.sh must PASS (the reference fix works)
 #   reset.sh  -> clean up
 # Needs: kubectl, a throw-away cluster (kind recommended). NEVER point this at a cluster you care about: it creates and deletes namespaces.
-#   kind create cluster --name kubedrill --config <(printf 'kind: Cluster\napiVersion: kind.x-k8s.io/v1alpha4\nnodes: [{role: control-plane},{role: worker},{role: worker}]\n')
-#   kubectl label node kubedrill-worker  kubernetes.io/hostname=worker1 --overwrite   # labs say worker1/worker2: rename or label as you prefer
+#   kind create cluster --name kubebreak --config <(printf 'kind: Cluster\napiVersion: kind.x-k8s.io/v1alpha4\nnodes: [{role: control-plane},{role: worker},{role: worker}]\n')
+#   kubectl label node kubebreak-worker  kubernetes.io/hostname=worker1 --overwrite   # labs say worker1/worker2: rename or label as you prefer
 #   bash tools/conformance-real.sh [lab-id-prefix]
 # Output: conformance-real.tsv (lab, before-check, after-check, verdict). Sim and cluster disagree => open an issue with that line.
 set -uo pipefail

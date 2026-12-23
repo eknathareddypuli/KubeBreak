@@ -11,7 +11,7 @@ const fs = require('fs'), seen = new Set(urls.map(x => x[0]));
 let bad = 0, i = 0;
 async function one([u, t]) {
   for (const method of ['HEAD', 'GET']) {
-    try { const r = await fetch(u, { method, redirect: 'follow', headers: { 'user-agent': 'kubedrill-link-check' }, signal: AbortSignal.timeout(20000) }); if (r.ok) return true; if (method === 'GET') { console.log('✘', r.status, u, '(' + t + ')'); return false; } } catch (e) { if (method === 'GET') { console.log('✘', e.message, u, '(' + t + ')'); return false; } }
+    try { const r = await fetch(u, { method, redirect: 'follow', headers: { 'user-agent': 'kubebreak-link-check' }, signal: AbortSignal.timeout(20000) }); if (r.ok) return true; if (method === 'GET') { console.log('✘', r.status, u, '(' + t + ')'); return false; } } catch (e) { if (method === 'GET') { console.log('✘', e.message, u, '(' + t + ')'); return false; } }
   }
 }
 (async () => { const q = urls.slice(); const run = async () => { while (q.length) { const x = q.shift(); const ok = await one(x); i++; if (!ok) bad++; } }; await Promise.all([run(), run(), run(), run()]); console.log(bad ? bad + ' of ' + i + ' links failed' : 'all ' + i + ' links OK'); process.exit(bad ? 1 : 0); })();

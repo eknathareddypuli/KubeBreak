@@ -1,9 +1,9 @@
-# KubeDrill — free, offline Kubernetes practice
+# KubeBreak — free, offline Kubernetes practice
 
-> **Live:** [kubedrill.eknathalabs.com](https://kubedrill.eknathalabs.com) · Free · No ads · No signup · No tracking · Works offline
+> **Live:** [kubebreak.eknathalabs.com](https://kubebreak.eknathalabs.com) · Free · No ads · No signup · No tracking · Works offline
 > Part of [EknathaLabs](https://eknathalabs.com)
 
-Practise Kubernetes the way the exams test it: break things, read events, fix them with `kubectl`. KubeDrill runs a **deterministic kubectl simulator in your browser** with auto-checked labs, a timed exam mode and a spaced-repetition quiz — and every lab is also exported as bash scripts for a **real kind cluster**.
+Practise Kubernetes the way the exams test it: break things, read events, fix them with `kubectl`. KubeBreak runs a **deterministic kubectl simulator in your browser** with auto-checked labs, a timed exam mode and a spaced-repetition quiz — and every lab is also exported as bash scripts for a **real kind cluster**.
 
 ## What's inside
 
@@ -42,17 +42,17 @@ Practise Kubernetes the way the exams test it: break things, read events, fix th
 * **Sessions survive reloads** — every lab's simulator state, files, terminal history and hint/solution usage are saved to IndexedDB after each command; a running exam (and its clock) is restored too. “Reset lab” starts over.
 * **Safe updates** — a new version never swaps in mid-lab: you get a “new version ready — Reload” toast and apply it when you choose.
 * **Storage** — the site requests persistent storage so browsers don't evict it; the *My progress* page shows the status, and nudges you to export a JSON backup every 2 weeks.
-* **Single file** — `node build.cjs` → `dist/kubedrill-offline.html` (~1 MB, no server, no network). Works from `file://`.
+* **Single file** — `node build.cjs` → `dist/kubebreak-offline.html` (~1 MB, no server, no network). Works from `file://`.
 * No analytics, no counters, no third-party requests of any kind.
 
 ## Run on a real cluster (kind)
 
 ```bash
 cd lab-packs
-./kubedrill.sh cluster                # needs Docker + kind
-./kubedrill.sh setup s02-imagepull    # break it
+./kubebreak.sh cluster                # needs Docker + kind
+./kubebreak.sh setup s02-imagepull    # break it
 kubectl get pods -n shop            # fix it
-./kubedrill.sh check s02-imagepull    # same assertions as the browser Check button
+./kubebreak.sh check s02-imagepull    # same assertions as the browser Check button
 ```
 
 Packs are generated from the same lab specs (`node tools/gen-packs.cjs`). They are syntax-checked but not every one has been run end-to-end on a real cluster — see `lab-packs/README.md`.
@@ -158,7 +158,7 @@ New files: `assets/js/pro-term.js`, `pro-explain.js`, `pro-fidelity.js`, `assets
 - Honest limits: ValidatingAdmissionPolicy supports a CEL subset and Deny only; `kubectl debug` is non-interactive; the real-cluster conformance pack has not been run on a real cluster by me.
 
 ## About exam practice (read this)
-KubeDrill is independent: it is not affiliated with, endorsed by or sponsored by The Linux Foundation, the CNCF or the Kubernetes project. CKA, CKAD, CKS and Kubernetes are trademarks of their owners. The labs and mock exams are original, use no real exam questions, and run in a simulator, so task style, difficulty and scoring differ from the real exams. A score here is practice feedback, not a prediction. The exam's Kubernetes version changes: set the version you are practising for on the Labs page and check the official exam page.
+KubeBreak is independent: it is not affiliated with, endorsed by or sponsored by The Linux Foundation, the CNCF or the Kubernetes project. CKA, CKAD, CKS and Kubernetes are trademarks of their owners. The labs and mock exams are original, use no real exam questions, and run in a simulator, so task style, difficulty and scoring differ from the real exams. A score here is practice feedback, not a prediction. The exam's Kubernetes version changes: set the version you are practising for on the Labs page and check the official exam page.
 
 ## Practice tools added in this release
 - **Full mock exam** (Exam page): 16 tasks, 120 minutes, drawn by the official domain weights, fresh variants each attempt, per-task time in the review. Tasks are lab-sized, so time pressure is harsher than the real exam.
@@ -210,7 +210,7 @@ KubeDrill is independent: it is not affiliated with, endorsed by or sponsored by
 ## S229–S233 and learning-effectiveness features
 - **Same symptom, different cause (S229–S232, `simOnly`)**: three Pending pods, three CrashLoopBackOff pods, three Services with no endpoints, three CreateContainerConfigError pods; each has three distinct causes with different evidence. **S233** is a noisy namespace: fix the one real fault and leave a suspended CronJob, a finished Job and an intentionally Pending GPU pod alone (checked).
 - **Already in the product, so not repeated**: etcd backup/restore (S63, S115, S181), PDB-blocked drain (S46), kubeadm upgrade (S79), storage (S13, S97, S160, S180, S199), HPA (S16, S45, S88, S100), PSA (S21, S53, S114), seccomp/AppArmor/encryption/audit (S109, S125, S112, S151), sidecar/ambassador/adapter (S10, S120, S187), CronJob/Job (S09, S104, S122), DNS (S117, S211), ipBlock (S164).
-- **Lab review** (`assets/js/lab-review.js`, Trainers → Lab review): a passed lab comes back after 3, 7, 21 and 60 days as a variant with different names (a pass with the solution shown restarts at 1 day). Stored in `localStorage` key `kubedrill:labrev`; nothing leaves the device.
+- **Lab review** (`assets/js/lab-review.js`, Trainers → Lab review): a passed lab comes back after 3, 7, 21 and 60 days as a variant with different names (a pass with the solution shown restarts at 1 day). Stored in `localStorage` key `kubebreak:labrev`; nothing leaves the device.
 - **Speed card** after every pass: your time against the lab's own estimate and your best, commands typed against the reference path, repeated commands. The estimate is the lab's time guide, not real exam data.
 - Tests: `tests/review.cjs`, `tests/help.cjs`. Variants for the new labs were generated by `tools/gen-variants.cjs` and each passes the lab test.
 - Not done: PV `Released` state, StatefulSet PVC retention policy and CoreDNS stub domains are not modelled by the simulator, so there are no labs for them.
@@ -218,7 +218,7 @@ KubeDrill is independent: it is not affiliated with, endorsed by or sponsored by
 
 ## S234–S239, fading, flowcharts, command diff, rehearsal and motion cues
 - **New labs (`simOnly`, `assets/js/data/labs-sim-z.js`)**: S234 upgrade through a PodDisruptionBudget, S235 recover a half-finished upgrade, S236 selective restore from a backup file, S237 CKAD observability (sidecar log, evidence before the fix, probes), S238 two workers, one taint, one rule too strict, S239 add a context then work in three. Each has a debrief, a trap note, skill tags, generated variants and passes the mutation check (the drain/`kubeadm upgrade node` steps of S234 and S235 are on `tools/mutation.allow.json`, like S79: the simulator does not fail a version change for skipping them).
-- **Worked-example fading for every lab** (`assets/js/fade.js`): level 1 Watch (the reference commands run one step at a time), level 2 Complete (commands with the key part blanked), level 3 Solo. A clean pass moves you up; a pass after a reveal or hint keeps the level; a watched pass moves to level 2 and is recorded as not clean. Learn mode only. Stored in `kubedrill:fadelvl`.
+- **Worked-example fading for every lab** (`assets/js/fade.js`): level 1 Watch (the reference commands run one step at a time), level 2 Complete (commands with the key part blanked), level 3 Solo. A clean pass moves you up; a pass after a reveal or hint keeps the level; a watched pass moves to level 2 and is recorded as not clean. Learn mode only. Stored in `kubebreak:fadelvl`.
 - **Troubleshooting flowcharts per symptom** (`assets/js/data/flow-symptoms.js`): Pending, CrashLoopBackOff, no endpoints, CreateContainerConfigError and a rollout that never finishes. Every lab that is the end of a flowchart branch shows a link to that flowchart.
 - **Command diff after a pass** (`assets/js/cmd-diff.js`): what your commands changed against the starting cluster, with a slider. **Exam rehearsal** (`assets/js/rehearsal.js`, Exam page): 120 minutes, 16 tasks, real-exam environment, labelled as practice and not equivalent to the real exam. **Full progress backup and restore** (`assets/js/progress-io.js`, Settings).
 - **Motion cues** (`assets/js/cues.js`): check button states with text, error lines in the terminal, a celebration switch, review dots, a drag scrubber and two new Visualize scenes (probes, quota), flashcard swipe, quiz answer reveal and step-order glide. All inert under the Motion toggle and `prefers-reduced-motion`.
@@ -268,8 +268,24 @@ Five visible controls on the lab toolbar (mode, Tools, Docs, Reset, Check; on a 
 ## S244–S255, two-stage "came back" labs, Sprint mode, practice page and version stamps
 - **12 new labs** (`assets/js/data/labs-sim-zb.js`, `simOnly`, 255 labs now): S244 PV Retain / Released / re-bind, S245 retired master label plus control-plane taint, S246 projected ServiceAccount token instead of a long-lived Secret, S247 Ingress with three faults, S248 audit-log hunt (uses `awk`, `sort`, `uniq`), S249 node auto-update and networkd plan, S250 registry rate limit (flag `pullLimit`), S251 pin and forbid `:latest` (ValidatingAdmissionPolicy), S252 rotate an immutable Secret by name, and three **two-stage "why did it come back" labs**: S253 (a CronJob re-applies a bad image from a ConfigMap), S254 (an HPA overrules a manual scale), S255 (a pipeline re-applies the stale manifest file). Stage 2 uses the existing hidden-second-fault mechanism (`stage2`).
 - Many suggested themes already had labs (PVC pending, StatefulSet scale-down, expansion, HPA unknown, eviction, Ingress, Gateway API, removed APIs, contexts, Helm, Kustomize, certificates, Jobs), so they were not duplicated.
-- **Sprint mode**: in a lab (learn mode) the ⚡ Sprint button starts a short box (about 40 % of the lab's estimate, minimum 4 min). A sprint counts only if the lab passes inside the box with no new hint and no solution. Best times are kept on this device (`kubedrill:sprint`). It does not touch the lab engine.
+- **Sprint mode**: in a lab (learn mode) the ⚡ Sprint button starts a short box (about 40 % of the lab's estimate, minimum 4 min). A sprint counts only if the lab passes inside the box with no new hint and no solution. Best times are kept on this device (`kubebreak:sprint`). It does not touch the lab engine.
 - **Practice page `#teach`**: predict the output (12), spot the bug in a manifest (11), type the command (14; flag order and aliases accepted). Items are original. Postmortem writer after incident labs (4 short answers, compared with the debrief). A "Due for review" card on the labs page uses the existing spaced-review data.
 - **Version stamp**: `tools/gen-reviewed.cjs` writes `assets/js/data/reviewed.js`. It is **automatic, not a human review**: the reference solution passes in the simulator and uses no removed API (labs that teach a removal are exempt). It targets the newest version in `versions.js`. `node tools/gen-reviewed.cjs --check` fails if a lab has no stamp or the file is stale.
 - **Simulator fixes found on the way**: `cut` attached flags, `sort` (`-r -n -u -k -t`, files), `uniq -c/-d/-u`, a mini `awk`, `sed -n 'Np'` and address commands, `xargs`, `tee`, `seq`, `for` loops, here-strings (`<<<`), `kubectl create token`, PV Released/Available lifecycle, ServiceAccount `imagePullSecrets` applied to pods, `flags.pullLimit`. Test: `node tests/shell-utils.test.js`.
 - Not modelled (stated honestly): init-container wait loops, ephemeral-storage eviction, `find`, `diff`.
+
+## S256–S277 and "Diff and explain" (277 labs)
+- **22 more labs** in `assets/js/data/labs-sim-zc.js`, aimed at the thinnest areas and new themes: logs and probes (S256–S258), CRD schema and delete order (S259–S260), pod design (S261–S263), supply chain pin (S264), `subPath` (S265), imperative speed, `explain`, dry-run-and-edit and a mixed-five exam drill (S266–S269), paused rollout (S270), CPU throttling (S271), Secret env versus volume and a trailing newline (S272), NetworkPolicy and DNS or namespace labels (S273–S274), a DaemonSet that returns, owner references, and a PDB that blocks a StatefulSet drain (S275–S277).
+- Several of these check **what you configured** (manifest fields such as probes, grace period, `subPath`, init order), not runtime behaviour: the simulator does not run init commands or measure throttling. They say so in their caution text.
+- **Simulator change**: a DaemonSet now honours `nodeSelector` and required `nodeAffinity` and removes pods from nodes that stop matching, as a real one does.
+- **Practice page**: new tab **Diff and explain** (8 items): one manifest works, a copy fails with one changed line; pick the line, then pick what it breaks.
+- Lab packs now hold all 277 labs (`node tools/gen-packs.cjs`).
+
+## Live cluster extras, Kubo, colour packs and friendlier labs
+- **Diagram** (`assets/js/live2.js`): failing pods pulse, OOM-killed pods pop with a 💥 mark, a Pending pod shows **why each node rejected it** as a tag on the node, service **traffic lines** run from a Service to the pods its selector matches (dots flow along them), and a Service with no endpoints shows a ✕ stub plus red dashed **near-miss lines** to pods whose labels almost match. After `kubectl exec … -- wget|curl|nc|ping` a **packet trail** runs from the source pod to the target and stops with a ✕ if it was blocked. When every check passes the diagram does a short "Cluster healthy" sweep. The diagram no longer collapses to a few pixels beside the Scheduler view (`#lrDia` keeps its height; the Cluster panel scrolls instead).
+- **XP and level** in the nav: 20 XP per lab fixed plus 5 per streak day (up to 30). It is a count of practice, not a skill score; a level-up gets a short burst.
+- **Kubo**, an optional corner coach (Learn mode only, hide with ✕ or in Tools): generic nudges ("describe it and read Events") and reactions to a pass; it never gives the answer. Off in Exam and Real mode.
+- **Colour packs**: the theme button now cycles Dark, Light, **Terminal green** and **Paper**. A pack is an attribute on top of the dark or light base (`data-pack`), so every dark/light rule still applies. Settings has a Colour pack row. The accessibility audit runs all four.
+- **Friendlier labs** (`assets/js/friendly.js`, Learn mode only): length and status filters on the lab list (Quick ≤ 10 min, Medium, Long, Not tried yet, Due for review, Incidents), a **Continue** card, **Explain last command** (a plain-language reading of the command text; it runs nothing), tappable **suggestion chips** that reuse the existing Tab completion, a **cheat-sheet drawer** that inserts a command without running it, a **What next** card after a pass (skills practised, official docs, two related labs) and a backup reminder with one-click export.
+- **Practice page**: new tab **Spot the security hole** (8 manifests). Tap every risky line, then Check; a risk can span several lines. Reasons are shown for found and missed risks.
+- Already in the app before this change and left alone: the node/pod diagram with enter/leave and rollout animation, the scheduler arc, the request journey, endpoint dots, the NetworkPolicy hover view, the Scheduler view with per-node requests, the Ctrl+K palette, Tab completion, the install button and "Works offline" badge, and backup export/import on the Install and back up page.
