@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: ErrImageNeverPull: the image is not on the node (s202-pull-policy-never)
+# KubeBreak lab pack: ErrImageNeverPull: the image is not on the node (s202-pull-policy-never)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 echo "▶ Setting up lab: ErrImageNeverPull: the image is not on the node"
 kubectl create namespace pull-lab --dry-run=client -o yaml | kubectl apply -f -
-kubectl apply -f - <<'KUBEDRILL_EOF'
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Namespace
 metadata:
   name: pull-lab
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -32,7 +32,7 @@ spec:
         image: reporter:2.0
         imagePullPolicy: Never
 
-KUBEDRILL_EOF
+KUBEBREAK_EOF
 
 
 kubectl config set-context --current --namespace=pull-lab >/dev/null

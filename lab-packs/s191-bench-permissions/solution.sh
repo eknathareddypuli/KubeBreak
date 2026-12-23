@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: kube-bench FAILs: fix file permissions and ownership (s191-bench-permissions)
+# KubeBreak lab pack: kube-bench FAILs: fix file permissions and ownership (s191-bench-permissions)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 # Spoiler: the reference solution for s191-bench-permissions. Try the lab first.

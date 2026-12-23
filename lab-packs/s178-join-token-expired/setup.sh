@@ -1,24 +1,24 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: The node will not join: the saved join command is a day old (s178-join-token-expired)
+# KubeBreak lab pack: The node will not join: the saved join command is a day old (s178-join-token-expired)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 echo "▶ Setting up lab: The node will not join: the saved join command is a day old"
 kubectl create namespace join-lab --dry-run=client -o yaml | kubectl apply -f -
-kubectl apply -f - <<'KUBEDRILL_EOF'
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Namespace
 metadata:
   name: kube-system
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Namespace
 metadata:
   name: join-lab
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -38,50 +38,50 @@ spec:
       - name: c
         image: nginx:1.25
 
-KUBEDRILL_EOF
+KUBEBREAK_EOF
 kubectl drain worker2 --ignore-daemonsets --delete-emptydir-data --force
 kubectl delete node worker2
 ssh worker2 'sudo kubeadm reset -f'
-cat > '/etc/kubernetes/pki/ca.crt' <<'KUBEDRILL_EOF'
+cat > '/etc/kubernetes/pki/ca.crt' <<'KUBEBREAK_EOF'
 x
-KUBEDRILL_EOF
-cat > '/etc/kubernetes/pki/ca.key' <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+cat > '/etc/kubernetes/pki/ca.key' <<'KUBEBREAK_EOF'
 x
-KUBEDRILL_EOF
-cat > '/etc/kubernetes/pki/sa.key' <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+cat > '/etc/kubernetes/pki/sa.key' <<'KUBEBREAK_EOF'
 x
-KUBEDRILL_EOF
-cat > '/etc/kubernetes/pki/sa.pub' <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+cat > '/etc/kubernetes/pki/sa.pub' <<'KUBEBREAK_EOF'
 x
-KUBEDRILL_EOF
-cat > '/etc/kubernetes/pki/apiserver.crt' <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+cat > '/etc/kubernetes/pki/apiserver.crt' <<'KUBEBREAK_EOF'
 x
-KUBEDRILL_EOF
-cat > '/etc/kubernetes/pki/apiserver.key' <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+cat > '/etc/kubernetes/pki/apiserver.key' <<'KUBEBREAK_EOF'
 x
-KUBEDRILL_EOF
-cat > '/etc/kubernetes/pki/apiserver-etcd-client.crt' <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+cat > '/etc/kubernetes/pki/apiserver-etcd-client.crt' <<'KUBEBREAK_EOF'
 x
-KUBEDRILL_EOF
-cat > '/etc/kubernetes/pki/apiserver-etcd-client.key' <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+cat > '/etc/kubernetes/pki/apiserver-etcd-client.key' <<'KUBEBREAK_EOF'
 x
-KUBEDRILL_EOF
-cat > '/etc/kubernetes/pki/apiserver-kubelet-client.crt' <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+cat > '/etc/kubernetes/pki/apiserver-kubelet-client.crt' <<'KUBEBREAK_EOF'
 x
-KUBEDRILL_EOF
-cat > '/etc/kubernetes/pki/apiserver-kubelet-client.key' <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+cat > '/etc/kubernetes/pki/apiserver-kubelet-client.key' <<'KUBEBREAK_EOF'
 x
-KUBEDRILL_EOF
-cat > '/etc/kubernetes/pki/etcd/ca.crt' <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+cat > '/etc/kubernetes/pki/etcd/ca.crt' <<'KUBEBREAK_EOF'
 x
-KUBEDRILL_EOF
-cat > '/etc/kubernetes/scheduler.conf' <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+cat > '/etc/kubernetes/scheduler.conf' <<'KUBEBREAK_EOF'
 x
-KUBEDRILL_EOF
-cat > '/etc/kubernetes/controller-manager.conf' <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+cat > '/etc/kubernetes/controller-manager.conf' <<'KUBEBREAK_EOF'
 x
-KUBEDRILL_EOF
-cat > '/etc/kubernetes/manifests/kube-scheduler.yaml' <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+cat > '/etc/kubernetes/manifests/kube-scheduler.yaml' <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Pod
 metadata:
@@ -102,8 +102,8 @@ spec:
     - --kubeconfig=/etc/kubernetes/scheduler.conf
     - --leader-elect=true
 
-KUBEDRILL_EOF
-cat > '/etc/kubernetes/manifests/kube-controller-manager.yaml' <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+cat > '/etc/kubernetes/manifests/kube-controller-manager.yaml' <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Pod
 metadata:
@@ -134,8 +134,8 @@ spec:
     - --service-cluster-ip-range=10.96.0.0/12
     - --use-service-account-credentials=true
 
-KUBEDRILL_EOF
-cat > '/etc/kubernetes/manifests/kube-apiserver.yaml' <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+cat > '/etc/kubernetes/manifests/kube-apiserver.yaml' <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Pod
 metadata:
@@ -169,8 +169,8 @@ spec:
     - --tls-cert-file=/etc/kubernetes/pki/apiserver.crt
     - --tls-private-key-file=/etc/kubernetes/pki/apiserver.key
 
-KUBEDRILL_EOF
-cat > '/etc/kubernetes/manifests/etcd.yaml' <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+cat > '/etc/kubernetes/manifests/etcd.yaml' <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Pod
 metadata:
@@ -189,9 +189,9 @@ spec:
     - --advertise-client-urls=https://127.0.0.1:2379
     - --data-dir=/var/lib/etcd
 
-KUBEDRILL_EOF
-cat > '/root/join.txt' <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+cat > '/root/join.txt' <<'KUBEBREAK_EOF'
 kubeadm join 192.168.49.2:6443 --token abcdef.0123456789abcdef --discovery-token-ca-cert-hash sha256:7f1c0a5f9e1c3b9d2a4e6f8081726354a9b8c7d6e5f4031221b0a99887766554
-KUBEDRILL_EOF
+KUBEBREAK_EOF
 kubectl config set-context --current --namespace=join-lab >/dev/null
 echo "✔ Ready. Namespace: join-lab. Read README.md, fix the cluster, then run ./check.sh"

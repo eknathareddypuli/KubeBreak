@@ -1,23 +1,23 @@
-# KubeDrill lab packs (real cluster)
+# KubeBreak lab packs (real cluster)
 
 Every interactive lab in the browser is also exported here as plain bash + kubectl, generated from the same lab specs, so you can run it on a **real** cluster (kind, minikube, k3d, a homelab).
 
 ```bash
 cd lab-packs
-./kubedrill.sh cluster          # optional: needs Docker + kind
-./kubedrill.sh setup s02-imagepull
+./kubebreak.sh cluster          # optional: needs Docker + kind
+./kubebreak.sh setup s02-imagepull
 # ...fix it with kubectl...
-./kubedrill.sh check s02-imagepull
-./kubedrill.sh reset s02-imagepull
+./kubebreak.sh check s02-imagepull
+./kubebreak.sh reset s02-imagepull
 ```
 
 Notes
 - Scripts use your **current kubectl context** — never run them against a production cluster. They create and delete the lab namespaces.
-- Labs that mention `worker1`/`worker2` (drain/cordon/label) need those node names: on kind they are `kubedrill-worker`/`kubedrill-worker2` — substitute them.
+- Labs that mention `worker1`/`worker2` (drain/cordon/label) need those node names: on kind they are `kubebreak-worker`/`kubebreak-worker2` — substitute them.
 - Check scripts assert the same end state as the in-browser Check button. Real clusters converge slower: re-run `check.sh` after a few seconds.
 - These packs are generated, and have been syntax-checked (`bash -n`) but **not every lab has been run end-to-end against a real cluster** — please open an issue if one misbehaves.
 
-## Labs (255)
+## Labs (277)
 
 | Lab | Level | Tracks | Time |
 |---|---|---|---|
@@ -276,3 +276,25 @@ Notes
 | [S253 It came back: the release job re-applies the bad image](s253-came-back-source-of-truth/README.md) | Advanced | CKA, CKAD | 15 min |
 | [S254 It came back: the autoscaler undoes the manual scale](s254-came-back-hpa/README.md) | Advanced | CKA, CKAD | 12 min |
 | [S255 It came back: the pipeline re-applies the stale manifest](s255-came-back-pipeline-file/README.md) | Advanced | CKAD, CKA | 12 min |
+| [S256 Four workers, one is flooding its log: find it and quiet it](s256-logs-find-noisy/README.md) | Intermediate | CKAD, CKA | 10 min |
+| [S257 Every pod NotReady at once: the probe checks a dependency](s257-readiness-downstream/README.md) | Advanced | CKAD, CKA | 12 min |
+| [S258 Deploys drop requests: give pods time to drain](s258-graceful-shutdown/README.md) | Advanced | CKAD | 10 min |
+| [S259 CRD accepts anything: add a required field and an enum](s259-crd-required-fields/README.md) | Advanced | CKA, CKAD | 15 min |
+| [S260 Remove a CRD without losing its data](s260-crd-delete-cascade/README.md) | Advanced | CKA | 10 min |
+| [S261 Two init containers in the wrong order](s261-init-order/README.md) | Intermediate | CKAD | 8 min |
+| [S262 A memory-backed emptyDir with no ceiling](s262-emptydir-memory/README.md) | Advanced | CKAD, CKA | 10 min |
+| [S263 Debug sidecar cannot see the app process](s263-share-process-ns/README.md) | Intermediate | CKAD, CKA | 8 min |
+| [S264 Floating tag: two nodes, two builds](s264-patch-level-pin/README.md) | Intermediate | CKAD, CKS | 8 min |
+| [S265 The ConfigMap changed but the app still sees the old file](s265-subpath-no-update/README.md) | Advanced | CKAD, CKA | 10 min |
+| [S266 Speed run: five objects, no YAML file](s266-imperative-only/README.md) | Beginner | CKAD, CKA | 8 min |
+| [S267 `kubectl explain` treasure hunt](s267-explain-hunt/README.md) | Beginner | CKAD, CKA | 8 min |
+| [S268 Generate YAML, edit it, apply it](s268-dry-run-edit/README.md) | Beginner | CKAD, CKA | 8 min |
+| [S269 Mixed five: small tasks, one clock](s269-exam-mixed-five/README.md) | Intermediate | CKAD, CKA | 10 min |
+| [S270 The rollout nobody finished: paused, risky, no history](s270-paused-rollout/README.md) | Advanced | CKA, CKAD | 12 min |
+| [S271 Slow but not crashing: a CPU limit is throttling the API](s271-cpu-throttle/README.md) | Advanced | CKA, CKAD | 10 min |
+| [S272 Rotated the Secret, nothing changed: env versus volume, and a newline](s272-secret-env-vs-volume/README.md) | Advanced | CKAD, CKS | 12 min |
+| [S273 Locked down and now nothing resolves: egress without DNS](s273-netpol-blocks-dns/README.md) | Advanced | CKA, CKS, CKAD | 12 min |
+| [S274 Works from one namespace, blocked from another: the label is missing](s274-netpol-namespace-label/README.md) | Advanced | CKA, CKS | 10 min |
+| [S275 The agent pod comes back every time you delete it](s275-daemonset-comes-back/README.md) | Intermediate | CKA | 10 min |
+| [S276 Pods return after delete: find the owner and retire the workload](s276-orphan-owner/README.md) | Beginner | CKAD, CKA | 8 min |
+| [S277 Drain hangs on a StatefulSet: the budget allows zero disruptions](s277-pdb-statefulset-drain/README.md) | Advanced | CKA | 12 min |

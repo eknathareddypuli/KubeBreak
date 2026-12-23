@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: Falco: alert when a container reads /etc/shadow (s195-falco-shadow)
+# KubeBreak lab pack: Falco: alert when a container reads /etc/shadow (s195-falco-shadow)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 echo "Removing lab namespaces…"

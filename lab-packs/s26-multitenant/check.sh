@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: Onboard a tenant namespace (s26-multitenant)
+# KubeBreak lab pack: Onboard a tenant namespace (s26-multitenant)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 pass=0; fail=0
