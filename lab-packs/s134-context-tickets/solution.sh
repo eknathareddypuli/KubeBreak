@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: Three tickets, three contexts: switch first, then act (s134-context-tickets)
+# KubeBreak lab pack: Three tickets, three contexts: switch first, then act (s134-context-tickets)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 # Spoiler: the reference solution for s134-context-tickets. Try the lab first.

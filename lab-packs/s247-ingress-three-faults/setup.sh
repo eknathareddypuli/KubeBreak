@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: Ingress that never serves: class, TLS Secret, backend port (s247-ingress-three-faults)
+# KubeBreak lab pack: Ingress that never serves: class, TLS Secret, backend port (s247-ingress-three-faults)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 echo "▶ Setting up lab: Ingress that never serves: class, TLS Secret, backend port"
 kubectl create namespace edge --dry-run=client -o yaml | kubectl apply -f -
-kubectl apply -f - <<'KUBEDRILL_EOF'
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Namespace
 metadata:
   name: edge
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: networking.k8s.io/v1
 kind: IngressClass
 metadata:
@@ -19,8 +19,8 @@ metadata:
 spec:
   controller: k8s.io/ingress-nginx
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -42,8 +42,8 @@ spec:
         ports:
         - containerPort: 80
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Service
 metadata:
@@ -56,8 +56,8 @@ spec:
   - port: 80
     targetPort: 80
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Secret
 metadata:
@@ -68,8 +68,8 @@ stringData:
   tls.crt: LS0tZmFrZQ==
   tls.key: LS0tZmFrZQ==
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
@@ -91,7 +91,7 @@ spec:
             port:
               number: 8080
 
-KUBEDRILL_EOF
+KUBEBREAK_EOF
 
 
 kubectl config set-context --current --namespace=edge >/dev/null
