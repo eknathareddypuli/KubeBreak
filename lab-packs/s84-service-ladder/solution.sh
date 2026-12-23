@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: Service unreachable: climb the ladder (s84-service-ladder)
+# KubeBreak lab pack: Service unreachable: climb the ladder (s84-service-ladder)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 # Spoiler: the reference solution for s84-service-ladder. Try the lab first.

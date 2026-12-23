@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: Audit log hunt: who is flooding the API server? (s248-audit-api-flood)
+# KubeBreak lab pack: Audit log hunt: who is flooding the API server? (s248-audit-api-flood)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 echo "▶ Setting up lab: Audit log hunt: who is flooding the API server?"
 kubectl create namespace metrics --dry-run=client -o yaml | kubectl apply -f -
-kubectl apply -f - <<'KUBEDRILL_EOF'
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Namespace
 metadata:
   name: metrics
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -34,17 +34,17 @@ spec:
         - name: POLL_INTERVAL
           value: "1"
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: scraper
   namespace: metrics
 
-KUBEDRILL_EOF
+KUBEBREAK_EOF
 
-cat > "$HOME/audit.log" <<'KUBEDRILL_EOF'
+cat > "$HOME/audit.log" <<'KUBEBREAK_EOF'
 2026-12-14T02:10:00Z user=system:serviceaccount:shop:web verb=get resource=pods code=200
 2026-12-14T02:11:00Z user=system:serviceaccount:shop:cart verb=get resource=pods code=200
 2026-12-14T02:12:00Z user=system:serviceaccount:ops:backup verb=get resource=pods code=200
@@ -184,6 +184,6 @@ cat > "$HOME/audit.log" <<'KUBEDRILL_EOF'
 2026-12-14T02:18:01Z user=system:serviceaccount:metrics:scraper verb=list resource=pods code=200
 2026-12-14T02:19:01Z user=system:serviceaccount:metrics:scraper verb=list resource=pods code=200
 
-KUBEDRILL_EOF
+KUBEBREAK_EOF
 kubectl config set-context --current --namespace=metrics >/dev/null
 echo "✔ Ready. Namespace: metrics. Read README.md, fix the cluster, then run ./check.sh"

@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: INCIDENT: frontend cannot reach backend (three layers) (s139-incident-backend)
+# KubeBreak lab pack: INCIDENT: frontend cannot reach backend (three layers) (s139-incident-backend)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 echo "▶ Setting up lab: INCIDENT: frontend cannot reach backend (three layers)"
 kubectl create namespace inc-net --dry-run=client -o yaml | kubectl apply -f -
-kubectl apply -f - <<'KUBEDRILL_EOF'
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Namespace
 metadata:
   name: inc-net
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -31,8 +31,8 @@ spec:
       - name: backend
         image: nginx:1.255
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Service
 metadata:
@@ -45,8 +45,8 @@ spec:
   - port: 80
     targetPort: 8080
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Pod
 metadata:
@@ -60,8 +60,8 @@ spec:
     image: busybox:1.36
     command: ["sleep", "3600"]
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -81,7 +81,7 @@ spec:
     - protocol: TCP
       port: 80
 
-KUBEDRILL_EOF
+KUBEBREAK_EOF
 
 
 kubectl config set-context --current --namespace=inc-net >/dev/null
