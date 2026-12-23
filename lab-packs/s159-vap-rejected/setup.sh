@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: Your deployment is rejected by an admission policy (s159-vap-rejected)
+# KubeBreak lab pack: Your deployment is rejected by an admission policy (s159-vap-rejected)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 echo "▶ Setting up lab: Your deployment is rejected by an admission policy"
 kubectl create namespace teamx --dry-run=client -o yaml | kubectl apply -f -
-kubectl apply -f - <<'KUBEDRILL_EOF'
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Namespace
 metadata:
   name: teamx
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
@@ -32,8 +32,8 @@ spec:
   - expression: "object.spec.template.spec.containers.all(c, c.image.startsWith('registry.k8s.io/'))"
     message: "images must come from registry.k8s.io"
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
@@ -46,9 +46,9 @@ spec:
       matchLabels:
         kubernetes.io/metadata.name: teamx
 
-KUBEDRILL_EOF
+KUBEBREAK_EOF
 
-cat > "$HOME/web.yaml" <<'KUBEDRILL_EOF'
+cat > "$HOME/web.yaml" <<'KUBEBREAK_EOF'
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -68,6 +68,6 @@ spec:
       - name: web
         image: docker.io/library/nginx:1.25
 
-KUBEDRILL_EOF
+KUBEBREAK_EOF
 kubectl config set-context --current --namespace=teamx >/dev/null
 echo "✔ Ready. Namespace: teamx. Read README.md, fix the cluster, then run ./check.sh"

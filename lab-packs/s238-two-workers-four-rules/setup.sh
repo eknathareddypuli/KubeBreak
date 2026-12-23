@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: Two workers, one taint, one rule too strict: get everything running (s238-two-workers-four-rules)
+# KubeBreak lab pack: Two workers, one taint, one rule too strict: get everything running (s238-two-workers-four-rules)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 echo "▶ Setting up lab: Two workers, one taint, one rule too strict: get everything running"
 kubectl create namespace fleet --dry-run=client -o yaml | kubectl apply -f -
-kubectl apply -f - <<'KUBEDRILL_EOF'
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Namespace
 metadata:
   name: fleet
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: apps/v1
 kind: DaemonSet
 metadata:
@@ -31,8 +31,8 @@ spec:
         image: busybox:1.36
         command: ["sleep", "3600"]
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -64,7 +64,7 @@ spec:
       - name: web
         image: nginx:1.25
 
-KUBEDRILL_EOF
+KUBEBREAK_EOF
 kubectl taint nodes worker2 team=data:NoSchedule
 
 kubectl config set-context --current --namespace=fleet >/dev/null

@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: StatefulSet rollout "complete" but three pods are still on the old image (s214-sts-finish-rollout)
+# KubeBreak lab pack: StatefulSet rollout "complete" but three pods are still on the old image (s214-sts-finish-rollout)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 echo "▶ Setting up lab: StatefulSet rollout complete but three pods are still on the old image"
 kubectl create namespace queue-lab --dry-run=client -o yaml | kubectl apply -f -
-kubectl apply -f - <<'KUBEDRILL_EOF'
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Namespace
 metadata:
   name: queue-lab
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Service
 metadata:
@@ -24,8 +24,8 @@ spec:
   ports:
   - port: 80
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: apps/v1
 kind: StatefulSet
 metadata:
@@ -50,7 +50,7 @@ spec:
       - name: queue
         image: nginx:1.25
 
-KUBEDRILL_EOF
+KUBEBREAK_EOF
 kubectl rollout status sts/queue -n queue-lab
 kubectl set image sts/queue queue=nginx:1.27-alpine -n queue-lab
 kubectl rollout status sts/queue -n queue-lab

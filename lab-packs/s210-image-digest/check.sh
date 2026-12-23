@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: Digest pinning: one image reference is malformed (s210-image-digest)
+# KubeBreak lab pack: Digest pinning: one image reference is malformed (s210-image-digest)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 pass=0; fail=0
