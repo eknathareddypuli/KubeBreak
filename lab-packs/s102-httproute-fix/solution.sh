@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: Gateway API: the route attaches to nothing (s102-httproute-fix)
+# KubeBreak lab pack: Gateway API: the route attaches to nothing (s102-httproute-fix)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 # Spoiler: the reference solution for s102-httproute-fix. Try the lab first.

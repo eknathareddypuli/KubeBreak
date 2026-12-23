@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: CAPSTONE (CKA): the half-built platform (s170-capstone-cka)
+# KubeBreak lab pack: CAPSTONE (CKA): the half-built platform (s170-capstone-cka)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 # Spoiler: the reference solution for s170-capstone-cka. Try the lab first.

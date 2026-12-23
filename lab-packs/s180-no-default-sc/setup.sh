@@ -1,24 +1,24 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: A PVC without a class stays Pending: no default StorageClass (s180-no-default-sc)
+# KubeBreak lab pack: A PVC without a class stays Pending: no default StorageClass (s180-no-default-sc)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 echo "▶ Setting up lab: A PVC without a class stays Pending: no default StorageClass"
 kubectl create namespace sc-lab --dry-run=client -o yaml | kubectl apply -f -
-kubectl apply -f - <<'KUBEDRILL_EOF'
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Namespace
 metadata:
   name: kube-system
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Namespace
 metadata:
   name: sc-lab
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: storage.k8s.io/v1
 kind: StorageClass
 metadata:
@@ -26,8 +26,8 @@ metadata:
 provisioner: rancher.io/local-path
 volumeBindingMode: WaitForFirstConsumer
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: storage.k8s.io/v1
 kind: StorageClass
 metadata:
@@ -35,8 +35,8 @@ metadata:
 provisioner: rancher.io/local-path
 volumeBindingMode: WaitForFirstConsumer
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
@@ -48,8 +48,8 @@ spec:
     requests:
       storage: 1Gi
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Pod
 metadata:
@@ -69,48 +69,48 @@ spec:
     persistentVolumeClaim:
       claimName: data
 
-KUBEDRILL_EOF
+KUBEBREAK_EOF
 kubectl annotate sc standard storageclass.kubernetes.io/is-default-class-
-cat > '/etc/kubernetes/pki/ca.crt' <<'KUBEDRILL_EOF'
+cat > '/etc/kubernetes/pki/ca.crt' <<'KUBEBREAK_EOF'
 x
-KUBEDRILL_EOF
-cat > '/etc/kubernetes/pki/ca.key' <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+cat > '/etc/kubernetes/pki/ca.key' <<'KUBEBREAK_EOF'
 x
-KUBEDRILL_EOF
-cat > '/etc/kubernetes/pki/sa.key' <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+cat > '/etc/kubernetes/pki/sa.key' <<'KUBEBREAK_EOF'
 x
-KUBEDRILL_EOF
-cat > '/etc/kubernetes/pki/sa.pub' <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+cat > '/etc/kubernetes/pki/sa.pub' <<'KUBEBREAK_EOF'
 x
-KUBEDRILL_EOF
-cat > '/etc/kubernetes/pki/apiserver.crt' <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+cat > '/etc/kubernetes/pki/apiserver.crt' <<'KUBEBREAK_EOF'
 x
-KUBEDRILL_EOF
-cat > '/etc/kubernetes/pki/apiserver.key' <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+cat > '/etc/kubernetes/pki/apiserver.key' <<'KUBEBREAK_EOF'
 x
-KUBEDRILL_EOF
-cat > '/etc/kubernetes/pki/apiserver-etcd-client.crt' <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+cat > '/etc/kubernetes/pki/apiserver-etcd-client.crt' <<'KUBEBREAK_EOF'
 x
-KUBEDRILL_EOF
-cat > '/etc/kubernetes/pki/apiserver-etcd-client.key' <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+cat > '/etc/kubernetes/pki/apiserver-etcd-client.key' <<'KUBEBREAK_EOF'
 x
-KUBEDRILL_EOF
-cat > '/etc/kubernetes/pki/apiserver-kubelet-client.crt' <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+cat > '/etc/kubernetes/pki/apiserver-kubelet-client.crt' <<'KUBEBREAK_EOF'
 x
-KUBEDRILL_EOF
-cat > '/etc/kubernetes/pki/apiserver-kubelet-client.key' <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+cat > '/etc/kubernetes/pki/apiserver-kubelet-client.key' <<'KUBEBREAK_EOF'
 x
-KUBEDRILL_EOF
-cat > '/etc/kubernetes/pki/etcd/ca.crt' <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+cat > '/etc/kubernetes/pki/etcd/ca.crt' <<'KUBEBREAK_EOF'
 x
-KUBEDRILL_EOF
-cat > '/etc/kubernetes/scheduler.conf' <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+cat > '/etc/kubernetes/scheduler.conf' <<'KUBEBREAK_EOF'
 x
-KUBEDRILL_EOF
-cat > '/etc/kubernetes/controller-manager.conf' <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+cat > '/etc/kubernetes/controller-manager.conf' <<'KUBEBREAK_EOF'
 x
-KUBEDRILL_EOF
-cat > '/etc/kubernetes/manifests/kube-scheduler.yaml' <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+cat > '/etc/kubernetes/manifests/kube-scheduler.yaml' <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Pod
 metadata:
@@ -131,8 +131,8 @@ spec:
     - --kubeconfig=/etc/kubernetes/scheduler.conf
     - --leader-elect=true
 
-KUBEDRILL_EOF
-cat > '/etc/kubernetes/manifests/kube-controller-manager.yaml' <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+cat > '/etc/kubernetes/manifests/kube-controller-manager.yaml' <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Pod
 metadata:
@@ -163,8 +163,8 @@ spec:
     - --service-cluster-ip-range=10.96.0.0/12
     - --use-service-account-credentials=true
 
-KUBEDRILL_EOF
-cat > '/etc/kubernetes/manifests/kube-apiserver.yaml' <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+cat > '/etc/kubernetes/manifests/kube-apiserver.yaml' <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Pod
 metadata:
@@ -198,8 +198,8 @@ spec:
     - --tls-cert-file=/etc/kubernetes/pki/apiserver.crt
     - --tls-private-key-file=/etc/kubernetes/pki/apiserver.key
 
-KUBEDRILL_EOF
-cat > '/etc/kubernetes/manifests/etcd.yaml' <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+cat > '/etc/kubernetes/manifests/etcd.yaml' <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Pod
 metadata:
@@ -218,6 +218,6 @@ spec:
     - --advertise-client-urls=https://127.0.0.1:2379
     - --data-dir=/var/lib/etcd
 
-KUBEDRILL_EOF
+KUBEBREAK_EOF
 kubectl config set-context --current --namespace=sc-lab >/dev/null
 echo "✔ Ready. Namespace: sc-lab. Read README.md, fix the cluster, then run ./check.sh"
