@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: custom-columns and --sort-by (s65-custom-columns)
+# KubeBreak lab pack: custom-columns and --sort-by (s65-custom-columns)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 # Spoiler: the reference solution for s65-custom-columns. Try the lab first.

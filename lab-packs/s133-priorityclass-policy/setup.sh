@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: PriorityClass: a missing class and a batch job that evicts (s133-priorityclass-policy)
+# KubeBreak lab pack: PriorityClass: a missing class and a batch job that evicts (s133-priorityclass-policy)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 echo "▶ Setting up lab: PriorityClass: a missing class and a batch job that evicts"
 kubectl create namespace shop-p --dry-run=client -o yaml | kubectl apply -f -
-kubectl apply -f - <<'KUBEDRILL_EOF'
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Namespace
 metadata:
   name: shop-p
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: scheduling.k8s.io/v1
 kind: PriorityClass
 metadata:
@@ -19,16 +19,16 @@ metadata:
 value: 100
 globalDefault: true
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: scheduling.k8s.io/v1
 kind: PriorityClass
 metadata:
   name: report-prio
 value: 50000
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -52,8 +52,8 @@ spec:
             cpu: "1"
             memory: 32Mi
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -78,8 +78,8 @@ spec:
             cpu: "1"
             memory: 32Mi
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -104,7 +104,7 @@ spec:
             cpu: "1"
             memory: 32Mi
 
-KUBEDRILL_EOF
+KUBEBREAK_EOF
 
 
 kubectl config set-context --current --namespace=shop-p >/dev/null

@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: Observability: read the sidecar, keep the evidence, then fix the probes (s237-observability-evidence)
+# KubeBreak lab pack: Observability: read the sidecar, keep the evidence, then fix the probes (s237-observability-evidence)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 echo "▶ Setting up lab: Observability: read the sidecar, keep the evidence, then fix the probes"
 kubectl create namespace obs --dry-run=client -o yaml | kubectl apply -f -
-kubectl apply -f - <<'KUBEDRILL_EOF'
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Namespace
 metadata:
   name: obs
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -39,7 +39,7 @@ spec:
         image: busybox:1.36
         command: ["sh", "-c", "echo 'audit: GET / 200'; echo 'audit: GET /ready 404'; sleep 3600"]
 
-KUBEDRILL_EOF
+KUBEBREAK_EOF
 
 
 kubectl config set-context --current --namespace=obs >/dev/null

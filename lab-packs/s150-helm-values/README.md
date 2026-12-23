@@ -22,7 +22,7 @@ Install the `kd/web` chart as release `shop` into a new namespace `store` using 
 
 <details><summary>Task 1 hints</summary>
 
-1. `helm repo add kd https://charts.kubedrill.example` first.
+1. `helm repo add kd https://charts.kubebreak.example` first.
 2. `helm install shop kd/web -n store --create-namespace -f /home/student/values-prod.yaml`
 3. `helm list -n store` and `kubectl get deploy,svc -n store`.
 </details>
@@ -37,7 +37,7 @@ Install the `kd/web` chart as release `shop` into a new namespace `store` using 
 <details><summary>Solution</summary>
 
 ```bash
-helm repo add kd https://charts.kubedrill.example
+helm repo add kd https://charts.kubebreak.example
 helm install shop kd/web -n store --create-namespace -f /home/student/values-prod.yaml
 helm upgrade shop kd/web -n store --reuse-values --set image.tag=1.26
 helm history shop -n store

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: Grow a bound PVC without losing data (s160-pvc-expand)
+# KubeBreak lab pack: Grow a bound PVC without losing data (s160-pvc-expand)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 pass=0; fail=0
@@ -15,5 +15,5 @@ chk 'The claim is 3Gi and the pod still runs' '[ "$(kubectl get pvc/db-data -n d
 echo 'Task 3: Shrinking is refused'
 chk 'Shrinking is refused' '{ o="$(kubectl -n data patch pvc db-data -p '\''{"spec":{"resources":{"requests":{"storage":"1Gi"}}}}'\'' --dry-run=server 2>&1)"; r=$?; [ $r -ne 0 ] && printf %s "$o" | grep -Eiq '\''less than'\''; }'
 echo 'Constraint: Keep the same claim (do not delete and recreate it) and keep the pod running.'
-chk 'Keep the same claim (do not delete and recreate it) and keep the pod running.' '[ "$(kubectl get pvc/db-data -n data -o jsonpath='\''{.metadata.annotations.kubedrill/original}'\'' 2>/dev/null)" = '\''yes'\'' ] && [ "$(kubectl get pvc/db-data -n data -o jsonpath='\''{.status.phase}'\'' 2>/dev/null)" = '\''Bound'\'' ]'
+chk 'Keep the same claim (do not delete and recreate it) and keep the pod running.' '[ "$(kubectl get pvc/db-data -n data -o jsonpath='\''{.metadata.annotations.kubebreak/original}'\'' 2>/dev/null)" = '\''yes'\'' ] && [ "$(kubectl get pvc/db-data -n data -o jsonpath='\''{.status.phase}'\'' 2>/dev/null)" = '\''Bound'\'' ]'
 echo; echo "Result: $pass passed, $fail failed"; [ "$fail" -eq 0 ] && echo "🎉 Lab complete!"; exit $fail
