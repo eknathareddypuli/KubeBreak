@@ -1,24 +1,24 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: A developer laptop was stolen: remove what the certificate can do (s132-leaked-cert)
+# KubeBreak lab pack: A developer laptop was stolen: remove what the certificate can do (s132-leaked-cert)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 echo "▶ Setting up lab: A developer laptop was stolen: remove what the certificate can do"
 kubectl create namespace sales --dry-run=client -o yaml | kubectl apply -f -
-kubectl apply -f - <<'KUBEDRILL_EOF'
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Namespace
 metadata:
   name: sales
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Namespace
 metadata:
   name: finance
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
@@ -29,8 +29,8 @@ rules:
   resources: ["pods"]
   verbs: ["get", "list", "watch"]
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
@@ -41,8 +41,8 @@ rules:
   resources: ["pods"]
   verbs: ["get", "list", "watch"]
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
@@ -52,8 +52,8 @@ rules:
   resources: ["pods"]
   verbs: ["get", "list"]
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
@@ -63,8 +63,8 @@ roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: pod-reader}
 subjects:
 - {apiGroup: rbac.authorization.k8s.io, kind: User, name: bob}
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
@@ -74,8 +74,8 @@ roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: pod-reader}
 subjects:
 - {apiGroup: rbac.authorization.k8s.io, kind: User, name: alice}
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
 metadata:
@@ -84,8 +84,8 @@ roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: cluster-
 subjects:
 - {apiGroup: rbac.authorization.k8s.io, kind: User, name: bob}
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
@@ -95,7 +95,7 @@ roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: pod-reader}
 subjects:
 - {apiGroup: rbac.authorization.k8s.io, kind: Group, name: contractors}
 
-KUBEDRILL_EOF
+KUBEBREAK_EOF
 openssl genrsa -out bob.key 2048
 openssl req -new -key bob.key -out bob.csr -subj "/CN=bob/O=contractors"
 kubectl apply -f - <<EOF

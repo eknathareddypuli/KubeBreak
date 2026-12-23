@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: Incident: the night deploy that stalled (s241-incident-night-deploy)
+# KubeBreak lab pack: Incident: the night deploy that stalled (s241-incident-night-deploy)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 echo "▶ Setting up lab: Incident: the night deploy that stalled"
 kubectl create namespace night --dry-run=client -o yaml | kubectl apply -f -
-kubectl apply -f - <<'KUBEDRILL_EOF'
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Namespace
 metadata:
   name: night
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: ResourceQuota
 metadata:
@@ -21,8 +21,8 @@ spec:
   hard:
     pods: "4"
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -42,7 +42,7 @@ spec:
       - name: api
         image: nginx:1.24
 
-KUBEDRILL_EOF
+KUBEBREAK_EOF
 kubectl set image deployment/api api=nginx:1.99-bad -n night
 
 kubectl config set-context --current --namespace=night >/dev/null

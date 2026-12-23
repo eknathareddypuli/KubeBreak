@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: Pod-count quota blocks scaling (s48-quota-pods)
+# KubeBreak lab pack: Pod-count quota blocks scaling (s48-quota-pods)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 echo "▶ Setting up lab: Pod-count quota blocks scaling"
 kubectl create namespace qt --dry-run=client -o yaml | kubectl apply -f -
-kubectl apply -f - <<'KUBEDRILL_EOF'
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: ResourceQuota
 metadata:
@@ -14,8 +14,8 @@ spec:
   hard:
     pods: "3"
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -35,7 +35,7 @@ spec:
       - name: burst
         image: nginx:1.25
 
-KUBEDRILL_EOF
+KUBEBREAK_EOF
 
 
 kubectl config set-context --current --namespace=qt >/dev/null

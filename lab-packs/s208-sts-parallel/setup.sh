@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: StatefulSet: one broken pod blocks the other two (s208-sts-parallel)
+# KubeBreak lab pack: StatefulSet: one broken pod blocks the other two (s208-sts-parallel)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 echo "▶ Setting up lab: StatefulSet: one broken pod blocks the other two"
 kubectl create namespace sts-lab --dry-run=client -o yaml | kubectl apply -f -
-kubectl apply -f - <<'KUBEDRILL_EOF'
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Namespace
 metadata:
   name: sts-lab
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Service
 metadata:
@@ -24,8 +24,8 @@ spec:
   ports:
   - port: 6379
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: apps/v1
 kind: StatefulSet
 metadata:
@@ -56,9 +56,9 @@ spec:
         requests:
           storage: 1Gi
 
-KUBEDRILL_EOF
+KUBEBREAK_EOF
 
-cat > '/root/cache/sts.yaml' <<'KUBEDRILL_EOF'
+cat > '/root/cache/sts.yaml' <<'KUBEBREAK_EOF'
 apiVersion: apps/v1
 kind: StatefulSet
 metadata:
@@ -90,6 +90,6 @@ spec:
         requests:
           storage: 1Gi
 
-KUBEDRILL_EOF
+KUBEBREAK_EOF
 kubectl config set-context --current --namespace=sts-lab >/dev/null
 echo "✔ Ready. Namespace: sts-lab. Read README.md, fix the cluster, then run ./check.sh"

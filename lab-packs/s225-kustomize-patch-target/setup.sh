@@ -1,23 +1,23 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: Kustomize: the patch builds without error and changes nothing (s225-kustomize-patch-target)
+# KubeBreak lab pack: Kustomize: the patch builds without error and changes nothing (s225-kustomize-patch-target)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 echo "▶ Setting up lab: Kustomize: the patch builds without error and changes nothing"
 kubectl create namespace kust-t --dry-run=client -o yaml | kubectl apply -f -
-kubectl apply -f - <<'KUBEDRILL_EOF'
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Namespace
 metadata:
   name: kust-t
 
-KUBEDRILL_EOF
+KUBEBREAK_EOF
 
-cat > '/root/app/base/kustomization.yaml' <<'KUBEDRILL_EOF'
+cat > '/root/app/base/kustomization.yaml' <<'KUBEBREAK_EOF'
 resources:
 - deployment.yaml
 
-KUBEDRILL_EOF
-cat > '/root/app/base/deployment.yaml' <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+cat > '/root/app/base/deployment.yaml' <<'KUBEBREAK_EOF'
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -36,8 +36,8 @@ spec:
       - name: web
         image: nginx:1.25
 
-KUBEDRILL_EOF
-cat > '/root/app/prod/kustomization.yaml' <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+cat > '/root/app/prod/kustomization.yaml' <<'KUBEBREAK_EOF'
 resources:
 - ../base
 namespace: kust-t
@@ -54,6 +54,6 @@ patches:
           labels:
             tier: frontend
 
-KUBEDRILL_EOF
+KUBEBREAK_EOF
 kubectl config set-context --current --namespace=kust-t >/dev/null
 echo "✔ Ready. Namespace: kust-t. Read README.md, fix the cluster, then run ./check.sh"
