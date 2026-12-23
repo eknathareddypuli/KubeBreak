@@ -93,10 +93,10 @@
   ];
   function drawRes() {
     var root = $('resRoot'); if (!root) return;
-    root.innerHTML = head('Library', 'Free resources', 'Only the official Kubernetes documentation and openly licensed material. Nothing paid, no affiliate links, nothing from leaked or private exam content. Links open on the other site and need an internet connection; the rest of KubeDrill keeps working offline.') +
+    root.innerHTML = head('Library', 'Free resources', 'Only the official Kubernetes documentation and openly licensed material. Nothing paid, no affiliate links, nothing from leaked or private exam content. Links open on the other site and need an internet connection; the rest of KubeBreak keeps working offline.') +
       '<h3 class="path-h">Read next to the labs</h3><div class="lib-list">' + BOOKS.map(function (b) { return '<article class="lib-card lib-res"><b>' + ext(b.u, b.t) + '</b><p>' + esc(b.why) + '</p><p class="lib-lic"><span class="lib-tag">Licence</span> ' + esc(b.lic) + '</p></article>'; }).join('') + '</div>' +
       '<h3 class="path-h">Official docs by topic, with matching labs</h3><div class="lib-list">' + DOCS.map(function (d) { return '<article class="lib-card lib-res"><b>' + ext(d[1], d[0]) + '</b>' + (d[2].length ? '<div class="lib-labs">' + labLinks(d[2]) + '</div>' : '') + '</article>'; }).join('') + '</div>' +
-      '<p class="lib-foot">Licences are taken from each project\'s own site or repository and can change: check them before you copy anything. KubeDrill does not use or link leaked exam questions, and nothing here promises an exam result. See also ' + '<a href="#incidents">real-world incidents</a> and <a href="#changes">what changed by release</a>.</p>';
+      '<p class="lib-foot">Licences are taken from each project\'s own site or repository and can change: check them before you copy anything. KubeBreak does not use or link leaked exam questions, and nothing here promises an exam result. See also ' + '<a href="#incidents">real-world incidents</a> and <a href="#changes">what changed by release</a>.</p>';
   }
   KL.route('resources', drawRes);
 

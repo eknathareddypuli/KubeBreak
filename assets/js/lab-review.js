@@ -1,10 +1,10 @@
-/* Lab spaced review and speed benchmarks. Everything stays on this device (localStorage "kubedrill:labrev").
+/* Lab spaced review and speed benchmarks. Everything stays on this device (localStorage "kubebreak:labrev").
    After you pass a lab it is scheduled for review (3, 7, 21, then 60 days; a pass with the solution shown starts again at 1 day).
    The reviewed lab opens as a variant with different object names. The time figure compares you with the lab's own estimate and with your best,
    it is not measured against real exam data. */
 (function () {
   'use strict';
-  var KL = window.KL, KEY = 'kubedrill:labrev', DAY = 86400000, STEPS = [3, 7, 21, 60];
+  var KL = window.KL, KEY = 'kubebreak:labrev', DAY = 86400000, STEPS = [3, 7, 21, 60];
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
   function save(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) { /* ignore */ } }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }

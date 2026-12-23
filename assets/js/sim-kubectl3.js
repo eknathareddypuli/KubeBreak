@@ -1,4 +1,4 @@
-/* KubeDrill simulator — kubectl part 3: create/apply/delete/run/expose/scale/set/label/taint/drain/rollout/patch/kustomize */
+/* KubeBreak simulator — kubectl part 3: create/apply/delete/run/expose/scale/set/label/taint/drain/rollout/patch/kustomize */
 (function (root) {
   'use strict';
   var VERBS = ['annotate', 'api-resources', 'api-versions', 'apply', 'attach', 'auth', 'autoscale', 'certificate', 'cluster-info', 'completion', 'config', 'cordon', 'cp', 'create', 'debug', 'delete', 'describe', 'diff', 'drain', 'edit', 'events', 'exec', 'explain', 'expose', 'get', 'kustomize', 'label', 'logs', 'options', 'patch', 'plugin', 'port-forward', 'replace', 'rollout', 'run', 'scale', 'set', 'taint', 'top', 'uncordon', 'version', 'wait'];

@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   var KL = window.KL, Labs = KL.Labs, DR = KL.drills, $ = function (id) { return document.getElementById(id); };
-  var KEY = 'kubedrill:drills', S = { tab: 'cmd', cat: 'All', n: 5, run: null, result: null }, timer = null;
+  var KEY = 'kubebreak:drills', S = { tab: 'cmd', cat: 'All', n: 5, run: null, result: null }, timer = null;
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function md(s) { return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').split(/(<code>[\s\S]*?<\/code>)/).map(function (p) { return p.indexOf('<code>') === 0 ? p : p.replace(/\*\*([^*\n]+?)\*\*/g, '<b>$1</b>'); }).join(''); }
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }

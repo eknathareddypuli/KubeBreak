@@ -1,10 +1,10 @@
 /* Read & diff page (#reading). No terminal: you read real evidence, or two manifests, and say what is wrong.
    Reading cases show simulator output from a broken lab; diffs show a working and a broken manifest.
-   Progress is stored on this device only (localStorage kubedrill:reading). Content lives in data/reading-data.js. */
+   Progress is stored on this device only (localStorage kubebreak:reading). Content lives in data/reading-data.js. */
 (function () {
   'use strict';
   var KL = window.KL, Labs = KL.Labs, RC = KL.readingCore, RD = KL.reading, $ = function (id) { return document.getElementById(id); };
-  var KEY = 'kubedrill:reading', S = { tab: 'read', open: null, st: null };
+  var KEY = 'kubebreak:reading', S = { tab: 'read', open: null, st: null };
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function md(s) { return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').split(/(<code>[\s\S]*?<\/code>)/).map(function (p) { return p.indexOf('<code>') === 0 ? p : p.replace(/\*\*([^*\n]+?)\*\*/g, '<b>$1</b>'); }).join(''); }
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }

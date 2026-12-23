@@ -12,7 +12,7 @@
   function mmss(sec) { sec = Math.max(0, sec | 0); return ('0' + Math.floor(sec / 60)).slice(-2) + ':' + ('0' + sec % 60).slice(-2); }
 
   // ── weak spots: tasks that needed a hint ──
-  var WEAK = 'kubedrill:weak', SPEED = 'kubedrill:speed';
+  var WEAK = 'kubebreak:weak', SPEED = 'kubebreak:speed';
   var D = KL.design = {
     weak: function () { return rd(WEAK, {}); },
     weakList: function () {

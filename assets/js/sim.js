@@ -1,4 +1,4 @@
-/* KubeDrill cluster simulator — core.
+/* KubeBreak cluster simulator — core.
    A small, deterministic, in-memory Kubernetes: object store, controllers (Deployment/ReplicaSet/
    StatefulSet/DaemonSet/Job/HPA), scheduler, kubelet pod lifecycle, endpoints, PVC binding,
    admission (quota, limitrange, pod security), NetworkPolicy and RBAC evaluation.
@@ -551,16 +551,26 @@
   };
   P.recDaemonSet = function (s) {
     var self = this, ns = s.metadata.namespace, ps = this.podsOf(s), nodes = this.list('Node');
+    // a DaemonSet only runs where the pod template's nodeSelector / required nodeAffinity match; pods on nodes that stopped matching are removed
+    function fits(n) {
+      var sp = s.spec.template.spec || {}, lb = n.metadata.labels || {}, k;
+      for (k in (sp.nodeSelector || {})) if (lb[k] !== sp.nodeSelector[k]) return false;
+      var na = sp.affinity && sp.affinity.nodeAffinity && sp.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution;
+      if (na && !(na.nodeSelectorTerms || []).some(function (t) { return (t.matchExpressions || []).every(function (e) { var v = lb[e.key]; return e.operator === 'In' ? (e.values || []).indexOf(v) >= 0 : e.operator === 'NotIn' ? (e.values || []).indexOf(v) < 0 : e.operator === 'Exists' ? v !== undefined : v === undefined; }); })) return false;
+      return true;
+    }
+    ps.forEach(function (p) { var nd = nodes.filter(function (n) { return n.metadata.name === p.spec.nodeName; })[0]; if (nd && !fits(nd)) { try { self.remove(p); } catch (e) { /* already gone */ } } });
+    ps = this.podsOf(s);
     nodes.forEach(function (n) {
       var tol = (s.spec.template.spec.tolerations || []);
-      if (!self.taintsOk(n, tol, true)) return;
+      if (!fits(n) || !self.taintsOk(n, tol, true)) return;
       if (ps.some(function (p) { return p.spec.nodeName === n.metadata.name; })) return;
       var tpl = clone(s.spec.template);
       var pod = { apiVersion: 'v1', kind: 'Pod', metadata: { name: s.metadata.name + '-' + alnum(5, self.rnd()), namespace: ns, labels: (tpl.metadata || {}).labels || {}, ownerReferences: ownerRef(s) }, spec: Object.assign(tpl.spec, { nodeName: n.metadata.name }) };
       try { self.createRaw(pod); } catch (e) { /* ignore */ }
     });
     var ready = this.podsOf(s).filter(function (p) { return self.podReady(p); }).length;
-    s.status = { desiredNumberScheduled: nodes.filter(function (n) { return self.taintsOk(n, s.spec.template.spec.tolerations || [], true); }).length, currentNumberScheduled: this.podsOf(s).length, numberReady: ready };
+    s.status = { desiredNumberScheduled: nodes.filter(function (n) { return fits(n) && self.taintsOk(n, s.spec.template.spec.tolerations || [], true); }).length, currentNumberScheduled: this.podsOf(s).length, numberReady: ready };
   };
   P.recJob = function (j) {
     var ns = j.metadata.namespace, ps = this.podsOf(j), done = ps.filter(function (p) { return p.status.phase === 'Succeeded'; }).length, failed = ps.filter(function (p) { return p.status.phase === 'Failed'; }).length;

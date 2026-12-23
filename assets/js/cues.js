@@ -27,14 +27,14 @@
   window.addEventListener('kl:runner', function () { setTimeout(watchOut, 80); setTimeout(addCele, 120); });
 
   // ── 8. celebration on a pass, with its own switch ──
-  function cele() { return ls('kubedrill:celebrate') !== 'off'; }
+  function cele() { return ls('kubebreak:celebrate') !== 'off'; }
   function wrapFx() { if (!KL.fx || !KL.fx.confetti || KL.fx.confetti._w) return; var o = KL.fx.confetti; KL.fx.confetti = function () { if (!cele() || off()) return; return o.apply(this, arguments); }; KL.fx.confetti._w = 1; }
   wrapFx(); window.addEventListener('DOMContentLoaded', wrapFx);
   function addCele() { /* the switch lives in Settings now; the lab toolbar is already crowded */ }
   function settingsRow() {
     var root = $('settingsRoot'); if (!root || $('setCele')) return; var acts = root.querySelector('.set-actions') || root.lastElementChild; if (!acts) return;
     var row = document.createElement('label'); row.className = 'set-cele'; row.innerHTML = '<input type="checkbox" id="setCele"> 🎉 Confetti when I pass a lab';
-    var cb = row.querySelector('input'); cb.checked = cele(); cb.onchange = function () { ls('kubedrill:celebrate', cb.checked ? 'on' : 'off'); };
+    var cb = row.querySelector('input'); cb.checked = cele(); cb.onchange = function () { ls('kubebreak:celebrate', cb.checked ? 'on' : 'off'); };
     acts.parentNode.insertBefore(row, acts);
   }
   new MutationObserver(settingsRow).observe(document.body, { childList: true, subtree: true });

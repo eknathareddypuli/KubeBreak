@@ -45,7 +45,7 @@
   KL.decoder = { recap: recap, hitHtml: hitHtml };
 
   // ── teach-back: write the root cause in your own words, then compare ──
-  var TK = 'kubedrill:teach:';
+  var TK = 'kubebreak:teach:';
   window.addEventListener('kl:result', function (e) {
     var d = e.detail || {}, r = d.run, res = d.res, fb = $('lrFeedback'); if (!r || !res || !res.ok || !fb) return;
     var rec = recap(r), deb = fb.querySelector('.lr-debrief'); if (rec) { var tmp = document.createElement('div'); tmp.innerHTML = rec; if (deb) deb.parentNode.insertBefore(tmp.firstChild, deb); else fb.appendChild(tmp.firstChild); }

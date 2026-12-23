@@ -5,7 +5,7 @@
   var KL = window.KL = window.KL || {};
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function $(i) { return document.getElementById(i); }
-  var KEY = 'kubedrill:why';
+  var KEY = 'kubebreak:why';
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
   function save(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) { /* ignore */ } }
 

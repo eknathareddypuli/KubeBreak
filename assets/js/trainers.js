@@ -2,7 +2,7 @@
    Everything runs on this device. Weak spots come from your own quiz and lab records; the plan is a schedule, not a prediction of any result. */
 (function () {
   'use strict';
-  var KL = window.KL, $ = function (id) { return document.getElementById(id); }, KEY = 'kubedrill:trainers';
+  var KL = window.KL, $ = function (id) { return document.getElementById(id); }, KEY = 'kubebreak:trainers';
   var S = { tab: 'weak', sess: null, plan: null };
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }

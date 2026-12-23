@@ -1,7 +1,7 @@
 /* Tiny async key-value store on IndexedDB (falls back to localStorage). Used for lab sessions so a refresh never loses work. */
 (function () {
   'use strict';
-  var KL = window.KL = window.KL || {}, DB = 'kubedrill', ST = 'sessions', dbp = null;
+  var KL = window.KL = window.KL || {}, DB = 'kubebreak', ST = 'sessions', dbp = null;
   function open() {
     if (dbp) return dbp;
     dbp = new Promise(function (res) {
@@ -11,7 +11,7 @@
     return dbp;
   }
   function tx(mode, fn) { return open().then(function (db) { return new Promise(function (res, rej) { if (!db) return rej(new Error('nodb')); var t = db.transaction(ST, mode), st = t.objectStore(ST), rq = fn(st); t.oncomplete = function () { res(rq && rq.result); }; t.onerror = t.onabort = function () { rej(t.error); }; }); }); }
-  var LS = 'kubedrill:sess:';
+  var LS = 'kubebreak:sess:';
   KL.sessions = {
     save: function (k, v) { return tx('readwrite', function (s) { return s.put(v, k); }).catch(function () { try { localStorage.setItem(LS + k, JSON.stringify(v)); } catch (e) { /* quota */ } }); },
     load: function (k) { return tx('readonly', function (s) { return s.get(k); }).then(function (v) { return v || null; }).catch(function () { try { return JSON.parse(localStorage.getItem(LS + k)); } catch (e) { return null; } }); },

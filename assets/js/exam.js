@@ -9,7 +9,7 @@
   var PASS = { CKA: 66, CKAD: 66, CKS: 67 };
   function passFor(track) { var t = String(track || '').split(' ')[0]; return PASS[t] || 66; }
   S.PASS = PASS;
-  var HONEST = '<div class="ex-honest"><b>Practice, not prediction.</b> These mocks use the built-in simulator and lab-sized tasks. Task style, difficulty, wording and scoring differ from the real exam, and a pass here does not mean you will pass there (or the other way round). Use the score to find weak areas, then confirm on a real cluster. KubeDrill is independent: not affiliated with or endorsed by the CNCF or The Linux Foundation, and it uses no real exam questions.</div>';
+  var HONEST = '<div class="ex-honest"><b>Practice, not prediction.</b> These mocks use the built-in simulator and lab-sized tasks. Task style, difficulty, wording and scoring differ from the real exam, and a pass here does not mean you will pass there (or the other way round). Use the score to find weak areas, then confirm on a real cluster. KubeBreak is independent: not affiliated with or endorsed by the CNCF or The Linux Foundation, and it uses no real exam questions.</div>';
   var PRESETS = { mini: { label: 'Mini · 30 min · 4 tasks', n: 4, mins: 30 }, std: { label: 'Standard · 60 min · 8 tasks', n: 8, mins: 60 }, full: { label: 'Full · 120 min · 14 tasks', n: 14, mins: 120 } };
 
   function pick(track, n) {
@@ -62,7 +62,7 @@
         var V = KL.versions, tv = V ? V.getTarget() : '';
         var pool = Labs.list.filter(function (l) { return l.track.indexOf(tr) >= 0 && l.diff === lv && !l.capstone && !/incident/i.test(l.domain || '') && (parseInt(l.time, 10) || 10) <= 20 && (!V || V.status(l, tv).ok); });
         if (pool.length < 6) return;
-        var ids = shuf(pool, rng('kubedrill:level:' + tr + ':' + lv)).slice(0, lv === 'Beginner' ? 8 : 10).map(function (l) { return l.id; });
+        var ids = shuf(pool, rng('kubebreak:level:' + tr + ':' + lv)).slice(0, lv === 'Beginner' ? 8 : 10).map(function (l) { return l.id; });
         var sum = ids.reduce(function (a, id) { return a + (parseInt(Labs.byId[id].time, 10) || 10); }, 0);
         out.push({ id: tr.toLowerCase() + '-level-' + lv.toLowerCase(), name: tr + ' Mock · ' + lv, track: tr, ids: ids, mins: Math.max(45, Math.min(120, Math.round(sum * 0.8 / 5) * 5)), level: lv });
       });
@@ -97,7 +97,7 @@
     var ids;
     if (det) {
       var used = [], n = Math.max(1, opts.fixed || 1), k, rnd;
-      for (k = 1; k <= n; k++) { rnd = rng('kubedrill:' + track + ':' + (opts.hard ? 'hard' : k)); ids = pick(opts.hard ? [] : used, rnd); used = used.concat(ids); }
+      for (k = 1; k <= n; k++) { rnd = rng('kubebreak:' + track + ':' + (opts.hard ? 'hard' : k)); ids = pick(opts.hard ? [] : used, rnd); used = used.concat(ids); }
       return ids.map(function (id) { return Labs.variantFor ? Labs.variantFor(id, 'fixed' + (opts.hard ? 'h' : n) + id) : id; });
     }
     ids = pick([], Math.random);
@@ -119,7 +119,7 @@
       if (location.hash === '#exam') render(); else location.hash = 'exam';
     });
   };
-  var AK = 'kubedrill:exam-active';
+  var AK = 'kubebreak:exam-active';
   function saveActive() { try { if (S.active) localStorage.setItem(AK, JSON.stringify(S.active)); else localStorage.removeItem(AK); } catch (e) { /* ignore */ } }
   S.save = saveActive;
   function restoreActive() { if (S.active) return false; try { var a = JSON.parse(localStorage.getItem(AK)); if (a && a.ids && a.ids.every(function (id) { return Labs.byId[id]; })) { S.active = a; return true; } } catch (e) { /* ignore */ } return false; }

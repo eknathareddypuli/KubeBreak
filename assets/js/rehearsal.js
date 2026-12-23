@@ -2,7 +2,7 @@
    no checker or hints), plus a notes pane like the scratch area a candidate would keep. The label is deliberate: it is practice, not the exam. */
 (function () {
   'use strict';
-  var KL = window.KL, S = KL.exam, NK = 'kubedrill:rehearse-notes';
+  var KL = window.KL, S = KL.exam, NK = 'kubebreak:rehearse-notes';
   function $(i) { return document.getElementById(i); }
   function load() { try { return JSON.parse(localStorage.getItem(NK)) || {}; } catch (e) { return {}; } }
   function save(o) { try { localStorage.setItem(NK, JSON.stringify(o)); } catch (e) { /* ignore */ } }

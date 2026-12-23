@@ -12,7 +12,7 @@
   // ── 1. milestone moment ──
   var STEPS = [10, 50, 100], WORDS = { 10: 'Ten labs fixed. The habit is forming.', 50: 'Fifty labs fixed. That is real practice.', 100: 'One hundred labs fixed. Very few get here.' };
   function doneCount() { var n = 0; try { (KL.Labs && KL.Labs.list || []).forEach(function (l) { if (KL.store.labDone(l.id)) n++; }); } catch (e) { /* ignore */ } return n; }
-  function seen() { try { return JSON.parse(ls('kubedrill:milestones') || '[]'); } catch (e) { return []; } }
+  function seen() { try { return JSON.parse(ls('kubebreak:milestones') || '[]'); } catch (e) { return []; } }
   function milestone(n) {
     if (doc.querySelector('.ms-card')) return;
     var c = doc.createElement('div'); c.className = 'ms-card'; c.setAttribute('role', 'status');
@@ -26,7 +26,7 @@
     setTimeout(function () {
       var n = doneCount(), s = seen(), hit = null;
       STEPS.forEach(function (m) { if (n >= m && s.indexOf(m) < 0) { s.push(m); hit = m; } });
-      if (hit) { ls('kubedrill:milestones', JSON.stringify(s)); milestone(hit); }
+      if (hit) { ls('kubebreak:milestones', JSON.stringify(s)); milestone(hit); }
     }, 900);
   });
   KL.milestone = { show: milestone, steps: STEPS, seen: seen };
@@ -34,13 +34,13 @@
   // ── 2. mastery map: cells that moved since the last visit pop once ──
   function masteryPop() {
     var host = $('vzMastery'); if (!host || host.dataset.pop === host.dataset.sig) return; host.dataset.pop = host.dataset.sig;
-    var prev; try { prev = JSON.parse(ls('kubedrill:mastery-seen') || 'null'); } catch (e) { prev = null; }
+    var prev; try { prev = JSON.parse(ls('kubebreak:mastery-seen') || 'null'); } catch (e) { prev = null; }
     var now = {}, first = !prev;
     Array.prototype.forEach.call(host.querySelectorAll('.vz-hex'), function (h) {
       var m = /: (\d+) of (\d+) labs/.exec(h.getAttribute('title') || ''), k = (h.getAttribute('title') || '').split(':')[0]; if (!m) return; now[k] = +m[1];
       if (!first && (prev[k] || 0) < +m[1]) { h.classList.add('vz-pop'); if (+m[1] === +m[2]) h.classList.add('vz-full'); setTimeout(function () { h.classList.remove('vz-pop'); }, 900); }
     });
-    ls('kubedrill:mastery-seen', JSON.stringify(now));
+    ls('kubebreak:mastery-seen', JSON.stringify(now));
   }
   var pg = $('page-progress');
   if (pg && root.MutationObserver) new MutationObserver(function () { setTimeout(masteryPop, 0); }).observe(pg, { childList: true, subtree: true });

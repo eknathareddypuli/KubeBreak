@@ -210,7 +210,7 @@
     }
     if (sub === 'get-contexts' && fl.o === 'name') { var f0 = F(this); if (!f0.contexts) return cfg0.apply(this, arguments); return f0.contexts.map(function (c) { return c.name; }).join('\n') + '\n'; }
     if (sub === 'view' && typeof fl.o === 'string' && /^jsonpath=/.test(fl.o)) {
-      var f1 = F(this), cx = f1.contexts || [{ name: 'kubernetes-admin@kubedrill', cluster: 'kubedrill', user: 'kubernetes-admin', ns: this.ctxNs }], self2 = this;
+      var f1 = F(this), cx = f1.contexts || [{ name: 'kubernetes-admin@kubebreak', cluster: 'kubebreak', user: 'kubernetes-admin', ns: this.ctxNs }], self2 = this;
       var rootObj = { 'current-context': f1.current || cx[0].name, contexts: cx.map(function (c) { return { name: c.name, context: { cluster: c.cluster, user: c.user, namespace: c.name === (f1.current || cx[0].name) ? self2.ctxNs : c.ns } }; }), users: Object.keys(f1.creds || {}).map(function (u) { return { name: u }; }) };
       return this.jsonpath(rootObj, fl.o.replace(/^jsonpath=/, ''));
     }

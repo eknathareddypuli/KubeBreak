@@ -4,7 +4,7 @@
    Learn mode only. Exam and Real modes show nothing. State stays on this device. */
 (function () {
   'use strict';
-  var KL = window.KL, Labs = KL.Labs, KEY = 'kubedrill:fadelvl', NAMES = ['', 'Watch', 'Complete', 'Solo'];
+  var KL = window.KL, Labs = KL.Labs, KEY = 'kubebreak:fadelvl', NAMES = ['', 'Watch', 'Complete', 'Solo'];
   function $(i) { return document.getElementById(i); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function rd() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }

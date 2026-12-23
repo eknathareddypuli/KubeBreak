@@ -137,7 +137,7 @@
       else if (x[0] !== '-') positional.push(x);
     }
     N = function (rel) { return ns + '/' + rel; };
-    function chartOk(c) { if (c !== 'kd/web') return 'Error: INSTALLATION FAILED: chart "' + c + '" not found in repository (the simulator ships one chart: kd/web)\n'; if (!H.repos.kd) return 'Error: INSTALLATION FAILED: repo kd not found; add it first: helm repo add kd https://charts.kubedrill.example\n'; return ''; }
+    function chartOk(c) { if (c !== 'kd/web') return 'Error: INSTALLATION FAILED: chart "' + c + '" not found in repository (the simulator ships one chart: kd/web)\n'; if (!H.repos.kd) return 'Error: INSTALLATION FAILED: repo kd not found; add it first: helm repo add kd https://charts.kubebreak.example\n'; return ''; }
     function deploy(rel, rev, desc) {
       var vals = merge(deep(DEFAULTS), rev.values); var objs = render(rel, ns, vals);
       objs.forEach(function (o) { var r = self.exec('kubectl apply -f - <<EOF\n' + Y.dump(o) + '\nEOF'); if (r.code) throw new Error(r.stderr); });

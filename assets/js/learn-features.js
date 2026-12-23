@@ -13,7 +13,7 @@
   function rd(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }
   function wr(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* ignore */ } }
   function baseId(lab) { return lab.variantOf || lab.id; }
-  var FADE = 'kubedrill:fade', PRED = 'kubedrill:predrun';
+  var FADE = 'kubebreak:fade', PRED = 'kubebreak:predrun';
 
   var st = document.createElement('style');
   st.textContent = '.lf-worked,.lf-cmp,.lf-fade{border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin:10px 0;background:var(--bg2,rgba(255,255,255,.03));font-size:13px}' +
@@ -78,11 +78,11 @@
 
   // ── 3. predict, then run ──
   var CHANGING = /^(k|kubectl)\s+(apply|create|delete|patch|set|scale|rollout|label|annotate|expose|run|cordon|uncordon|drain|taint|replace|certificate|autoscale)\b/;
-  function predOn() { return localStorage.getItem('kubedrill:predon') === '1'; }
+  function predOn() { return localStorage.getItem('kubebreak:predon') === '1'; }
   function stats() { return rd(PRED, { r: 0, t: 0 }); }
   function bindPredict(r) {
     var inp = $('lrIn'); if (!inp || inp.dataset.lfp) return; inp.dataset.lfp = '1';
-    var bar = document.querySelector('.lr-mode'); if (bar && !$('lfPredT')) { var lb = document.createElement('label'); lb.className = 'lf-toggle'; lb.innerHTML = '<input type="checkbox" id="lfPredT"' + (predOn() ? ' checked' : '') + '> 🔮 Predict, then run'; lb.title = 'Before a command that changes the cluster, write what you expect. Then run it and grade yourself.'; bar.appendChild(lb); $('lfPredT').onchange = function () { localStorage.setItem('kubedrill:predon', this.checked ? '1' : '0'); }; }
+    var bar = document.querySelector('.lr-mode'); if (bar && !$('lfPredT')) { var lb = document.createElement('label'); lb.className = 'lf-toggle'; lb.innerHTML = '<input type="checkbox" id="lfPredT"' + (predOn() ? ' checked' : '') + '> 🔮 Predict, then run'; lb.title = 'Before a command that changes the cluster, write what you expect. Then run it and grade yourself.'; bar.appendChild(lb); $('lfPredT').onchange = function () { localStorage.setItem('kubebreak:predon', this.checked ? '1' : '0'); }; }
     inp.addEventListener('keydown', function (e) {
       var rr = KL.runner.cur(); if (e.key !== 'Enter' || !predOn() || !rr || rr.mode !== 'learn' || rr.over || e.isComposing) return;
       var line = inp.value.trim(); if (!CHANGING.test(line) || $('lfPred')) return;
@@ -155,14 +155,14 @@
     var st = [[(mm < 10 ? '0' : '') + mm + ':' + (ss < 10 ? '0' : '') + ss, 'time'], [String(r.hist.length), 'commands'], [String(hints), 'hints'], [String(r.checks), 'checks']];
     st.forEach(function (s, i) { var px = 80 + i * 260; x.fillStyle = '#63a4ff'; x.font = '700 54px ' + F; x.fillText(s[0], px, 470); x.fillStyle = '#93a8c9'; x.font = '400 24px ' + F; x.fillText(s[1], px, 505); });
     x.fillStyle = '#e8eefc'; x.font = '700 34px ' + F; x.fillText('Kube', 80, 576); var w = x.measureText('Kube').width; x.fillStyle = '#63a4ff'; x.fillText('Drill', 80 + w, 576);
-    x.fillStyle = '#93a8c9'; x.font = '400 24px ' + F; x.fillText('kubedrill.eknathalabs.com', 300, 576);
+    x.fillStyle = '#93a8c9'; x.font = '400 24px ' + F; x.fillText('kubebreak.eknathalabs.com', 300, 576);
     c.toBlob(function (b) { cb(b); }, 'image/png');
   };
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('#lfCard'); if (!b) return; var r = KL.runner.cur(); if (!r) return;
     KL.cardPng(r, function (blob) {
-      var name = 'kubedrill-' + r.lab.id + '.png', f; try { f = new File([blob], name, { type: 'image/png' }); } catch (x) { f = null; }
-      if (f && navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f], title: 'KubeDrill lab ' + r.lab.num }).catch(function () { /* cancelled */ }); return; }
+      var name = 'kubebreak-' + r.lab.id + '.png', f; try { f = new File([blob], name, { type: 'image/png' }); } catch (x) { f = null; }
+      if (f && navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f], title: 'KubeBreak lab ' + r.lab.num }).catch(function () { /* cancelled */ }); return; }
       var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
     });
   });
@@ -171,7 +171,7 @@
   function sourcesPanel(r) {
     var old = $('lfSrc'); if (old) old.remove(); var fb = $('lrFeedback'); if (!fb || !KL.sources) return; var l = KL.sources(baseId(r.lab)); if (!l.length) return;
     var d = document.createElement('details'); d.id = 'lfSrc'; d.className = 'lf-cmp';
-    d.innerHTML = '<summary><b>📚 Official docs for this lab (' + l.length + ')</b></summary><ul style="margin:6px 0 0;padding-left:18px">' + l.map(function (x) { return '<li><a href="' + esc(x[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(x[0]) + '</a> <span style="color:var(--text3)">' + esc(x[1].replace(/^https?:\/\//, '').split('/')[0]) + '</span></li>'; }).join('') + '</ul><div style="color:var(--text3);margin-top:6px;font-size:12px">Credit: Kubernetes documentation (CC BY 4.0) and the linked projects. KubeDrill links to these pages and does not copy their text. They are the pages the real exams let you open.</div>';
+    d.innerHTML = '<summary><b>📚 Official docs for this lab (' + l.length + ')</b></summary><ul style="margin:6px 0 0;padding-left:18px">' + l.map(function (x) { return '<li><a href="' + esc(x[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(x[0]) + '</a> <span style="color:var(--text3)">' + esc(x[1].replace(/^https?:\/\//, '').split('/')[0]) + '</span></li>'; }).join('') + '</ul><div style="color:var(--text3);margin-top:6px;font-size:12px">Credit: Kubernetes documentation (CC BY 4.0) and the linked projects. KubeBreak links to these pages and does not copy their text. They are the pages the real exams let you open.</div>';
     fb.parentNode.insertBefore(d, fb.nextSibling);
   }
   KL.predStats = stats;
