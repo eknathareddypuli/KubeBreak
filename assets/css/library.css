@@ -60,3 +60,7 @@
 .sp-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.5rem 0}
 .sp-t{font-variant-numeric:tabular-nums;font-weight:700}
 .lr-stamp{margin:.4rem 0}
+.t2-opts{display:grid;gap:.4rem;margin:.5rem 0}.t2-opts .gl-cat{text-align:left;white-space:normal}
+
+.t2-line.sel{border-color:var(--accent2);background:var(--surface2)}.t2-line.miss{border-color:var(--yellow);background:var(--surface2)}
+.t2-line.sel .t2-n::after{content:'⚑'}.t2-line.miss .t2-n::after{content:'!'}.t2-line.ok .t2-n::after{content:'✓'}.t2-line.no .t2-n::after{content:'✕'}
