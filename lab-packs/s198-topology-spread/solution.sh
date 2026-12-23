@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: Topology spread: three pods stay Pending with free nodes (s198-topology-spread)
+# KubeBreak lab pack: Topology spread: three pods stay Pending with free nodes (s198-topology-spread)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 # Spoiler: the reference solution for s198-topology-spread. Try the lab first.

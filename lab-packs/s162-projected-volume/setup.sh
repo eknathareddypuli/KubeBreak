@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: One directory from a ConfigMap, a Secret and the Downward API (s162-projected-volume)
+# KubeBreak lab pack: One directory from a ConfigMap, a Secret and the Downward API (s162-projected-volume)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 echo "▶ Setting up lab: One directory from a ConfigMap, a Secret and the Downward API"
 kubectl create namespace proj --dry-run=client -o yaml | kubectl apply -f -
-kubectl apply -f - <<'KUBEDRILL_EOF'
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Namespace
 metadata:
   name: proj
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -20,8 +20,8 @@ metadata:
 data:
   agent.conf: "interval=30"
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Secret
 metadata:
@@ -30,8 +30,8 @@ metadata:
 stringData:
   token: abc123
 
-KUBEDRILL_EOF
-kubectl apply -f - <<'KUBEDRILL_EOF'
+KUBEBREAK_EOF
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -59,7 +59,7 @@ spec:
         configMap:
           name: agent-config
 
-KUBEDRILL_EOF
+KUBEBREAK_EOF
 
 
 kubectl config set-context --current --namespace=proj >/dev/null

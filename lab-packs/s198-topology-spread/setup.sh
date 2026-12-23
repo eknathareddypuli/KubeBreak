@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# KubeDrill lab pack: Topology spread: three pods stay Pending with free nodes (s198-topology-spread)
+# KubeBreak lab pack: Topology spread: three pods stay Pending with free nodes (s198-topology-spread)
 # Generated from the same spec that powers the in-browser lab. Requires: kubectl + a local cluster (e.g. kind create cluster).
 set -uo pipefail
 echo "▶ Setting up lab: Topology spread: three pods stay Pending with free nodes"
 kubectl create namespace spread-lab --dry-run=client -o yaml | kubectl apply -f -
-kubectl apply -f - <<'KUBEDRILL_EOF'
+kubectl apply -f - <<'KUBEBREAK_EOF'
 apiVersion: v1
 kind: Namespace
 metadata:
   name: spread-lab
 
-KUBEDRILL_EOF
+KUBEBREAK_EOF
 kubectl label node worker1 topology.kubernetes.io/zone=a
 kubectl label node worker2 topology.kubernetes.io/zone=b
 kubectl apply -f - <<EOF
