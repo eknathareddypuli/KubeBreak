@@ -40,17 +40,17 @@ await noScroll('lab');
 // device / backup
 await p.goto(U+'#device');await p.waitForSelector('#dvExp');
 ok(/Install/.test(await p.textContent('.dv-card')),label+': install card shown');
-await p.evaluate(()=>{localStorage.setItem('kubedrill:testkey','hello');KL.store.markLab&&0});
+await p.evaluate(()=>{localStorage.setItem('kubebreak:testkey','hello');KL.store.markLab&&0});
 await p.evaluate(()=>{const d=KL.store.data();d.labs['s01-pending-cpu']={done:true,t:1};KL.store.importJSON(JSON.stringify(d))});
 const [dl]=await Promise.all([p.waitForEvent('download'),p.click('#dvExp')]);const f=await dl.path();const txt=require('fs').readFileSync(f,'utf8');const j=JSON.parse(txt);
-ok(j.format===2&&j.extra['kubedrill:testkey']==='hello'&&j.progress.labs['s01-pending-cpu'],label+': export is a full format-2 backup');
+ok(j.format===2&&j.extra['kubebreak:testkey']==='hello'&&j.progress.labs['s01-pending-cpu'],label+': export is a full format-2 backup');
 ok(/\(today\)/.test(await p.textContent('#dvLast')),label+': last backup date updates');
-await p.evaluate(()=>{localStorage.removeItem('kubedrill:testkey');const d=KL.store.data();delete d.labs['s01-pending-cpu'];KL.store.importJSON(JSON.stringify(d))});
+await p.evaluate(()=>{localStorage.removeItem('kubebreak:testkey');const d=KL.store.data();delete d.labs['s01-pending-cpu'];KL.store.importJSON(JSON.stringify(d))});
 await p.setInputFiles('#dvImp',{name:'bad.json',mimeType:'application/json',buffer:Buffer.from('{"hello":1}')});await p.waitForSelector('#dvPrev [role=alert]');ok(true,label+': a non-backup file is refused with a message');
 await p.setInputFiles('#dvImp',f);await p.waitForSelector('#dvApply');ok(/1 lab/.test(await p.textContent('#dvPrev')),label+': import shows a preview before changing anything');
-ok(await p.evaluate(()=>localStorage.getItem('kubedrill:testkey'))===null,label+': nothing written before confirming');
+ok(await p.evaluate(()=>localStorage.getItem('kubebreak:testkey'))===null,label+': nothing written before confirming');
 await p.click('#dvApply');await p.waitForLoadState('load');await T(1200);
-ok(await p.evaluate(()=>localStorage.getItem('kubedrill:testkey'))==='hello'&&await p.evaluate(()=>!!KL.store.data().labs['s01-pending-cpu']),label+': round trip restores the same state');
+ok(await p.evaluate(()=>localStorage.getItem('kubebreak:testkey'))==='hello'&&await p.evaluate(()=>!!KL.store.data().labs['s01-pending-cpu']),label+': round trip restores the same state');
 // legacy v1 file still imports
 await p.goto(U+'#device');await p.waitForSelector('#dvImp');const legacy=JSON.stringify({v:1,labs:{'s02-imagepull':{done:true,t:2}},quiz:{},exams:[],days:[],mods:{}});
 await p.setInputFiles('#dvImp',{name:'old.json',mimeType:'application/json',buffer:Buffer.from(legacy)});await p.waitForSelector('#dvApply');ok(/older format/.test(await p.textContent('#dvPrev')),label+': old-format backup is recognised');

@@ -4,7 +4,7 @@
 //  L3 lab has no constraint and no protective object in setup (nothing for over-fix detection to guard)
 //  L4 task has a single assertion with an exact-string eq on a free-form value the task text never states
 //  L5 more than 3 hints per task or hint 1 contains the full solution command (hint ladder broken)
-const Sim=require('../assets/js/sim.js');['sim-shell','sim-kubectl','sim-kubectl2','sim-kubectl3','sim-faults','sim-faults2','sim-extras','sim-csr','sim-explain'].forEach(f=>require('../assets/js/'+f+'.js'));
+const Sim=require('../assets/js/sim.js');['sim-shell','sim-kubectl','sim-kubectl2','sim-kubectl3','sim-faults','sim-faults2','sim-extras','sim-linux','sim-csr','sim-explain'].forEach(f=>require('../assets/js/'+f+'.js'));
 const Labs=require('../assets/js/labs-engine.js');const fs=require('fs'),path=require('path');
 for(const f of fs.readdirSync(path.join(__dirname,'../assets/js/data')).filter(x=>/^labs-sim-.*\.js$/.test(x)).sort()) require('../assets/js/data/'+f);
 const ALLOW=(()=>{try{return JSON.parse(fs.readFileSync(path.join(__dirname,'lab-lint.allow.json'),'utf8'));}catch(e){return {};}})();

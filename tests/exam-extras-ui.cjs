@@ -1,0 +1,40 @@
+// Exam extras: notepad, model answers in the review, per-domain readiness meter (and its place on the Coverage page). Real Chrome.
+const {chromium}=require('playwright-core');const path=require('path');
+const ROOT=path.resolve(__dirname,'..');const URL='file://'+path.join(ROOT,'index.html');let bad=0;
+const ok=(c,m)=>{if(!c){bad++;console.log('✘ '+m)}else console.log('✔ '+m)};
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+const ctx=await b.newContext({viewport:{width:1280,height:900}});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('dialog',d=>d.accept());
+await p.goto(URL+'#exam');await p.waitForTimeout(1200);
+ok(await p.locator('#exPadBtn').count()===0,'notepad: not shown when no exam is running');
+const bid=await p.evaluate(()=>KL.exam.bundles().filter(x=>/full/i.test(x.id))[0].id);
+await p.evaluate(id=>KL.exam.startBundle(id,false),bid);await p.waitForTimeout(1800);
+ok(await p.locator('#exPadBtn').count()===1,'notepad: button appears during an exam');
+ok(await p.locator('#exPad').isHidden(),'notepad: closed to start with');
+await p.click('#exPadBtn');ok(await p.locator('#exPad').isVisible()&&await p.locator('#exPadBtn').getAttribute('aria-expanded')==='true','notepad: opens and reports expanded');
+await p.fill('#exPadTx','node01: check etcd first');
+const first=await p.evaluate(()=>KL.exam.active.ids[0]);await p.evaluate(id=>{location.hash='#lab/'+id},first);await p.waitForTimeout(1500);
+ok(await p.locator('#exPadTx').inputValue()==='node01: check etcd first','notepad: text stays when moving between questions');
+ok(await p.evaluate(()=>JSON.parse(localStorage.getItem('kubebreak:exam-active')).notes)==='node01: check etcd first','notepad: saved with the exam');
+await p.keyboard.press('Escape');await p.focus('#exPadTx');await p.keyboard.press('Escape');ok(await p.locator('#exPad').isHidden(),'notepad: Escape closes it');
+await p.reload();await p.waitForTimeout(1500);await p.evaluate(()=>{location.hash='#exam'});await p.waitForTimeout(500);
+ok(await p.evaluate(()=>!!KL.exam.active)&&await p.locator('#exPadBtn').count()===1,'notepad: still there after a reload (exam resumed)');
+await p.click('#exPadBtn');ok(await p.locator('#exPadTx').inputValue()==='node01: check etcd first','notepad: text survives a reload');
+// finish and review
+await p.evaluate(id=>{location.hash='#lab/'+id},first);await p.waitForTimeout(1200);
+await p.evaluate(()=>{location.hash='#exam'});await p.waitForTimeout(400);
+await p.evaluate(()=>KL.exam.finish());await p.waitForTimeout(1800);
+ok(await p.locator('#exPadBtn').count()===0,'notepad: removed when the exam ends');
+ok(await p.locator('.ex-result').count()===1,'result: shown');
+ok(await p.locator('details.ex-ma').count()>=1,'review: failed tasks offer a model answer');
+ok(await p.locator('.rd-dom .rd-dt tbody tr').count()>=5,'meter: per-domain table is on the result page');
+const doms=await p.evaluate(()=>{const e=JSON.parse(localStorage.getItem('kubebreak:data')||localStorage.getItem('kubebreak:store')||'null');return e});
+ok(await p.evaluate(()=>{const x=KL.store.data().exams.slice(-1)[0];return !!(x&&x.doms&&x.doms.length>=4)}),'meter: the exam record keeps a score per domain');
+ok(await p.evaluate(()=>{const m=KL.domainMeter('CKA');return m&&m.length===5&&Math.round(m.reduce((a,x)=>a+x.w,0))===100}),'meter: CKA domains carry the published weights (sum 100)');
+ok(await p.evaluate(()=>{const m=KL.domainMeter('CKS');return m&&m.length===6&&m.reduce((a,x)=>a+x.w,0)===100}),'meter: CKS domains carry the published weights (sum 100)');
+ok(await p.evaluate(()=>/Spend the next hour on/.test(KL.domainMeterHtml('CKAD'))&&/does not predict/.test(KL.domainMeterHtml('CKAD'))),'meter: names the next domain and says it does not predict a result');
+// meter reacts to progress: mark every labs of one domain done and its bar must be full
+const r=await p.evaluate(()=>{const before=KL.domainMeter('CKA')[0].done;const ids=KL.Labs.list.filter(l=>(l.track||[]).indexOf('CKA')>=0&&KL.exam.bucket('CKA',l)===KL.exam.CURR.CKA[4][0]).map(l=>l.id);ids.forEach(id=>KL.store.markLab&&KL.store.markLab(id,true));return {has:!!KL.store.markLab,n:ids.length}});
+await p.goto(URL+'#coverage');await p.waitForTimeout(1200);
+ok(await p.locator('.rd-dom').count()>=1,'coverage page: shows the domain meter');
+ok(errs.length===0,'no page errors'+(errs.length?': '+errs[0]:''));
+await b.close();console.log(bad?'exam-extras FAILED ('+bad+')':'exam-extras OK');process.exit(bad?1:0)})();

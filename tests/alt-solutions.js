@@ -1,6 +1,6 @@
 // Alternative-solution tests: a lab checker must accept ANY correct fix (imperative, patch, apply, replace, other valid values)
 // and reject near-misses (right idea, wrong place). Each case starts from a freshly broken lab.
-const Sim = require('../assets/js/sim.js'); ['sim-shell', 'sim-kubectl', 'sim-kubectl2', 'sim-kubectl3', 'sim-faults', 'sim-faults2', 'sim-extras','sim-csr','sim-explain'].forEach(f => require('../assets/js/' + f + '.js'));
+const Sim = require('../assets/js/sim.js'); ['sim-shell', 'sim-kubectl', 'sim-kubectl2', 'sim-kubectl3', 'sim-faults', 'sim-faults2', 'sim-extras','sim-linux','sim-csr','sim-explain'].forEach(f => require('../assets/js/' + f + '.js'));
 const Labs = require('../assets/js/labs-engine.js'), fs = require('fs'), path = require('path');
 for (const f of fs.readdirSync(path.join(__dirname, '../assets/js/data')).filter(x => /^labs-sim-.*\.js$/.test(x)).sort()) require('../assets/js/data/' + f);
 const C = [];

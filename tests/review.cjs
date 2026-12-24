@@ -14,7 +14,7 @@ const txt=await pg.locator('#lrBench').innerText();ok(/commands/.test(txt)&&/ref
 const d=await pg.evaluate(()=>KL.labReview.data());const o=d['s233-noisy-namespace'];ok(o&&o.n===1&&o.stage===1&&o.due>Date.now(),'review scheduled (stage 1, due in the future)');
 ok(o&&Math.round((o.due-o.last)/86400000)===(o.clean?3:3),'first review is 3 days out');
 // make it due and look at the Trainers tab
-await pg.evaluate(()=>{const d=KL.labReview.data();d['s233-noisy-namespace'].due=Date.now()-1000;localStorage.setItem('kubedrill:labrev',JSON.stringify(d));});
+await pg.evaluate(()=>{const d=KL.labReview.data();d['s233-noisy-namespace'].due=Date.now()-1000;localStorage.setItem('kubebreak:labrev',JSON.stringify(d));});
 await pg.goto(BASE+'#trainers');await T(600);
 await pg.locator('.tr-tabs .an-tab[data-t=review]').click();await T(300);
 ok(await pg.locator('.lb-item').count()>=1,'due lab listed in Lab review');

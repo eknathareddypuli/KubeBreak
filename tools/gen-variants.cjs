@@ -9,7 +9,7 @@ const yaml = require('js-yaml');
 function load() {
   Object.keys(require.cache).forEach(k => { if (k.startsWith(root)) delete require.cache[k]; });
   global.KL = { autoVariants: {} };
-  require(path.join(root, 'assets/js/sim.js')); ['sim-shell','sim-kubectl','sim-kubectl2','sim-kubectl3','sim-faults','sim-faults2','sim-extras','sim-csr','sim-explain'].forEach(f => require(path.join(root, 'assets/js', f + '.js')));
+  require(path.join(root, 'assets/js/sim.js')); ['sim-shell','sim-kubectl','sim-kubectl2','sim-kubectl3','sim-faults','sim-faults2','sim-extras','sim-linux','sim-csr','sim-explain'].forEach(f => require(path.join(root, 'assets/js', f + '.js')));
   const Labs = require(path.join(root, 'assets/js/labs-engine.js')); global.KL.Labs = Labs;
   for (const f of fs.readdirSync(path.join(root, 'assets/js/data')).filter(x => /^labs-sim-.*\.js$/.test(x)).sort()) require(path.join(root, 'assets/js/data', f));
   require(path.join(root, 'assets/js/data/hint-ladder.js')); require(path.join(root, 'assets/js/data/lab-meta.js'));

@@ -22,7 +22,7 @@ await open('s04-no-endpoints');
 ok(await pg.locator('#lrCons').count()===1,'constraint box is shown');
 ok(await pg.locator('.lr-hint-btn').first().innerText().then(t=>/marks task assisted/.test(t)),'hint button states its cost up front');
 await pg.locator('.lr-hint-btn').first().click();await pg.waitForTimeout(200);
-ok(await pg.evaluate(()=>Object.keys(JSON.parse(localStorage.getItem('kubedrill:weak')||'{}')).length)===1,'using a hint records the weak spot');
+ok(await pg.evaluate(()=>Object.keys(JSON.parse(localStorage.getItem('kubebreak:weak')||'{}')).length)===1,'using a hint records the weak spot');
 await check();ok((await pg.locator('#lrFeedback').innerText()).includes('selector app=front-end matches 0 pods'),'failing check explains WHY (selector vs pod labels)');
 // constraint violation: relabel pods instead of fixing the service
 await run('kubectl patch svc frontend-svc -p \'{"spec":{"selector":{"app":"frontend"}}}\'');

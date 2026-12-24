@@ -29,10 +29,10 @@ ok(await p.evaluate(()=>KL.docsTrainer.every(x=>x[2].length===4&&x[3]>=0&&x[3]<4
 await p.locator('.tr-tabs .an-tab',{hasText:'Study plan'}).click();
 const d=new Date(Date.now()+42*86400000);const ds=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
 await p.fill('#plDate',ds);await p.fill('#plHours','8');await p.click('#plGo');await p.waitForTimeout(300);
-const pl=await p.evaluate(()=>{const x=JSON.parse(localStorage.getItem('kubedrill:trainers')).plan;const mins=x.days.map(d=>d.items.reduce((a,i)=>a+i.mins,0));return {n:x.days.length,mocks:x.days.filter(d=>d.items.some(i=>i.t==='mock')).length,last:x.days[x.days.length-1].items[0].t,labs:x.days.reduce((a,d)=>a+d.items.filter(i=>i.t==='lab').length,0),max:Math.max(...mins),rest:x.days.filter(d=>d.items[0].t==='rest').length}});
+const pl=await p.evaluate(()=>{const x=JSON.parse(localStorage.getItem('kubebreak:trainers')).plan;const mins=x.days.map(d=>d.items.reduce((a,i)=>a+i.mins,0));return {n:x.days.length,mocks:x.days.filter(d=>d.items.some(i=>i.t==='mock')).length,last:x.days[x.days.length-1].items[0].t,labs:x.days.reduce((a,d)=>a+d.items.filter(i=>i.t==='lab').length,0),max:Math.max(...mins),rest:x.days.filter(d=>d.items[0].t==='rest').length}});
 ok(pl.n===42,'plan covers 42 days: '+pl.n);ok(pl.mocks>=1,'plan has mock days');ok(pl.last==='rest','last day is a rest day');ok(pl.labs>=20,'plan schedules labs: '+pl.labs);ok(pl.max<=8*60/6+90,'no day is overloaded: '+pl.max+' min');ok(pl.rest>=5,'rest days present');
 ok(await p.locator('.tr-day.today').count()===1,'today is highlighted');
-await p.locator('[data-pk]').first().check();ok(await p.evaluate(()=>Object.keys(JSON.parse(localStorage.getItem('kubedrill:trainers')).planDone).length===1),'ticking an item is saved');
+await p.locator('[data-pk]').first().check();ok(await p.evaluate(()=>Object.keys(JSON.parse(localStorage.getItem('kubebreak:trainers')).planDone).length===1),'ticking an item is saved');
 await p.fill('#plDate',ds.slice(0,8)+'01');await p.fill('#plDate',new Date(Date.now()+2*86400000).toISOString().slice(0,10));await p.click('#plGo');ok((await p.locator('#plErr').innerText()).length>0,'a too-near exam date is refused');
 // reduced-data safety: reload keeps the plan
 await p.reload();await p.waitForTimeout(700);await p.locator('.tr-tabs .an-tab',{hasText:'Study plan'}).click();ok(await p.locator('.tr-week').count()>=6,'plan survives a reload');

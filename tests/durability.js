@@ -1,5 +1,5 @@
 // Proves the durability and collateral checks can FAIL (positive case is covered by labs.test.js for all labs).
-const Sim=require('../assets/js/sim.js');['sim-shell','sim-kubectl','sim-kubectl2','sim-kubectl3','sim-faults','sim-faults2','sim-extras','sim-csr','sim-explain'].forEach(f=>require('../assets/js/'+f+'.js'));
+const Sim=require('../assets/js/sim.js');['sim-shell','sim-kubectl','sim-kubectl2','sim-kubectl3','sim-faults','sim-faults2','sim-extras','sim-linux','sim-csr','sim-explain'].forEach(f=>require('../assets/js/'+f+'.js'));
 const Labs=require('../assets/js/labs-engine.js');
 let bad=0; const ok=(c,m)=>{ if(!c){bad++;console.log('✘',m);} else console.log('✔',m); };
 const mk=id=>({id,num:0,title:id,diff:1,track:['cka'],domain:'x',time:5,ns:'dl',story:'',caution:'',setup:[],
@@ -21,7 +21,7 @@ console.log(bad?bad+' failed':'durability tests OK'); if(bad)process.exit(1);
 // capstone partial credit + red herring over-fix
 {
   const path = require('path'), fs = require('fs');
-  const Sim = require('../assets/js/sim.js'); ['sim-shell','sim-kubectl','sim-kubectl2','sim-kubectl3','sim-faults','sim-faults2','sim-extras','sim-csr','sim-explain'].forEach(f => require('../assets/js/' + f + '.js'));
+  const Sim = require('../assets/js/sim.js'); ['sim-shell','sim-kubectl','sim-kubectl2','sim-kubectl3','sim-faults','sim-faults2','sim-extras','sim-linux','sim-csr','sim-explain'].forEach(f => require('../assets/js/' + f + '.js'));
   const Labs = require('../assets/js/labs-engine.js');
   for (const f of fs.readdirSync(path.join(__dirname, '../assets/js/data')).filter(x => /^labs-sim-.*\.js$/.test(x)).sort()) require('../assets/js/data/' + f);
   const assert = require('assert');

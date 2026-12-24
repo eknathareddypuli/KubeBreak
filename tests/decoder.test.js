@@ -2,7 +2,7 @@
 // every practice lab must exist, and real simulator output for faulty labs must be decoded.
 const path = require('path'), fs = require('fs');
 global.KL = {}; const D = require('../assets/js/data/decoder-data.js');
-const Sim = require('../assets/js/sim.js'); ['sim-shell','sim-kubectl','sim-kubectl2','sim-kubectl3','sim-faults','sim-faults2','sim-extras','sim-csr','sim-explain'].forEach(f => require('../assets/js/' + f + '.js'));
+const Sim = require('../assets/js/sim.js'); ['sim-shell','sim-kubectl','sim-kubectl2','sim-kubectl3','sim-faults','sim-faults2','sim-extras','sim-linux','sim-csr','sim-explain'].forEach(f => require('../assets/js/' + f + '.js'));
 const Labs = require('../assets/js/labs-engine.js'); global.KL.Labs = Labs;
 for (const f of fs.readdirSync(path.join(__dirname, '../assets/js/data')).filter(x => /^labs-sim-.*\.js$/.test(x)).sort()) require('../assets/js/data/' + f);
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('✘', m); } };

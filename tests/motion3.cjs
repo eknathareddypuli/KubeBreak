@@ -16,7 +16,7 @@ ok((await p.evaluate(()=>document.documentElement.scrollWidth))<=w+1,label+': no
 await p.click('.ms-x');await T(500);ok(await p.locator('.ms-card').count()===0,label+': dismissible');
 await p.evaluate(()=>window.dispatchEvent(new CustomEvent('kl:labdone',{detail:{}})));await T(1300);
 ok(await p.locator('.ms-card').count()===0,label+': 10-lab moment is shown only once');
-ok(await p.evaluate(()=>JSON.parse(localStorage.getItem('kubedrill:milestones')).join())==='10',label+': remembered');
+ok(await p.evaluate(()=>JSON.parse(localStorage.getItem('kubebreak:milestones')).join())==='10',label+': remembered');
 // replay first miss
 const r=await p.evaluate(()=>{const run={trail:[{line:'kubectl get pods',code:0,t:1},{line:'kubectl apply -f nope.yaml',code:1,t:2},{line:'kubectl get pods',code:0,t:3}],lab:{solution:['kubectl get pods','kubectl set image deploy/a a=nginx']}};const d=document.createElement('div');d.id='lrFeedback';d.innerHTML=KL.replay.html(run);document.body.appendChild(d);KL.motion3.replayHit();KL.motion3.replayHit();const hit=d.querySelectorAll('.rp-hit');return {n:hit.length,txt:hit[0]&&hit[0].textContent,tags:d.querySelectorAll('.rp-first').length}});
 ok(r.n===1&&/nope\.yaml/.test(r.txt)&&r.tags===1,label+': replay marks the first failed command once ('+JSON.stringify(r)+')');

@@ -16,11 +16,11 @@ await pg.locator('#cdRange').fill(String(n));await T(200);ok(await pg.locator('#
 // unit: an untouched lab has no diff
 const none=await pg.evaluate(i=>{const l=KL.Labs.byId[i];const r=KL.cmdDiff.diff(KL.cmdDiff.before(l),KL.cmdDiff.before(l));return r.changes.length},id);ok(none===0,'same cluster yields no changes');
 // backup / restore
-await pg.evaluate(()=>{localStorage.setItem('kubedrill:fade','{"x":2}');});
-const bk=await pg.evaluate(()=>KL.progressIO.exportAll());const j=JSON.parse(bk);ok(j.format===2&&j.extra['kubedrill:labrev']&&j.extra['kubedrill:fade'],'backup includes review schedule and extra keys');
-await pg.evaluate(()=>{localStorage.removeItem('kubedrill:labrev');localStorage.removeItem('kubedrill:fade')});
+await pg.evaluate(()=>{localStorage.setItem('kubebreak:fade','{"x":2}');});
+const bk=await pg.evaluate(()=>KL.progressIO.exportAll());const j=JSON.parse(bk);ok(j.format===2&&j.extra['kubebreak:labrev']&&j.extra['kubebreak:fade'],'backup includes review schedule and extra keys');
+await pg.evaluate(()=>{localStorage.removeItem('kubebreak:labrev');localStorage.removeItem('kubebreak:fade')});
 await pg.evaluate(t=>KL.progressIO.apply(KL.progressIO.parse(t)),bk);
-ok(await pg.evaluate(()=>!!localStorage.getItem('kubedrill:labrev')&&localStorage.getItem('kubedrill:fade')==='{"x":2}'),'restore brings back review and extra keys');
+ok(await pg.evaluate(()=>!!localStorage.getItem('kubebreak:labrev')&&localStorage.getItem('kubebreak:fade')==='{"x":2}'),'restore brings back review and extra keys');
 ok(await pg.evaluate(()=>KL.progressIO.parse(JSON.stringify({v:1,labs:{}})).kind==='legacy'),'old backups still import');
 let thrown=false;try{await pg.evaluate(()=>KL.progressIO.parse('{"hello":1}'))}catch(e){thrown=true}ok(thrown,'non-backup file is rejected');
 await pg.goto(BASE+'#settings');await T(600);ok(await pg.locator('#setBackup').count()===1&&await pg.locator('#setRestore').count()===1,'settings has backup and restore');

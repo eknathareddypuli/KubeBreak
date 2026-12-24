@@ -8,7 +8,7 @@ await pg.goto(BASE+'#exam');await pg.waitForSelector('.ex-b');
 const ids=await pg.$$eval('.ex-b',e=>e.map(x=>x.dataset.b));
 for(const id of ['cka-full-1','cka-full-2','cka-full-3','ckad-full-1','ckad-full-2','ckad-full-3','cks-full-1','cks-full-2','cka-full-hard','ckad-full-hard','cks-full-hard'])ok(ids.includes(id),'bundle offered: '+id);
 async function tasks(id){await pg.goto(BASE+'#exam');await pg.waitForSelector('.ex-b');await pg.click('.ex-b[data-b="'+id+'"]');await pg.waitForSelector('#exFinish');
-  const hs=await pg.$$eval('.ex-list a',e=>e.map(x=>x.getAttribute('href')));const a=await pg.evaluate(()=>KL.exam.active&&KL.exam.active.ids);await pg.evaluate(()=>{KL.exam.active=null;try{localStorage.removeItem('kubedrill:exam-active')}catch(e){}});return a||hs}
+  const hs=await pg.$$eval('.ex-list a',e=>e.map(x=>x.getAttribute('href')));const a=await pg.evaluate(()=>KL.exam.active&&KL.exam.active.ids);await pg.evaluate(()=>{KL.exam.active=null;try{localStorage.removeItem('kubebreak:exam-active')}catch(e){}});return a||hs}
 for(const t of ['cka','ckad','cks']){const n=t==='cks'?2:3;const sets=[];for(let k=1;k<=n;k++)sets.push(await tasks(t+'-full-'+k));
   ok(sets.every(s=>s.length===16),t.toUpperCase()+' fixed mocks have 16 tasks');
   const base=s=>s.map(x=>x.split('~')[0]);const flat=[].concat(...sets.map(base));ok(new Set(flat).size===flat.length,t.toUpperCase()+' fixed mocks share no task');

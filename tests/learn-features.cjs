@@ -20,7 +20,7 @@ ok(await pg.locator('#lfCmp').count()===1,'compare-solutions panel appears after
 ok((await pg.locator('#lfCmp').innerText()).includes('set image'),'it lists your commands and the reference');
 
 const [dl]=await Promise.all([pg.waitForEvent('download',{timeout:5000}).catch(()=>null),pg.click('#lfCard')]);
-ok(!!dl&&dl.suggestedFilename()==='kubedrill-s140-worked-imagepull.png','completion card downloads as a PNG');
+ok(!!dl&&dl.suggestedFilename()==='kubebreak-s140-worked-imagepull.png','completion card downloads as a PNG');
 if(dl){const fp=await dl.path();const buf=require('fs').readFileSync(fp);ok(buf.slice(1,4).toString()==='PNG'&&buf.length>8000,'the PNG is a real image ('+buf.length+' bytes)');}
 
 // why did my check fail
@@ -74,7 +74,7 @@ ok(!rt2.includes('Looking good')||rt2.includes('practise more')||rt2.includes('P
 ok(rt2.includes('You have practised')||rt2.includes('Looking good'),'low skill coverage is called out or the level is shown');
 
 // YAML repair lab
-await pg.evaluate(()=>localStorage.setItem('kubedrill:predon','0'));await open('s144-yaml-indent');
+await pg.evaluate(()=>localStorage.setItem('kubebreak:predon','0'));await open('s144-yaml-indent');
 await run('kubectl apply -f /home/student/webpod.yaml');
 ok((await pg.locator('#lrOut').innerText()).includes('unknown field "image"'),'the broken manifest fails like real kubectl');
 

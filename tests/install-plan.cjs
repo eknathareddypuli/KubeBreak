@@ -7,14 +7,14 @@ const ctx=await b.newContext({viewport:{width:w,height:800}});const p=await ctx.
 await p.goto(U);await T(600);
 const fire=()=>p.evaluate(()=>{const e=new Event('beforeinstallprompt');e.prompt=()=>{window.__prompted=1};e.userChoice=Promise.resolve({outcome:'dismissed'});window.dispatchEvent(e)});
 await fire();await T(2000);ok(await p.locator('#instNudge').count()===0,label+': no install nudge on day 1');
-await p.evaluate(()=>localStorage.setItem('kubedrill:visits',JSON.stringify(['2026-01-01','2026-01-02'])));await p.reload();await T(600);
+await p.evaluate(()=>localStorage.setItem('kubebreak:visits',JSON.stringify(['2026-01-01','2026-01-02'])));await p.reload();await T(600);
 ok(await p.evaluate(()=>KL.pwa.visits())===3,label+': third day counted');await fire();await T(2000);
 ok(await p.locator('#instNudge').count()===1,label+': nudge appears on the 3rd day');
 ok((await p.evaluate(()=>document.documentElement.scrollWidth))<=w+1,label+': nudge causes no horizontal scroll');
 const box=await p.locator('#instGo').boundingBox();ok(box&&box.height>=44,label+': buttons are ≥44px tall');
 await p.click('#instLater');ok(await p.locator('#instNudge').count()===0,label+': "Not now" closes it');
 await p.reload();await T(600);await fire();await T(2000);ok(await p.locator('#instNudge').count()===0,label+': and it stays hidden after a reload');
-await p.evaluate(()=>localStorage.setItem('kubedrill:install-later','0'));await p.reload();await T(600);await fire();await T(2000);
+await p.evaluate(()=>localStorage.setItem('kubebreak:install-later','0'));await p.reload();await T(600);await fire();await T(2000);
 await p.click('#instGo');await T(200);ok(await p.evaluate(()=>window.__prompted===1),label+': Install opens the browser prompt');
 ok(await p.locator('#offBadge').count()===1,label+': offline status badge present');
 // study plan: refuses a date inside 5 days, accepts a date 40 days out

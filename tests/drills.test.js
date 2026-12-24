@@ -1,6 +1,6 @@
 // Every drill must fail before its model command and pass after it; every doc race must be answerable with kubectl explain in the simulator.
 global.KL = {}; const D = require('../assets/js/data/drills-data.js');
-const Sim = require('../assets/js/sim.js'); ['sim-shell','sim-kubectl','sim-kubectl2','sim-kubectl3','sim-faults','sim-faults2','sim-extras','sim-csr','sim-explain'].forEach(f => require('../assets/js/' + f + '.js'));
+const Sim = require('../assets/js/sim.js'); ['sim-shell','sim-kubectl','sim-kubectl2','sim-kubectl3','sim-faults','sim-faults2','sim-extras','sim-linux','sim-csr','sim-explain'].forEach(f => require('../assets/js/' + f + '.js'));
 const Labs = require('../assets/js/labs-engine.js');
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('✘', m); } };
 function mk(d) { const s = new Sim(); Labs.setup(s, { id: 'drill:' + d.id, ns: D.NS, setupCmds: (d.setup || []).map(c => c + ' -n ' + D.NS), }); (d.setupCmds || []).forEach(c => { const r = s.exec(c); ok(!r.code, d.id + ' setupCmd failed: ' + r.stderr); }); s.exec('export do="--dry-run=client -o yaml" now="--force --grace-period 0"'); s.settle(15); s.ctxNs = D.NS; return s; }

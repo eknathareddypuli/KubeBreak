@@ -1,5 +1,5 @@
 // Shell utilities in the simulator: sort, uniq, awk, sed, cut, xargs, for loops, here-strings, tee, seq, wc. Expected values are what GNU coreutils/awk/sed print.
-const Sim=require('../assets/js/sim.js');['sim-shell','sim-kubectl','sim-kubectl2','sim-kubectl3','sim-faults','sim-faults2','sim-extras','sim-csr','sim-explain'].forEach(f=>require('../assets/js/'+f+'.js'));
+const Sim=require('../assets/js/sim.js');['sim-shell','sim-kubectl','sim-kubectl2','sim-kubectl3','sim-faults','sim-faults2','sim-extras','sim-linux','sim-csr','sim-explain'].forEach(f=>require('../assets/js/'+f+'.js'));
 let bad=0;const s=new Sim();s.exec('printf "b 2\\na 10\\nb 3\\nc 1\\n" > /tmp/f.txt');
 const t=(cmd,want)=>{const r=s.exec(cmd);const got=(r.stdout+r.stderr);const ok=got===want;if(!ok)bad++;console.log((ok?'✔ ':'✘ ')+cmd+(ok?'':'\n   want '+JSON.stringify(want)+'\n   got  '+JSON.stringify(got)))};
 t('sort /tmp/f.txt','a 10\nb 2\nb 3\nc 1\n');

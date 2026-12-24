@@ -1,6 +1,6 @@
 // Real-cluster notes: every lab gets 2-6 notes, every rule is used by some lab, texts are present, and no note claims the simulator is identical.
 const path=require('path'),fs=require('fs');global.window=global;
-const Sim=require('../assets/js/sim.js');['sim-shell','sim-kubectl','sim-kubectl2','sim-kubectl3','sim-faults','sim-faults2','sim-extras','sim-csr','sim-explain'].forEach(f=>{try{require('../assets/js/'+f+'.js')}catch(e){}});
+const Sim=require('../assets/js/sim.js');['sim-shell','sim-kubectl','sim-kubectl2','sim-kubectl3','sim-faults','sim-faults2','sim-extras','sim-linux','sim-csr','sim-explain'].forEach(f=>{try{require('../assets/js/'+f+'.js')}catch(e){}});
 const Labs=require('../assets/js/labs-engine.js');global.KL=global.KL||{};KL.Labs=Labs;
 for(const f of fs.readdirSync(path.join(__dirname,'../assets/js/data')).filter(x=>/^labs-sim-.*\.js$/.test(x)).sort())require('../assets/js/data/'+f);
 require('../assets/js/real-diff.js');

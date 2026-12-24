@@ -1,6 +1,6 @@
 // Mutation testing of the checkers: delete ONE mutating command from a lab's reference solution; the checker must then FAIL.
 // A surviving mutant means the command is redundant, or (more likely) the checker cannot see what that command fixed.
-const Sim=require('../assets/js/sim.js');['sim-shell','sim-kubectl','sim-kubectl2','sim-kubectl3','sim-faults','sim-faults2','sim-extras','sim-csr','sim-explain'].forEach(f=>require('../assets/js/'+f+'.js'));
+const Sim=require('../assets/js/sim.js');['sim-shell','sim-kubectl','sim-kubectl2','sim-kubectl3','sim-faults','sim-faults2','sim-extras','sim-linux','sim-csr','sim-explain'].forEach(f=>require('../assets/js/'+f+'.js'));
 const Labs=require('../assets/js/labs-engine.js');const fs=require('fs'),path=require('path');
 for(const f of fs.readdirSync(path.join(__dirname,'../assets/js/data')).filter(x=>/^labs-sim-.*\.js$/.test(x)).sort()) require('../assets/js/data/'+f);
 const ALLOW=(()=>{try{return JSON.parse(fs.readFileSync(path.join(__dirname,'mutation.allow.json'),'utf8'));}catch(e){return {};}})();

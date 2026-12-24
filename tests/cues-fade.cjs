@@ -23,7 +23,7 @@ ok(st.s==='bad'&&/still failing/.test(st.t),'check button shows a failed state w
 await T(2000);ok(await pg.evaluate(()=>document.getElementById('lrCheck').dataset.st==='')&&!/still failing/.test(await pg.locator('#lrCheck').innerText()),'check button returns to normal');
 // celebrate toggle
 await pg.goto('about:blank');await pg.goto(BASE+'#settings');await T(700);ok(await pg.locator('#setCele').count()===1,'celebration switch is in Settings');
-await pg.uncheck('#setCele');ok(await pg.evaluate(()=>localStorage.getItem('kubedrill:celebrate')==='off'),'celebration can be switched off and is remembered');
+await pg.uncheck('#setCele');ok(await pg.evaluate(()=>localStorage.getItem('kubebreak:celebrate')==='off'),'celebration can be switched off and is remembered');
 await pg.check('#setCele');
 // flowchart link: a lab that is a leaf of a flow
 await pg.goto(BASE+'#lab/s229-pending-three-causes');await pg.waitForSelector('#lrIn');await T(1500);

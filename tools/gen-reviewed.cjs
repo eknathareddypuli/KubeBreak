@@ -4,7 +4,7 @@
 // This is not a human review and is shown as such. Run: node tools/gen-reviewed.cjs   (--check only verifies the file is current)
 const path = require('path'), fs = require('fs'), root = path.join(__dirname, '..');
 const Sim = require(path.join(root, 'assets/js/sim.js'));
-['sim-shell', 'sim-kubectl', 'sim-kubectl2', 'sim-kubectl3', 'sim-faults', 'sim-faults2', 'sim-extras', 'sim-csr', 'sim-explain'].forEach(f => require(path.join(root, 'assets/js', f + '.js')));
+['sim-shell', 'sim-kubectl', 'sim-kubectl2', 'sim-kubectl3', 'sim-faults', 'sim-faults2', 'sim-extras','sim-linux', 'sim-csr', 'sim-explain'].forEach(f => require(path.join(root, 'assets/js', f + '.js')));
 const Labs = require(path.join(root, 'assets/js/labs-engine.js'));
 global.KL = global.KL || {};
 for (const f of fs.readdirSync(path.join(root, 'assets/js/data')).filter(x => /^labs-sim-.*\.js$/.test(x)).sort()) require(path.join(root, 'assets/js/data', f));

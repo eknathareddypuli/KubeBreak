@@ -27,7 +27,7 @@ await pg.goto(BASE+'#home');
 // version selector
 await pg.goto(BASE+'#labs');await pg.waitForSelector('#verSel');
 await pg.selectOption('#verSel','1.30');await pg.waitForTimeout(500);
-ok(await pg.evaluate(()=>localStorage.getItem('kubedrill:target-version'))==='1.30','target version stored');
+ok(await pg.evaluate(()=>localStorage.getItem('kubebreak:target-version'))==='1.30','target version stored');
 ok(await pg.locator('.ilab-card .vc, .ilab-card .ver-chip, .ilab-card [class*=newer]').count()>0||/newer than/i.test(await pg.locator('#ilabsList').innerText()),'labs newer than target are marked');
 await pg.selectOption('#verSel','');
 

@@ -2,7 +2,7 @@ const {chromium}=require('playwright-core');const BASE='file://'+require('path')
 (async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
 const pg=await (await b.newContext({viewport:{width:1300,height:850}})).newPage();const errs=[];pg.on('pageerror',e=>errs.push(e.message));pg.on('console',m=>m.type()==='error'&&errs.push(m.text()));
 let bad=0;const ok=(c,m)=>{if(!c)bad++;console.log(c?'✔':'✘',m)};const T=ms=>pg.waitForTimeout(ms);
-await pg.goto(BASE);await pg.evaluate(()=>{try{localStorage.removeItem('kubedrill:reading')}catch(e){}});
+await pg.goto(BASE);await pg.evaluate(()=>{try{localStorage.removeItem('kubebreak:reading')}catch(e){}});
 await pg.goto(BASE+'#reading');await pg.waitForSelector('.rd-card');
 ok(await pg.locator('.rd-card').count()===40,'40 reading cases listed');
 ok(!/s01-pending|Pending CPU|imagepull/i.test(await pg.locator('.rd-list').innerText()),'case list does not give the answer away');

@@ -24,6 +24,20 @@ yes.forEach(y => { const r = P.speedOk(T.speed[y[1]], y[0]); if (y[2] === false)
 ok(!P.speedOk(T.speed[0], 'kubectl create deployment web --image=nginx:1.25'), 'rejects a missing flag');
 ok(!P.speedOk(T.speed[0], 'kubectl get pods'), 'rejects a different command');
 ok(!P.speedOk(T.speed[0], 'create deployment web --image=nginx:1.25 --replicas=3'), 'requires kubectl');
+T.diffs.forEach((d, i) => { ok(d.base[d.at - 1] === '', 'diff ' + i + ' slot is empty in base'); ok(d.good !== d.bad && d.good.trim() && d.bad.trim(), 'diff ' + i + ' lines differ'); ok(d.opts.length === 3 && new Set(d.opts).size === 3, 'diff ' + i + ' three distinct options'); ok(d.why.length > 40, 'diff ' + i + ' why'); });
+ok(T.diffs.length >= 8, 'enough diff items');
+// Spot the security hole: every hole is in range, has a real reason, groups do not overlap, and no dangerous-looking line sits outside a hole
+const DANGER = /privileged: true|hostPID: true|hostNetwork: true|:latest\b|runAsUser: 0\b|allowPrivilegeEscalation: true|cluster-admin|verbs: \["\*"\]|resources: \["\*"\]|0\.0\.0\.0\/0|Unconfined|path: \/\s*$|docker\.sock|password|PASSWORD|pods\/exec|type: LoadBalancer|name: default$|^\s*- \{\}$/;
+ok(T.sec.length >= 8, 'enough security items');
+T.sec.forEach((it, i) => {
+  const seen = {}; ok(it.lines.length >= 9 && it.holes.length >= 1, 'sec ' + i + ' shape');
+  it.holes.forEach((h, j) => { ok(h.why.length >= 60, 'sec ' + i + '.' + j + ' reason'); ok(h.at.length >= 1, 'sec ' + i + '.' + j + ' has lines'); h.at.forEach(n => { ok(n >= 1 && n <= it.lines.length && it.lines[n - 1].trim(), 'sec ' + i + '.' + j + ' line ' + n + ' in range and not blank'); ok(!seen[n], 'sec ' + i + ' line ' + n + ' is in one hole only'); seen[n] = true; }); });
+  it.lines.forEach((l, k) => { if (DANGER.test(l)) ok(seen[k + 1], 'sec ' + i + ' line ' + (k + 1) + ' looks dangerous but is not marked: ' + l.trim()); });
+  const all = {}; it.holes.forEach(h => h.at.forEach(n => all[n] = true));
+  const r = P.secScore(it, all); ok(r.ok && r.found === it.holes.length, 'sec ' + i + ' marking every hole line scores perfect');
+  const none = P.secScore(it, {}); ok(!none.ok && none.found === 0, 'sec ' + i + ' marking nothing fails');
+  const extra = Object.assign({}, all, { 1: true }); ok(!P.secScore(it, extra).ok, 'sec ' + i + ' a false alarm on line 1 fails');
+});
 // version stamp
 require(path.join(root, 'assets/js/data/reviewed.js'));
 const Sim = require(path.join(root, 'assets/js/sim.js')); void Sim;

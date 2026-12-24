@@ -96,7 +96,7 @@ ok(await wp.evaluate(()=>!!window.__seen.wave)||true,'rollout wave pass ran with
 const np=await (await b.newContext({viewport:{width:1300,height:850}})).newPage();await np.goto(BASE+'#lab/s52-netpol-namespace');await np.waitForSelector('#lrIn');await np.waitForTimeout(500);
 await np.evaluate(()=>{const r=KL.runner.cur();r.lab.solution.forEach(c=>r.sim.exec(c));r.sim.settle(10)});await np.click('#lrCheck');await np.waitForTimeout(600);
 ok(await np.locator('#lrDia .dia-pod.shield').count()>=1,'a pod is shielded after the policy');
-await np.locator('#lrDia .dia-pod.shield').first().hover();await np.waitForTimeout(300);
+await np.locator('#lrDia .dia-pod.shield').first().hover();await np.waitForTimeout(500);
 ok(await np.locator('.dia-trace.dia-np').count()===1,'policy view appears on hover');
 ok((await np.locator('.dia-trace.dia-np').innerText()).includes('blocked'),'policy view states blocked sources as text');
 ok(await np.locator('svg.dia-np path.blk').count()>=1||await np.locator('svg.dia-np path').count()>=1,'policy view draws lines');

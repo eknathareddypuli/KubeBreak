@@ -690,6 +690,13 @@ html[data-motion=off] *,html[data-motion=off] *::before,html[data-motion=off] *:
 .inst-nudge{position:fixed;left:12px;right:12px;bottom:12px;z-index:8000;display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:560px;margin:0 auto;padding:10px 12px;border-radius:12px;background:var(--card,#111827);color:var(--text,#e5e7eb);border:1px solid var(--border);box-shadow:0 8px 24px rgba(0,0,0,.35);font-size:.9rem}
 .inst-nudge span{flex:1 1 220px}.inst-nudge button{min-height:44px}
 @media (prefers-reduced-motion:no-preference){:root:not([data-motion=off]) .inst-nudge{animation:inst-in .3s ease-out}}@keyframes inst-in{from{opacity:0;transform:translateY(12px)}}
+.rd-dt{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}.rd-dt th,.rd-dt td{padding:7px 8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}.rd-dt thead th{font-weight:600;color:var(--text2)}
+.rd-dt tbody th{font-weight:500}.rd-w{font:12px var(--mono);color:var(--text2)}.rd-next{background:rgba(37,99,235,.08)}.rd-mini{display:inline-block;width:70px;height:8px;border-radius:4px;background:var(--border);vertical-align:middle;overflow:hidden}.rd-mini i{display:block;height:100%;background:#2563eb}
+@media(max-width:600px){.rd-dt{font-size:12px}.rd-mini{width:44px}}
+.ex-padbtn{position:fixed;left:12px;bottom:12px;z-index:60;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--border2);background:var(--surface);color:var(--text);font:600 13px var(--sans,inherit);cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.ex-pad{position:fixed;left:12px;bottom:64px;z-index:61;width:min(360px,calc(100vw - 24px));padding:12px;border-radius:12px;border:1px solid var(--border2);background:var(--surface);color:var(--text);box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.ex-pad[hidden]{display:none}.ex-pad label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}.ex-pad textarea{width:100%;box-sizing:border-box;font:13px/1.45 var(--mono);background:var(--bg2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px;resize:vertical}.ex-pad p{margin:6px 0 0;font-size:12px;color:var(--text2)}
+.ex-ma{margin-top:6px}.ex-ma pre{white-space:pre-wrap;font:12px var(--mono);background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:8px;margin:6px 0 0}
 </style>
 <style>/* ── Unified UI layer: tokens, hero, palette, lab states, mobile tabs, progress extras ── */
 :root:not([data-theme=light]){--bg:#0b1220;--surface:#0f1a30;--border:#1f2a44;--accent2:#38bdf8;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444}
@@ -1235,6 +1242,9 @@ table.wg-t tr.hl td,table.wg-t td.hl{background:rgba(56,189,248,.12)}
 .rd-panes>*,.rd-list>*,.dr-card{min-width:0}.rd-pane pre,.rd-ev,.rd-out{box-sizing:border-box}
 #readRoot code{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
 [data-theme=light] .fid-script,[data-theme=light] .fid-tier.fid-script b,[data-theme=light] .fid-tier.fid-script span{color:#92400e}
+.ch-res{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px}.ch-pick{width:100%;text-align:left;display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:8px;border:1px solid var(--border2);background:var(--bg2);color:var(--text);cursor:pointer;min-height:44px}
+.ch-pick span{font:12px var(--mono);color:var(--text2)}.ch-pick:hover,.ch-pick:focus-visible{border-color:#2563eb}
+.ch-ed{font:13px/1.5 var(--mono);white-space:pre;overflow:auto;resize:vertical;tab-size:2}.ch-vim{margin-top:8px}.ch-vim summary{cursor:pointer;font-size:13px}
 </style>
 <style>/* ── Landing page: split hero, path cards, light/dark rhythm, stats, closing CTA ── */
 .hero.hero2{min-height:0;display:block;text-align:left;padding:112px 24px 72px;overflow:hidden}
@@ -1831,6 +1841,58 @@ html[data-motion=off] .gl-card{transition:none}
 @keyframes l2-shim{0%,100%{opacity:.55}50%{opacity:1}}
 .dia-trace.dia-np{position:absolute;top:0;left:0;right:0;z-index:6;margin:0;pointer-events:none;backdrop-filter:blur(2px);background:rgba(14,116,144,.9);color:#fff}.dia-trace.dia-np .bad{color:#fecaca}
 [data-pack=paper] .rd2-r{color:#92400e}
+@media (max-width:760px){.l2-kubo:not(.talk){display:none}}
+</style>
+<style>/* The cast: Fixbot, Kuro, Shelly. All motion is behind the motion guards; the lab moments are never created when motion is off. */
+.cs-moment{position:fixed;z-index:850;width:240px;pointer-events:none;border-radius:10px;box-shadow:0 6px 22px rgba(0,0,0,.28);overflow:hidden}
+.cs-moment svg{display:block}
+.cs-cap{position:absolute;left:8px;bottom:6px;padding:2px 9px;border-radius:999px;background:rgba(16,26,43,.88);color:#eaf0fb;font:600 12px/1.5 system-ui,sans-serif;border:1px solid #3b4a6b}
+.cs-empty{display:flex;align-items:center;gap:14px;padding:14px 16px;margin:12px 0;border:1px dashed var(--border);border-radius:12px;color:var(--text2)}
+.cs-empty b{color:var(--text)}
+.cs-empty svg{flex:none;width:64px;height:64px}
+.cs-note{font-size:12px;color:var(--text2);margin:6px 0 0}
+.cs-home{position:relative;height:84px;margin:6px 0 0;overflow:hidden}
+.cs-ground{position:absolute;left:0;right:0;bottom:8px;height:2px;border-radius:2px;background:var(--border)}
+.cs-roam{position:absolute;left:0;bottom:6px;width:100%}
+.cs-shelly{width:78px;height:78px;display:block}
+@media (max-width:760px){.cs-home{height:70px}.cs-shelly{width:62px;height:62px}}
+@media (prefers-reduced-motion:no-preference){
+ html:not([data-motion=off]) .cs-roam .cs-shelly{animation:cs-roam 26s linear infinite;transform-origin:50% 100%}
+ html:not([data-motion=off]) .cs-walk{animation:cs-walk 1s ease-in-out infinite}
+ html:not([data-motion=off]) .cs-stalk{transform-box:fill-box;transform-origin:center bottom;animation:cs-st 2.5s ease-in-out infinite}
+ html:not([data-motion=off]) .cs-d{animation-delay:.4s}
+ html:not([data-motion=off]) .cs-claw{transform-box:fill-box;transform-origin:left center;animation:cs-cl 1.8s ease-in-out infinite}
+ html:not([data-motion=off]) .cs-moment{animation:cs-fade 3.6s ease-out forwards}
+ html:not([data-motion=off]) .cs-tail{transform-origin:36px 94px;animation:cs-tail 2s ease-in-out infinite}
+ html:not([data-motion=off]) .cs-paw{transform-origin:54px 55px;animation:cs-paw 3.6s ease-in-out forwards}
+ html:not([data-motion=off]) .cs-pod{animation:cs-pod 3.6s ease-in forwards}
+ html:not([data-motion=off]) .cs-crack{opacity:0;animation:cs-crk 3.6s forwards}
+ html:not([data-motion=off]) .cs-bot{animation:cs-bot 3.6s ease-in-out forwards}
+ html:not([data-motion=off]) .cs-hov{animation:cs-hov 1.6s ease-in-out infinite}
+ html:not([data-motion=off]) .cs-seam{stroke-dasharray:50;stroke-dashoffset:50;animation:cs-seam 3.6s forwards}
+ html:not([data-motion=off]) .cs-bad{animation:cs-bad 3.6s forwards}
+ html:not([data-motion=off]) .cs-spk{opacity:0;animation:cs-spk 3.6s steps(1) forwards}
+ html:not([data-motion=off]) .cs-s2{animation-delay:.08s}html:not([data-motion=off]) .cs-s3{animation-delay:.16s}
+}
+@keyframes cs-roam{0%{transform:translateX(0) scaleX(1)}46%{transform:translateX(min(360px,56vw)) scaleX(1)}50%{transform:translateX(min(360px,56vw)) scaleX(-1)}96%{transform:translateX(0) scaleX(-1)}100%{transform:translateX(0) scaleX(1)}}
+@keyframes cs-walk{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+@keyframes cs-st{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes cs-cl{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(14deg)}}
+@keyframes cs-fade{0%{opacity:0;transform:translateY(-6px)}8%{opacity:1;transform:none}90%{opacity:1}100%{opacity:0}}
+@keyframes cs-tail{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(14deg)}}
+@keyframes cs-paw{0%,18%{transform:rotate(-4deg)}28%{transform:rotate(9deg)}42%,100%{transform:rotate(-4deg)}}
+@keyframes cs-pod{0%,26%{transform:translate(0,0) rotate(0)}34%{transform:translate(8px,0) rotate(4deg)}58%,100%{transform:translate(46px,32px) rotate(80deg)}}
+@keyframes cs-crk{0%,58%{opacity:0}62%,100%{opacity:1}}
+@keyframes cs-bot{0%{transform:translateX(130px)}26%,84%{transform:translateX(0)}100%{transform:translateX(130px)}}
+@keyframes cs-hov{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes cs-seam{0%,28%{stroke-dashoffset:50}66%,100%{stroke-dashoffset:0}}
+@keyframes cs-bad{0%,60%{opacity:1}72%,100%{opacity:0}}
+@keyframes cs-spk{0%,30%{opacity:0}34%{opacity:1}40%{opacity:.2}46%{opacity:1}52%{opacity:.2}58%{opacity:1}64%{opacity:.2}68%,100%{opacity:0}}
+.hero-terminal{position:relative}
+.cs-home.cs-in{position:absolute;left:0;right:0;bottom:0;height:46px;margin:0;pointer-events:none}
+.cs-home.cs-in .cs-ground{background:rgba(255,255,255,.14);bottom:4px}
+.cs-home.cs-in .cs-shelly{width:44px;height:44px}
+.cs-home.cs-in .cs-roam{bottom:3px}
 </style>
 </head>
 <body data-build="offline-single-file">
@@ -1877,7 +1939,7 @@ html[data-motion=off] .gl-card{transition:none}
 <nav aria-label="Primary">
   <a class="nav-logo" href="#home">
     <div class="nav-logo-icon" aria-hidden="true">K8</div>
-    <span class="nav-logo-text">Kube<span>Drill</span></span>
+    <span class="nav-logo-text">Kube<span>Break</span></span>
   </a>
   <ul class="nav-links" id="navLinks">
     <li><a href="#modules" data-page="modules">Modules</a></li>
@@ -2030,7 +2092,7 @@ html[data-motion=off] .gl-card{transition:none}
   </div>
 </section>
 <footer>
-  <div class="footer-logo"><span style="color:var(--accent2)">Kube</span><span style="background:linear-gradient(135deg,var(--green),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Drill</span></div>
+  <div class="footer-logo"><span style="color:var(--accent2)">Kube</span><span style="background:linear-gradient(135deg,var(--green),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Break</span></div>
   <div class="footer-sub">kubebreak.eknathalabs.com</div>
   <p class="footer-legal" style="max-width:760px;margin:8px auto;font-size:12px;opacity:.75;line-height:1.5">KubeBreak is an independent practice tool. It is not affiliated with, endorsed by or sponsored by The Linux Foundation, the CNCF or the Kubernetes project. Kubernetes®, CKA, CKAD and CKS are trademarks of their owners. Labs and mock exams are original, use no real exam questions, and run in a simulator: practice, not a prediction of any exam result.</p>
   <div class="footer-links">
@@ -9014,6 +9076,71 @@ js-yaml/dist/js-yaml.mjs:
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
+<script>/* assets/js/sim-linux.js */
+/* Linux essentials for the simulator (LFCS-style labs): find, ln -s, tar (a virtual archive), and file arguments for cut, head and tail.
+   A teaching model: no real filesystem, no timestamps, no permissions on archives. Sizes and ages are not simulated. */
+(function (root) {
+  'use strict';
+  var Sim = root.KL && root.KL.Sim || require('./sim.js'), P = Sim.prototype;
+  function out(s, c) { return { stdout: s, stderr: '', code: c || 0 }; } function err(s, c) { return { stdout: '', stderr: s, code: c || 1 }; }
+  function F(s) { return s.flags || (s.flags = {}); }
+  function glob(p) { return new RegExp('^' + p.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\?/g, '.') + '$'); }
+  function allUnder(s, base) { // files and directories below base (including base)
+    var seen = {}, pre = base === '/' ? '/' : base + '/'; seen[base] = 'd';
+    Object.keys(s.fs).forEach(function (k) {
+      if (k === base) { seen[k] = 'f'; return; }
+      if (k.indexOf(pre) !== 0) return; var parts = k.slice(pre.length).split('/'), cur = base;
+      parts.forEach(function (x, i) { cur = (cur === '/' ? '' : cur) + '/' + x; if (i < parts.length - 1) seen[cur] = 'd'; else if (x !== '.keep') seen[cur] = 'f'; });
+    });
+    return seen;
+  }
+  var prev = P.runCmd;
+  P.runCmd = function (w, stdin) {
+    var c = w && w[0], a = w ? w.slice(1) : [], self = this, f = F(this);
+    if (c === 'find') {
+      var base = '.', i = 0; if (a.length && a[0][0] !== '-') { base = a[0]; i = 1; }
+      var nm = null, ty = null, ex = null;
+      for (; i < a.length; i++) { if (a[i] === '-name') nm = a[++i]; else if (a[i] === '-iname') nm = '(?i)' + a[++i]; else if (a[i] === '-type') ty = a[++i]; else if (a[i] === '-maxdepth' || a[i] === '-mindepth') i++; else if (a[i] === '-print') continue; else return err('find: simulator supports -name, -iname and -type only\n'); }
+      var ab = this.abs(base); if (!(ab in this.fs) && !this.isDir(ab)) return err("find: '" + base + "': No such file or directory\n", 1);
+      var seen = allUnder(this, ab), re = nm ? new RegExp(nm.indexOf('(?i)') === 0 ? glob(nm.slice(4)).source : glob(nm).source, nm.indexOf('(?i)') === 0 ? 'i' : '') : null, lines = [];
+      Object.keys(seen).sort().forEach(function (p) { var t = seen[p]; if (ty && ty !== t) return; if (re && !re.test(p.split('/').pop())) return; lines.push(base === '.' || base[0] !== '/' ? '.' + (p === ab ? '' : p.slice(ab.length)) : p); });
+      return out(lines.length ? lines.join('\n') + '\n' : '');
+    }
+    if (c === 'ln') {
+      var sym = a.indexOf('-s') >= 0 || a.indexOf('-sf') >= 0, args = a.filter(function (x) { return x[0] !== '-'; });
+      if (args.length < 2) return err("ln: missing file operand\n"); var tgt = args[0], lnk = this.abs(args[1]);
+      if (!sym) { var body = this.readFile(tgt); if (body === null) return err("ln: failed to access '" + tgt + "': No such file or directory\n"); this.fs[lnk] = body; this.changed(); return out(''); }
+      f.links = f.links || {}; f.links[lnk] = this.abs(tgt); this.fs[lnk] = this.readFile(tgt) === null ? '' : this.readFile(tgt); this.changed(); return out('');
+    }
+    if (c === 'readlink') { var q = a.filter(function (x) { return x[0] !== '-'; })[0], L = f.links && f.links[this.abs(q || '')]; return L ? out(L + '\n') : err('', 1); }
+    if (c === 'tar') {
+      var fl = a[0] || '', fi = a.indexOf('-f') >= 0 ? a.indexOf('-f') + 1 : -1, rest;
+      var mk = /^-?[a-z]*c/.test(fl) && !/^-?[a-z]*[xt]/.test(fl), ls = /^-?[a-z]*t/.test(fl), xt = /^-?[a-z]*x/.test(fl);
+      var archive = fi >= 0 ? a[fi] : a[1], srcs = a.filter(function (x, ix) { return ix > 0 && x[0] !== '-' && x !== archive && !(fi >= 0 && ix === fi); });
+      var cIdx = a.indexOf('-C'), dest = cIdx >= 0 ? a[cIdx + 1] : null; if (dest) srcs = srcs.filter(function (x) { return x !== dest; });
+      if (/f/.test(fl) && fi < 0) { archive = a[1]; srcs = a.slice(2).filter(function (x) { return x[0] !== '-' && x !== dest; }); }
+      if (!archive) return err('tar: Refusing to read archive contents from terminal (missing -f option)\n', 2);
+      f.tar = f.tar || {};
+      if (mk) {
+        if (!srcs.length) return err('tar: Cowardly refusing to create an empty archive\n', 2);
+        var items = {}, msgs = ''; srcs.forEach(function (sx) { var s0 = self.abs(sx); if (!(s0 in self.fs) && !self.isDir(s0)) { msgs += "tar: " + sx + ': Cannot stat: No such file or directory\n'; return; } var u = allUnder(self, s0); Object.keys(u).forEach(function (p) { items[p] = u[p] === 'f' ? self.fs[p] : null; }); });
+        f.tar[this.abs(archive)] = items; this.fs[this.abs(archive)] = '[tar archive: ' + Object.keys(items).length + ' entries]'; this.changed();
+        return { stdout: /v/.test(fl) ? Object.keys(items).map(function (p) { return p.replace(/^\//, ''); }).join('\n') + '\n' : '', stderr: msgs ? msgs + 'tar: Exiting with failure status due to previous errors\n' : '', code: msgs ? 2 : 0 };
+      }
+      var A = f.tar[this.abs(archive)]; if (!A) return err('tar: ' + archive + ': Cannot open: No such file or directory\n', 2);
+      if (ls) return out(Object.keys(A).sort().map(function (p) { return p.replace(/^\//, '') + (A[p] === null ? '/' : ''); }).join('\n') + '\n');
+      if (xt) { var base2 = dest ? this.abs(dest) : this.abs('.'); Object.keys(A).forEach(function (p) { var np = (base2 === '/' ? '' : base2) + p; if (A[p] === null) self.fs[np + '/.keep'] = ''; else self.fs[np] = A[p]; }); this.changed(); return out(''); }
+    }
+    if ((c === 'cut' || c === 'head' || c === 'tail') && (stdin === undefined || stdin === null || stdin === '')) {
+      var fargs = a.filter(function (x, ix) { return x[0] !== '-' && !(a[ix - 1] === '-n' || a[ix - 1] === '-d' || a[ix - 1] === '-f') && !/^\d+$/.test(x); });
+      if (fargs.length) { var txt = this.readFile(fargs[fargs.length - 1]); if (txt === null) return err(c + ': ' + fargs[fargs.length - 1] + ': No such file or directory\n'); return prev.call(this, [c].concat(a.filter(function (x) { return x !== fargs[fargs.length - 1]; })), txt); }
+    }
+    if ((c === 'head' || c === 'tail') && a.some(function (x) { return /^-n\d+$/.test(x); })) return prev.call(this, [c].concat(a.map(function (x) { var m = /^-n(\d+)$/.exec(x); return m ? '-' + m[1] : x; })), stdin);
+    return prev.call(this, w, stdin);
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
 <script>/* assets/js/sim-csr.js */
 /* Simulator: certificate-based users. SCRIPTED model, not real PKI.
    - `openssl genrsa | req -new | x509 -noout -subject|-text` work on fake PEM files that carry their subject, so a CSR remembers CN/O.
@@ -9868,7 +9995,7 @@ js-yaml/dist/js-yaml.mjs:
       case 'nodeCordoned': o = sim.get('Node', '', a.node); return { ok: !!o && !!o.spec.unschedulable === (a.v !== false), msg: 'node ' + a.node + (a.v === false ? ' should be schedulable' : ' should be cordoned') };
       case 'podsOffNode': n = sim.list('Pod', a.ns).filter(function (p) { return p.spec.nodeName === a.node && !p.metadata.deletionTimestamp && (p.metadata.ownerReferences || []).length; }).length; return { ok: n === 0, msg: 'no ' + a.ns + ' pods should run on ' + a.node + ' (' + n + ' left)' };
       case 'jpRe': { o = ref(sim, a); if (!o) return { ok: false, msg: a.ref + ' not found in ' + a.ns }; v = pathVal(sim, o, a.path); return { ok: new RegExp(a.re).test(v), msg: a.msg || (a.ref + ' ' + a.path + ' should match /' + a.re + '/ (is "' + v + '")') }; }
-      case 'fmode': { var fm = sim.fileMeta ? sim.fileMeta(a.path) : { mode: '644', owner: 'root:root' }; var okm = (parseInt(fm.mode, 8) & ~parseInt(a.max || '777', 8)) === 0 && (!a.owner || fm.owner === a.owner) && (sim.readFile(a.path) !== null || sim.isDir(a.path)); return { ok: okm, msg: a.msg || (a.path + ' should be mode ' + (a.max || 'any') + ' or stricter' + (a.owner ? ' and owned by ' + a.owner : '') + ' (now ' + fm.mode + ' ' + fm.owner + ')') }; }
+      case 'fmode': { var fm = sim.fileMeta ? sim.fileMeta(a.path) : { mode: '644', owner: 'root:root' }; var okm = (parseInt(fm.mode, 8) & ~parseInt(a.max || '777', 8)) === 0 && (!a.owner || fm.owner === a.owner) && (!a.min || (parseInt(fm.mode, 8) & parseInt(a.min, 8)) === parseInt(a.min, 8)) && (sim.readFile(a.path) !== null || sim.isDir(a.path)); return { ok: okm, msg: a.msg || (a.path + ' should be mode ' + (a.max || 'any') + ' or stricter' + (a.owner ? ' and owned by ' + a.owner : '') + ' (now ' + fm.mode + ' ' + fm.owner + ')') }; }
       case 'fileNo': { var fn = sim.readFile(a.path); return { ok: fn !== null && !new RegExp(a.re, a.flags || '').test(fn), msg: a.msg || ('file ' + a.path + ' should not match /' + a.re + '/') }; }
       case 'fileRe': { var fc = sim.readFile(a.path); return { ok: fc !== null && new RegExp(a.re, a.flags || '').test(fc), msg: a.msg || ('file ' + a.path + (fc === null ? ' should exist' : ' should match /' + a.re + '/')) }; }
       case 'file': { var c = sim.readFile(a.path); return { ok: c !== null && (a.has === undefined || c.indexOf(a.has) >= 0), msg: 'file ' + a.path + ' should exist' + (a.has ? ' and contain "' + a.has + '"' : '') }; }
@@ -13789,6 +13916,75 @@ EOF`] }),
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
+<script>/* assets/js/data/labs-sim-zd.js */
+/* S278–S283: Linux essentials (LFCS-style: find, text pipelines, permissions, tar) and policy-engine reading and writing (Kyverno-style).
+   Original scenarios. simOnly. The Linux labs run in the simulator's small shell (sim-linux.js): outcomes are checked, not the exact command.
+   Kyverno is NOT simulated: the policy labs check the policy text you write or the files you list, and nothing is enforced. */
+(function (root) {
+  'use strict';
+  var KL = root.KL = root.KL || {}, Labs = KL.Labs || require('../labs-engine.js');
+  function T(title, hints, assert, desc) { return { id: '', title: title, desc: desc || '', hints: hints, assert: assert }; }
+  function L(o) { o.tasks.forEach(function (t, i) { t.id = String(i + 1); }); o.curriculum = true; o.simOnly = true; return o; }
+  function Y() { return Array.prototype.slice.call(arguments).join('\n') + '\n'; }
+  var LOG = function (n) { return Y('2026-12-01 INFO start', 'ERROR disk slow', 'INFO ok', n > 1 ? 'ERROR retry failed' : 'INFO done', n > 2 ? 'ERROR timeout' : 'INFO bye'); };
+  var ACCESS = Y('10.0.0.1 GET /a 200', '10.0.0.2 GET /b 500', '10.0.0.3 POST /c 201', '10.0.0.2 GET /b 500', '10.0.0.4 GET /d 404', '10.0.0.2 GET /b 500', '10.0.0.5 GET /e 200');
+  function P(name, labels) { return Y('apiVersion: v1', 'kind: Pod', 'metadata:', '  name: ' + name, labels ? '  labels:' + labels : '', 'spec:', '  containers:', '  - name: c', '    image: nginx:1.27').replace(/\n\n/g, '\n'); }
+  var POLICY = Y('apiVersion: kyverno.io/v1', 'kind: ClusterPolicy', 'metadata:', '  name: require-team-label', 'spec:', '  validationFailureAction: Enforce', '  rules:', '  - name: check-team', '    match:', '      any:', '      - resources:', '          kinds: [Pod]', '    validate:', '      message: "label team is required"', '      pattern:', '        metadata:', '          labels:', '            team: "?*"');
+  Labs.register([
+    L({ id: 's278-linux-find-logs', num: 'S278', title: 'Linux: find the log files and count the errors', diff: 'Beginner', track: ['CKA'], domain: 'Linux essentials', time: '8 min', ns: 'default',
+      story: 'An app wrote logs under `/srv/app` (several folders deep) next to other files. Write the **paths of every `.log` file** under `/srv/app` into `/home/student/logs.txt`, one per line, and write the **total number of lines that contain `ERROR`** across all of those log files into `/home/student/errors.txt` (just the number).',
+      caution: 'This is general Linux practice in the simulator\'s small shell (find, grep, cat, wc, redirection). It is useful for node work in the exam, but it is not a Linux Foundation exam item.',
+      files: [{ path: '/srv/app/logs/web.log', content: LOG(3) }, { path: '/srv/app/logs/db/db.log', content: LOG(2) }, { path: '/srv/app/logs/old/web.log.1', content: LOG(3) }, { path: '/srv/app/README.txt', content: 'notes\n' }, { path: '/srv/app/conf/app.conf', content: 'mode=prod\n' }],
+      constraint: { text: 'Do not change the log files.', assert: [{ t: 'fileRe', path: '/srv/app/logs/web.log', re: 'ERROR timeout' }] },
+      tasks: [T('`/home/student/logs.txt` lists the two `.log` files and nothing else', ['`find /srv/app -name "*.log"`', 'Redirect with `>` into the file.', '`web.log.1` ends in `.1`, so it does not match `*.log`.'], [{ t: 'fileRe', path: '/home/student/logs.txt', re: '^(?=[\\s\\S]*/srv/app/logs/web\\.log\\n)(?=[\\s\\S]*/srv/app/logs/db/db\\.log\\n)(?![\\s\\S]*web\\.log\\.1)(?![\\s\\S]*README)' }]),
+        T('`/home/student/errors.txt` holds the number of ERROR lines in those two files', ['`grep -c ERROR <file>` counts one file.', 'Add the two counts, or `cat` both files and pipe into `grep -c ERROR`.'], [{ t: 'fileRe', path: '/home/student/errors.txt', re: '^\\s*5\\s*$' }])],
+      solution: ['find /srv/app -name "*.log" > /home/student/logs.txt', 'cat /srv/app/logs/web.log /srv/app/logs/db/db.log | grep -c ERROR > /home/student/errors.txt'] }),
+    L({ id: 's279-linux-permissions', num: 'S279', title: 'Linux: shared folder, private key, runnable script', diff: 'Beginner', track: ['CKA'], domain: 'Linux essentials', time: '8 min', ns: 'default',
+      story: 'On this node: `/srv/shared` must be usable only by its owner and the `deploy` group (owner `root`, group `deploy`, no access for others, so mode 770 or stricter). The private key `/srv/keys/node.key` must be readable and writable by its owner only (600). The script `/srv/bin/backup.sh` must stay runnable by its owner and its group but not writable by the group and not accessible to others (750).',
+      caution: 'Do not `chmod 777` anything. Check with `ls -l` and `stat -c \'%a %U:%G\' <path>`.',
+      flags: { fmeta: { '/srv/shared': { mode: '777', owner: 'root:root' }, '/srv/keys/node.key': { mode: '644', owner: 'root:root' }, '/srv/bin/backup.sh': { mode: '666', owner: 'root:root' } } },
+      files: [{ path: '/srv/shared/notes.txt', content: 'hello\n' }, { path: '/srv/keys/node.key', content: 'KEY\n' }, { path: '/srv/bin/backup.sh', content: '#!/bin/sh\necho backup\n' }],
+      constraint: { text: 'The files must keep their content.', assert: [{ t: 'fileRe', path: '/srv/keys/node.key', re: 'KEY' }, { t: 'fileRe', path: '/srv/bin/backup.sh', re: 'echo backup' }] },
+      tasks: [T('`/srv/shared` is group `deploy` and mode 770 or stricter', ['`chgrp deploy /srv/shared` or `chown root:deploy /srv/shared`', '`chmod 770 /srv/shared`'], [{ t: 'fmode', path: '/srv/shared', max: '770', owner: 'root:deploy' }]),
+        T('`/srv/keys/node.key` is 600', ['`chmod 600 /srv/keys/node.key`'], [{ t: 'fmode', path: '/srv/keys/node.key', max: '600' }]),
+        T('`/srv/bin/backup.sh` is 750 or stricter, and is executable by its owner', ['`chmod 750 /srv/bin/backup.sh`', 'A script needs the owner execute bit to run: `stat -c %a` should show 750.'], [{ t: 'fmode', path: '/srv/bin/backup.sh', max: '750', min: '500' }])],
+      solution: ['chown root:deploy /srv/shared', 'chmod 770 /srv/shared', 'chmod 600 /srv/keys/node.key', 'chmod 750 /srv/bin/backup.sh'] }),
+    L({ id: 's280-linux-tar-backup', num: 'S280', title: 'Linux: back up a folder with tar and restore one file', diff: 'Beginner', track: ['CKA'], domain: 'Linux essentials', time: '8 min', ns: 'default',
+      story: 'Create a compressed archive of `/srv/app` at `/backup/app.tgz`. Then restore it into the empty folder `/restore` (use `-C`) so that `/restore/srv/app/conf/app.conf` exists. Check the archive contents with the list option before you rely on it.',
+      caution: 'The simulator keeps archives as a virtual list: it does not compress or store sizes. Real `tar` strips the leading `/` and prints a notice, and the simulator does the same.',
+      files: [{ path: '/srv/app/conf/app.conf', content: 'mode=prod\n' }, { path: '/srv/app/data/orders.db', content: 'rows\n' }, { path: '/restore/.keep', content: '' }],
+      constraint: { text: 'Do not delete anything under /srv/app.', assert: [{ t: 'fileRe', path: '/srv/app/conf/app.conf', re: 'mode=prod' }] },
+      tasks: [T('`/backup/app.tgz` exists', ['`mkdir -p /backup`', '`tar -czf /backup/app.tgz /srv/app`'], [{ t: 'file', path: '/backup/app.tgz' }]),
+        T('The archive is restored under `/restore`', ['`tar -tzf /backup/app.tgz` lists the entries.', '`tar -xzf /backup/app.tgz -C /restore`'], [{ t: 'fileRe', path: '/restore/srv/app/conf/app.conf', re: 'mode=prod' }, { t: 'fileRe', path: '/restore/srv/app/data/orders.db', re: 'rows' }])],
+      solution: ['mkdir -p /backup', 'tar -czf /backup/app.tgz /srv/app', 'tar -tzf /backup/app.tgz', 'tar -xzf /backup/app.tgz -C /restore'] }),
+    L({ id: 's281-linux-access-log', num: 'S281', title: 'Linux: answer questions from an access log', diff: 'Beginner', track: ['CKA'], domain: 'Linux essentials', time: '8 min', ns: 'default',
+      story: '`/var/log/access.log` has one request per line: client, method, path, status. Put the **number of requests that returned status 500** into `/home/student/five-hundreds.txt`, and the **list of distinct client addresses that caused a 500** (sorted, one per line) into `/home/student/bad-clients.txt`.',
+      caution: 'Match the status field, not any "500" anywhere in the line. The simulator\'s awk supports `{print $N}` only; `grep`, `cut`, `sort` and `uniq` cover the rest.',
+      files: [{ path: '/var/log/access.log', content: ACCESS }],
+      constraint: { text: 'Do not change the log.', assert: [{ t: 'fileRe', path: '/var/log/access.log', re: '10\\.0\\.0\\.5 GET /e 200' }] },
+      tasks: [T('`five-hundreds.txt` holds the number 3', ['`grep -c " 500$" /var/log/access.log`', 'The status is the last field on every line.'], [{ t: 'fileRe', path: '/home/student/five-hundreds.txt', re: '^\\s*3\\s*$' }]),
+        T('`bad-clients.txt` holds exactly one address: 10.0.0.2', ['`grep " 500$" /var/log/access.log | cut -d" " -f1 | sort | uniq`'], [{ t: 'fileRe', path: '/home/student/bad-clients.txt', re: '^\\s*10\\.0\\.0\\.2\\s*$' }])],
+      solution: ['grep -c " 500$" /var/log/access.log > /home/student/five-hundreds.txt', 'grep " 500$" /var/log/access.log | cut -d" " -f1 | sort | uniq > /home/student/bad-clients.txt'] }),
+    L({ id: 's282-policy-read', num: 'S282', title: 'Policy engine: which of these Pods would the policy block?', diff: 'Intermediate', track: ['CKS'], domain: 'Supply chain', time: '8 min', ns: 'default',
+      story: 'A Kyverno-style `ClusterPolicy` is saved at `/home/student/policy/require-team-label.yaml`. Three Pod manifests are in `/home/student/pods/`. Read the policy, then write the **names of the Pods that the policy would reject** into `/home/student/blocked.txt`, one per line. Do not apply anything.',
+      caution: 'Kyverno itself is not simulated and nothing is enforced here: this lab practises reading a policy, which is what you do before you write or debug one. Read the rule\'s `match` and `pattern`, not only its name.',
+      files: [{ path: '/home/student/policy/require-team-label.yaml', content: POLICY }, { path: '/home/student/pods/a.yaml', content: P('pod-a', '\n    team: payments') }, { path: '/home/student/pods/b.yaml', content: P('pod-b', '\n    app: web') }, { path: '/home/student/pods/c.yaml', content: P('pod-c') }],
+      constraint: { text: 'Leave the policy and the manifests as they are.', assert: [{ t: 'fileRe', path: '/home/student/policy/require-team-label.yaml', re: 'Enforce' }] },
+      tasks: [T('`blocked.txt` names exactly `pod-b` and `pod-c`', ['`cat /home/student/policy/require-team-label.yaml`', 'The pattern wants a non-empty `team` label.', '`grep -A3 labels /home/student/pods/*.yaml`'], [{ t: 'fileRe', path: '/home/student/blocked.txt', re: '^(?=[\\s\\S]*pod-b)(?=[\\s\\S]*pod-c)(?![\\s\\S]*pod-a)' }])],
+      solution: ['printf "pod-b\\npod-c\\n" > /home/student/blocked.txt'] }),
+    L({ id: 's283-policy-write', num: 'S283', title: 'Policy engine: write a policy that blocks the latest tag', diff: 'Intermediate', track: ['CKS'], domain: 'Supply chain', time: '12 min', ns: 'default',
+      story: 'Write a Kyverno-style `ClusterPolicy` named `disallow-latest-tag` at `/home/student/disallow-latest.yaml`. It must be in **Enforce** mode, match **Pod**, and use a `validate` rule with a `pattern` that rejects any container image ending in `:latest`. Use the existing `/home/student/policy/require-team-label.yaml` as a shape to copy from.',
+      caution: 'Nothing is enforced here: the check reads your file for the right kind, name, action, match and pattern. On a real cluster you would apply it and test it with a Pod that uses `:latest`. Copy the structure, change the content.',
+      files: [{ path: '/home/student/policy/require-team-label.yaml', content: POLICY }],
+      constraint: { text: 'Leave the example policy as it is.', assert: [{ t: 'fileRe', path: '/home/student/policy/require-team-label.yaml', re: 'require-team-label' }] },
+      tasks: [T('The file is a `ClusterPolicy` named `disallow-latest-tag` in Enforce mode', ['`cp /home/student/policy/require-team-label.yaml /home/student/disallow-latest.yaml`, then edit it.', 'The field is `validationFailureAction: Enforce`.'], [{ t: 'fileRe', path: '/home/student/disallow-latest.yaml', re: 'kind:\\s*ClusterPolicy' }, { t: 'fileRe', path: '/home/student/disallow-latest.yaml', re: 'name:\\s*disallow-latest-tag' }, { t: 'fileRe', path: '/home/student/disallow-latest.yaml', re: 'validationFailureAction:\\s*Enforce' }]),
+        T('It matches Pods and rejects images that end in `:latest`', ['In a pattern, `!*:latest` means "anything except ending in :latest".', 'The image field is under `spec.containers[*].image`; use `=(containers)` or `containers:` with `- image:`.'], [{ t: 'fileRe', path: '/home/student/disallow-latest.yaml', re: 'kinds:\\s*\\[?\\s*Pod' }, { t: 'fileRe', path: '/home/student/disallow-latest.yaml', re: 'image:\\s*"?!\\*:latest' }])],
+      solution: ['cp /home/student/policy/require-team-label.yaml /home/student/disallow-latest.yaml', 'sed -i s/require-team-label/disallow-latest-tag/ /home/student/disallow-latest.yaml', 'printf \'    validate:\\n      message: "no latest tag"\\n      pattern:\\n        spec:\\n          containers:\\n          - image: "!*:latest"\\n\' >> /home/student/disallow-latest.yaml'] })
+  ]);
+  if (KL.COMP) KL.COMP.add({ 's278-linux-find-logs': 'cka-logs', 's279-linux-permissions': 'cks-hostos', 's280-linux-tar-backup': 'cka-etcd', 's281-linux-access-log': 'cka-logs', 's282-policy-read': 'cks-supply', 's283-policy-write': 'cks-supply' });
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
 <script>/* assets/js/data/debrief.js */
 /* Post-lab debrief cards: root cause · fix · how to spot it in production · pattern to memorise. id -> [cause, fix, spot, pattern] */
 (function (root) {
@@ -14102,7 +14298,13 @@ EOF`] }),
     "s274-netpol-namespace-label": ["The policy selected namespaces by the label team=web and the web namespace did not have it.", "Label the namespace; leave the policy as written.", "kubectl get ns --show-labels shows which namespaces match a namespaceSelector.", "Fix the data (the label) before you loosen the rule (the policy)."],
     "s275-daemonset-comes-back": ["A DaemonSet recreates a deleted pod at once because it owns one pod per matching node.", "Restrict where the DaemonSet may schedule, with a nodeSelector on a label or a node affinity that excludes worker2.", "kubectl get pods -o wide shows the node of each pod; kubectl get ds shows desired and current counts.", "To keep a pod off a node, change the placement rule. Deleting the pod only restarts the cycle."],
     "s276-orphan-owner": ["The pods belonged to a ReplicaSet owned by a Deployment, so deleting pods only made the controller create more.", "Follow ownerReferences up to the Deployment and delete that, which removes the ReplicaSet and the pods.", "kubectl get pod -o jsonpath for ownerReferences names the owner; names of the form a-b-c show Deployment, ReplicaSet and pod.", "Delete the owner, not the owned object."],
-    "s277-pdb-statefulset-drain": ["A budget of minAvailable 3 on three replicas allows no disruption, so the drain waited for ever.", "Lower minAvailable to 2, which a three-member quorum can tolerate, then drain the node with the safe flags.", "kubectl drain keeps retrying 'Cannot evict pod ... disruption budget'; kubectl get pdb shows ALLOWED DISRUPTIONS 0.", "Set the budget to what the application can really lose, then drain. Do not use force past a budget on quorum data."]
+    "s277-pdb-statefulset-drain": ["A budget of minAvailable 3 on three replicas allows no disruption, so the drain waited for ever.", "Lower minAvailable to 2, which a three-member quorum can tolerate, then drain the node with the safe flags.", "kubectl drain keeps retrying 'Cannot evict pod ... disruption budget'; kubectl get pdb shows ALLOWED DISRUPTIONS 0.", "Set the budget to what the application can really lose, then drain. Do not use force past a budget on quorum data."],
+    "s278-linux-find-logs": ["Logs were spread over several folders and mixed with other files, so a plain listing of one folder misses some and includes the wrong ones.", "find with -name matches by file name under a base path; grep -c counts matching lines, and cat joins files so one grep counts across all of them.", "A node problem often starts in /var/log or an app folder: find the files first, then count or read them.", "find PATH -name PATTERN, then grep -c TEXT; redirect with > to save the answer; check with cat."],
+    "s279-linux-permissions": ["A shared folder open to everyone, a key that others can read and a script that anyone can edit are all wider than their job needs.", "chown or chgrp for the group, chmod 770 for the folder, 600 for the key and 750 for the script, so only the owner and the named group get access.", "ls -l and stat -c with %a and %U:%G show the mode and owner; a benchmark or a review flags anything wider than needed.", "Give each file the least access its job needs; never reach for 777."],
+    "s280-linux-tar-backup": ["A backup you have never listed or restored is only a hope: the archive may be empty or hold the wrong paths.", "tar -czf makes the archive, tar -tzf lists it, and tar -xzf with -C extracts it into a chosen folder, where the original paths are kept under it.", "After an incident you restore into a scratch folder first and compare, instead of overwriting the live folder.", "Create, list, extract into a scratch folder, then check one file by content."],
+    "s281-linux-access-log": ["The question needs a field, not a word: a plain search for 500 also matches paths and addresses that contain those digits.", "Match the status at the end of the line with grep, take the client field with cut, then sort and uniq to get distinct values.", "A log summary starts with one grep for the symptom, then cut or awk to pull the field you care about.", "grep the exact field, cut the column, sort, uniq; count with grep -c."],
+    "s282-policy-read": ["A validate policy rejects a resource that does not match its pattern, so the rule needs reading before anything is applied.", "Read match to see which kinds it covers, then pattern to see what must be present; compare each manifest against it by hand.", "When a deploy is rejected, the admission message names the policy and the rule; the policy file tells you exactly what it wanted.", "match says what it looks at, pattern says what it requires, and the mode says whether a miss blocks or only warns."],
+    "s283-policy-write": ["Images with the latest tag change without a change in the manifest, so what runs is not what you reviewed.", "A ClusterPolicy in Enforce mode with a validate rule on Pod, whose pattern says the image must not end in :latest, using the negated wildcard.", "Test with one Pod that uses :latest and one that uses a fixed tag: the first must be rejected, the second admitted.", "Copy a working policy for the shape, change the name, match and pattern, then test both outcomes."]
   };
   Object.keys(d).forEach(function (k) { KL.debrief[k] = d[k]; });
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -16459,6 +16661,22 @@ EOF`] }),
     if (a.cur && a.cur.id === id) return; flushTime(a); if (id) a.cur = { id: id, since: Date.now() }; saveActive();
   }
   window.addEventListener('hashchange', trackNav); setTimeout(trackNav, 300);
+  // exam notepad: a scratch box that lives with the running exam (like the exam's own notes area); kept in the saved exam, never graded
+  function syncPad() {
+    var a = S.active, btn = document.getElementById('exPadBtn'), pan = document.getElementById('exPad');
+    if (!a) { if (btn) btn.remove(); if (pan) pan.remove(); return; }
+    if (!btn) {
+      btn = document.createElement('button'); btn.type = 'button'; btn.id = 'exPadBtn'; btn.className = 'ex-padbtn'; btn.textContent = '📝 Notepad'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'exPad'); document.body.appendChild(btn);
+      pan = document.createElement('div'); pan.id = 'exPad'; pan.className = 'ex-pad'; pan.hidden = true; pan.setAttribute('role', 'group'); pan.setAttribute('aria-label', 'Exam notepad');
+      pan.innerHTML = '<label for="exPadTx">Notepad (scratch only, not graded)</label><textarea id="exPadTx" rows="9" spellcheck="false"></textarea><p>Saved with this exam on this device.</p>';
+      document.body.appendChild(pan); var tx = pan.querySelector('textarea'); tx.value = a.notes || '';
+      tx.addEventListener('input', function () { if (S.active) { S.active.notes = tx.value; saveActive(); } });
+      btn.onclick = function () { pan.hidden = !pan.hidden; btn.setAttribute('aria-expanded', String(!pan.hidden)); if (!pan.hidden) tx.focus(); };
+      pan.addEventListener('keydown', function (e) { if (e.key === 'Escape') { pan.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.focus(); } });
+    }
+  }
+  S.syncPad = syncPad; setInterval(syncPad, 1500);
+
   S.finish = function () {
     var a = S.active; if (!a) return; clearInterval(timer); flushTime(a); S.active = null; saveActive();
     Promise.all(a.ids.map(function (id) { return KL.labRun(id); })).then(function (runs) { finishWith(a, runs); });
@@ -16486,17 +16704,23 @@ EOF`] }),
     var h = '<div class="ex-coach"><h3>⏱ Where the time went</h3><p>You spent ' + fmt(tot) + ' on tasks (budget ' + fmt(r.budget) + ' each).' + (tot ? ' ' + Math.round(failT / tot * 100) + '% of it went on tasks that did not pass.' : '') + (slow.length ? ' Over budget: ' + slow.length + ' task' + (slow.length > 1 ? 's' : '') + '. In the real exam, flag a task and move on once it passes about 1.5 times its share of the clock.' : ' Pacing looked even.') + '</p>' +
       '<table class="ex-rev"><thead><tr><th></th><th>Task</th><th>Weight</th><th>Time</th><th>Revisit</th></tr></thead><tbody>' + r.rows.map(function (x) {
         var base = x.lab.variantOf || x.lab.id, src = !x.res.ok && KL.sources ? KL.sources(base).slice(0, 2) : [], why = !x.res.ok && db[base] ? db[base][0] : '';
-        return '<tr><td class="' + (x.res.ok ? 'okq' : 'badq') + '">' + (x.res.ok ? '✓' : '✗') + '</td><td>' + esc(x.lab.title) + (x.flag ? ' ⚑' : '') + (!x.tried ? ' <em>(not attempted)</em>' : '') + '</td><td>' + (x.w ? x.w + '%' : '') + '</td><td class="' + (x.t > r.budget * 1.6 ? 'slow' : '') + '">' + fmt(x.t) + '</td><td>' + (why ? '<em>' + esc(String(why).replace(/`/g, '')).slice(0, 170) + '</em><br>' : '') + src.map(function (z) { return '<a href="' + esc(z[1]) + '" target="_blank" rel="noopener">' + esc(z[0]) + '</a>'; }).join(' · ') + '</td></tr>';
+        return '<tr><td class="' + (x.res.ok ? 'okq' : 'badq') + '">' + (x.res.ok ? '✓' : '✗') + '</td><td>' + esc(x.lab.title) + (x.flag ? ' ⚑' : '') + (!x.tried ? ' <em>(not attempted)</em>' : '') + '</td><td>' + (x.w ? x.w + '%' : '') + '</td><td class="' + (x.t > r.budget * 1.6 ? 'slow' : '') + '">' + fmt(x.t) + '</td><td>' + (why ? '<em>' + esc(String(why).replace(/`/g, '')).slice(0, 170) + '</em><br>' : '') + src.map(function (z) { return '<a href="' + esc(z[1]) + '" target="_blank" rel="noopener">' + esc(z[0]) + '</a>'; }).join(' · ') + (!x.res.ok && x.lab.solution ? '<details class="ex-ma"><summary>Model answer</summary><pre>' + esc((x.lab.solution || []).join('\n')) + '</pre></details>' : '') + '</td></tr>';
       }).join('') + '</tbody></table></div>';
     return h;
+  }
+  // score per OFFICIAL domain (published names), whatever bundle was taken, so the readiness meter can use every mock of the track
+  function officialDoms(a, rows) {
+    var tk = String(a.track || '').split(' ')[0]; if (!CURR[tk]) return undefined; var acc = {};
+    rows.forEach(function (r) { var d = bucket(tk, r.lab), f = r.res.total ? r.res.passed / r.res.total : 0, o = acc[d] = acc[d] || { got: 0, w: 0 }; o.got += r.w * f; o.w += r.w; });
+    var out = Object.keys(acc).filter(function (k) { return acc[k].w > 0; }).map(function (k) { return [k, Math.round(acc[k].got / acc[k].w * 100)]; }); return out.length ? out : undefined;
   }
   function finishWith(a, runs) {
     var w = a.w || weightsFor(a.ids), dom = {};
     var rows = a.ids.map(function (id, i) { var lab = Labs.byId[id], res = Labs.check(runs[i].sim, lab); return { lab: lab, res: res, w: w[id] || 0, t: (a.tt && a.tt[id]) || 0, tried: (runs[i].hist || []).length, flag: !!(a.flags && a.flags[id]) }; });
     var got = 0, tot = 0, score = 0, wt = 0; rows.forEach(function (r) { got += r.res.passed; tot += r.res.total; var f = r.res.total ? r.res.passed / r.res.total : 0; score += r.w * f; wt += r.w; var dn = a.curr && CURR[a.track] ? bucket(a.track, r.lab) : r.lab.domain, d = dom[dn] = dom[dn] || { got: 0, w: 0 }; d.got += r.w * f; d.w += r.w; });
     var pct = wt ? Math.round(score / wt * 100) : 0, secs = Math.min(Math.round((Date.now() - a.start) / 1000), a.mins * 60);
-    store.addExam({ date: Date.now(), track: a.name || a.track, pct: pct, got: got, tot: tot, secs: secs, n: a.ids.length });
     var domains = Object.keys(dom).map(function (k) { var off = a.curr && CURR[a.track] ? (CURR[a.track].filter(function (c) { return c[0] === k; })[0] || [0, 0])[1] : 0; return { name: k, pct: Math.round(dom[k].got / dom[k].w * 100), w: Math.round(dom[k].w), off: off }; }).sort(function (x, y) { return x.pct - y.pct; });
+    store.addExam({ date: Date.now(), track: a.name || a.track, pct: pct, got: got, tot: tot, secs: secs, n: a.ids.length, doms: officialDoms(a, rows) });
     S.result = { rehearsal: !!a.rehearsal, rows: rows, pct: pct, got: got, tot: tot, secs: secs, track: a.name || a.track, domains: domains, weighted: true, coach: coach(runs, rows), pass: passFor(a.track), full: !!a.full, budget: a.mins * 60 / a.ids.length, timed: !!(a.tt && Object.keys(a.tt).length) };
     render(); if (pct >= passFor(a.track) && KL.fx) KL.fx.confetti();
   }
@@ -16514,7 +16738,7 @@ EOF`] }),
       var r = S.result, pm = r.pass || passFor(r.track), pass = r.pct >= pm;
       h += '<div class="ex-result ' + (pass ? 'pass' : 'fail') + '"><div class="ex-score">' + r.pct + '%</div><div class="ex-verdict">' + (pass ? '🏆 Above the pass mark (' + pm + '%) on this practice set' : '📚 Below the ' + pm + '% pass mark on this practice set') + '</div><div class="ex-sub">' + r.got + ' / ' + r.tot + ' checks · ' + fmt(r.secs) + ' used · ' + r.track + (r.weighted ? ' · weighted' : '') + '</div></div>' + (r.rehearsal ? '<p class="ex-note rh-honest"><b>Rehearsal, not the real exam.</b> These are our own tasks on our simulator. Use the result to see pacing and weak domains, not to predict a pass.</p>' : '') + (r.domains ? '<div class="ex-dom"><h3>Score by domain</h3>' + r.domains.map(function (d) { return '<div class="ex-dr"><span>' + esc(d.name) + (d.off ? ' <small>(exam weight ' + d.off + '%)</small>' : '') + '</span><div class="ex-db"><div class="' + (d.pct >= 66 ? 'ok' : 'no') + '" style="width:' + d.pct + '%"></div></div><b>' + d.pct + '%</b></div>'; }).join('') + '<p class="ex-note">Weakest area: <b>' + esc(r.domains[0].name) + '</b> — retry its tasks below in practice mode.</p></div>' : '') +
         (r.coach ? '<div class="ex-coach"><h3>⚡ Speed coach</h3><ul>' + r.coach.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul></div>' : '') + (r.timed ? reviewHtml(r) : '') + '<div class="ex-list">' + r.rows.map(function (x) { return '<div class="ex-q ' + (x.res.ok ? 'okq' : 'badq') + '"><span class="ex-n">' + (x.res.ok ? '✓' : '✗') + '</span><span class="ex-t">' + esc(x.lab.title) + '</span><span class="ex-w">' + (x.w ? x.w + '% · ' : '') + x.res.passed + '/' + x.res.total + '</span><a href="#lab/' + x.lab.id + '" onclick="KL.labRun(\'' + x.lab.id + '\',true)">retry in practice mode</a></div>'; }).join('') + '</div><button class="btn-primary" id="exAgain" style="margin-top:1.5rem">New exam</button>';
-      h += HONEST; root.innerHTML = h; var tk = String(r.track || r.name || (S.last && S.last.track) || '').split(' ')[0]; if (KL.readinessHtml && /^(CKA|CKAD|CKS)$/.test(tk)) root.insertAdjacentHTML('beforeend', KL.readinessHtml(tk)); $('exAgain').onclick = function () { S.result = null; render(); }; return;
+      h += HONEST; root.innerHTML = h; var tk = String(r.track || r.name || (S.last && S.last.track) || '').split(' ')[0]; if (KL.readinessHtml && /^(CKA|CKAD|CKS)$/.test(tk)) root.insertAdjacentHTML('beforeend', KL.readinessHtml(tk) + (KL.domainMeterHtml ? KL.domainMeterHtml(tk) : '')); $('exAgain').onclick = function () { S.result = null; render(); }; return;
     }
     var hist = store.data().exams.slice(-8).reverse();
     h += '<div class="ex-setup"><label>Track<select id="exTrack"><option value="CKA">CKA — Administrator</option><option value="CKAD">CKAD — Developer</option><option value="CKS">CKS — Security</option><option value="ALL">Mixed</option></select></label><label>Length<select id="exLen">' + Object.keys(PRESETS).map(function (k) { return '<option value="' + k + '">' + PRESETS[k].label + '</option>'; }).join('') + '</select></label><button class="btn-primary" id="exGo">▶ Start exam</button></div>' +
@@ -20674,7 +20898,7 @@ EOF`] }),
 /* Generated by tools/gen-reviewed.cjs. AUTOMATED stamp, not a human review: the reference solution passes in the simulator and uses no removed API. */
 (function (root) {
   var KL = root.KL = root.KL || {};
-  KL.reviewed = {"s01-pending-cpu":{"v":"1.37","on":"2026-12-21"},"s02-imagepull":{"v":"1.37","on":"2026-12-21"},"s03-oomkilled":{"v":"1.37","on":"2026-12-21"},"s04-no-endpoints":{"v":"1.37","on":"2026-12-21"},"s05-config-error":{"v":"1.37","on":"2026-12-21"},"s06-rollout-rollback":{"v":"1.37","on":"2026-12-21"},"s07-scheduling":{"v":"1.37","on":"2026-12-21"},"s08-probes":{"v":"1.37","on":"2026-12-21"},"s09-jobs":{"v":"1.37","on":"2026-12-21"},"s10-sidecar":{"v":"1.37","on":"2026-12-21"},"s11-rbac-sa":{"v":"1.37","on":"2026-12-21"},"s12-netpol-isolate":{"v":"1.37","on":"2026-12-21"},"s13-pvc-pending":{"v":"1.37","on":"2026-12-21"},"s14-statefulset-pvc":{"v":"1.37","on":"2026-12-21"},"s15-quota-limits":{"v":"1.37","on":"2026-12-21"},"s16-hpa":{"v":"1.37","on":"2026-12-21"},"s17-drain-cordon":{"v":"1.37","on":"2026-12-21"},"s18-secret-env":{"v":"1.37","on":"2026-12-21"},"s19-ingress":{"v":"1.37","on":"2026-12-21"},"s20-pdb-spread":{"v":"1.37","on":"2026-12-21"},"s21-psa-restricted":{"v":"1.37","on":"2026-12-21"},"s22-sa-token":{"v":"1.37","on":"2026-12-21"},"s23-gateway-api":{"v":"1.37","on":"2026-12-21"},"s24-crd":{"v":"1.37","on":"2026-12-21"},"s25-kustomize":{"v":"1.37","on":"2026-12-21"},"s26-multitenant":{"v":"1.37","on":"2026-12-21"},"s27-image-scan":{"v":"1.37","on":"2026-12-21"},"s28-incident":{"v":"1.37","on":"2026-12-21"},"s29-svc-targetport":{"v":"1.37","on":"2026-12-21"},"s30-wrong-namespace":{"v":"1.37","on":"2026-12-21"},"s31-init-container":{"v":"1.37","on":"2026-12-21"},"s32-cm-env-missing":{"v":"1.37","on":"2026-12-21"},"s33-cm-volume":{"v":"1.37","on":"2026-12-21"},"s34-nodeselector":{"v":"1.37","on":"2026-12-21"},"s35-taint-toleration":{"v":"1.37","on":"2026-12-21"},"s36-node-affinity":{"v":"1.37","on":"2026-12-21"},"s37-pod-antiaffinity":{"v":"1.37","on":"2026-12-21"},"s38-memory-too-high":{"v":"1.37","on":"2026-12-21"},"s39-rollout-revision":{"v":"1.37","on":"2026-12-21"},"s40-cronjob-fix":{"v":"1.37","on":"2026-12-21"},"s41-job-bad-image":{"v":"1.37","on":"2026-12-21"},"s42-daemonset-all-nodes":{"v":"1.37","on":"2026-12-21"},"s43-headless-service":{"v":"1.37","on":"2026-12-21"},"s44-static-pv":{"v":"1.37","on":"2026-12-21"},"s45-hpa-wrong-target":{"v":"1.37","on":"2026-12-21"},"s46-pdb-blocks-drain":{"v":"1.37","on":"2026-12-21"},"s47-limitrange-max":{"v":"1.37","on":"2026-12-21"},"s48-quota-pods":{"v":"1.37","on":"2026-12-21"},"s49-clusterrole-nodes":{"v":"1.37","on":"2026-12-21"},"s50-rolebinding-wrong-role":{"v":"1.37","on":"2026-12-21"},"s51-netpol-egress":{"v":"1.37","on":"2026-12-21"},"s52-netpol-namespace":{"v":"1.37","on":"2026-12-21"},"s53-psa-baseline":{"v":"1.37","on":"2026-12-21"},"s54-hostpath-baseline":{"v":"1.37","on":"2026-12-21"},"s55-image-pull-secret":{"v":"1.37","on":"2026-12-21"},"s56-rollout-restart-secret":{"v":"1.37","on":"2026-12-21"},"s57-ingress-tls":{"v":"1.37","on":"2026-12-21"},"s58-nodeport-fixed":{"v":"1.37","on":"2026-12-21"},"s59-externalname":{"v":"1.37","on":"2026-12-21"},"s60-canary-weights":{"v":"1.37","on":"2026-12-21"},"s61-blue-green":{"v":"1.37","on":"2026-12-21"},"s62-kustomize-images":{"v":"1.37","on":"2026-12-21"},"s63-etcd-backup":{"v":"1.37","on":"2026-12-21"},"s64-jsonpath-nodes":{"v":"1.37","on":"2026-12-21"},"s65-custom-columns":{"v":"1.37","on":"2026-12-21"},"s66-imperative-speedrun":{"v":"1.37","on":"2026-12-21"},"s67-find-restarts":{"v":"1.37","on":"2026-12-21"},"s68-multi-ns-cleanup":{"v":"1.37","on":"2026-12-21"},"s69-stuck-terminating":{"v":"1.37","on":"2026-12-21"},"s70-kubelet-down":{"v":"1.37","on":"2026-12-21"},"s71-kubelet-swap":{"v":"1.37","on":"2026-12-21"},"s72-dead-webhook":{"v":"1.37","on":"2026-12-21"},"s73-expired-certs":{"v":"1.37","on":"2026-12-21"},"s74-privileged-hunt":{"v":"1.37","on":"2026-12-21"},"s75-rbac-least-privilege":{"v":"1.37","on":"2026-12-21"},"s76-image-hygiene":{"v":"1.37","on":"2026-12-21"},"s77-hardened-pod":{"v":"1.37","on":"2026-12-21"},"s78-default-sa-admin":{"v":"1.37","on":"2026-12-21"},"s79-kubeadm-upgrade":{"v":"1.37","on":"2026-12-21"},"s80-node-replace":{"v":"1.37","on":"2026-12-21"},"s81-disk-pressure":{"v":"1.37","on":"2026-12-21"},"s82-coredns-down":{"v":"1.37","on":"2026-12-21"},"s83-lb-pending":{"v":"1.37","on":"2026-12-21"},"s84-service-ladder":{"v":"1.37","on":"2026-12-21"},"s85-priority-preemption":{"v":"1.37","on":"2026-12-21"},"s86-qos-eviction":{"v":"1.37","on":"2026-12-21"},"s87-rightsizing":{"v":"1.37","on":"2026-12-21"},"s88-hpa-vs-quota":{"v":"1.37","on":"2026-12-21"},"s89-context-namespace":{"v":"1.37","on":"2026-12-21"},"s90-wrong-context":{"v":"1.37","on":"2026-12-21"},"s91-black-friday":{"v":"1.37","on":"2026-12-21"},"s92-silent-database":{"v":"1.37","on":"2026-12-21"},"s93-release-gone-wrong":{"v":"1.37","on":"2026-12-21"},"s94-capacity-crunch":{"v":"1.37","on":"2026-12-21"},"s95-pi-day-replay":{"v":"1.37","on":"2026-12-21"},"s96-two-nodes-down":{"v":"1.37","on":"2026-12-21"},"s97-pv-retain":{"v":"1.37","on":"2026-12-21"},"s98-drain-bare-pod":{"v":"1.37","on":"2026-12-21"},"s99-noexecute-eviction":{"v":"1.37","on":"2026-12-21"},"s100-hpa-unknown":{"v":"1.37","on":"2026-12-21"},"s101-clusterrole-reuse":{"v":"1.37","on":"2026-12-21"},"s102-httproute-fix":{"v":"1.37","on":"2026-12-21"},"s103-job-parallel":{"v":"1.37","on":"2026-12-21"},"s104-cronjob-policy":{"v":"1.37","on":"2026-12-21"},"s105-startup-probe":{"v":"1.37","on":"2026-12-21"},"s106-config-injection":{"v":"1.37","on":"2026-12-21"},"s107-rolling-strategy":{"v":"1.37","on":"2026-12-21"},"s108-old-apiversion":{"v":"1.37","on":"2026-12-21"},"s109-seccomp-default":{"v":"1.37","on":"2026-12-21"},"s110-default-deny":{"v":"1.37","on":"2026-12-21"},"s111-secret-volume":{"v":"1.37","on":"2026-12-21"},"s112-audit-hunt":{"v":"1.37","on":"2026-12-21"},"s113-open-binding":{"v":"1.37","on":"2026-12-21"},"s114-psa-rollout":{"v":"1.37","on":"2026-12-21"},"s115-etcd-restore":{"v":"1.37","on":"2026-12-21"},"s116-static-pod":{"v":"1.37","on":"2026-12-21"},"s117-corefile":{"v":"1.37","on":"2026-12-21"},"s118-sts-scale-down":{"v":"1.37","on":"2026-12-21"},"s119-quota-limitrange":{"v":"1.37","on":"2026-12-21"},"s120-ambassador":{"v":"1.37","on":"2026-12-21"},"s121-config-reload":{"v":"1.37","on":"2026-12-21"},"s122-job-backoff":{"v":"1.37","on":"2026-12-21"},"s123-helm-rollback":{"v":"1.37","on":"2026-12-21"},"s124-runtimeclass":{"v":"1.37","on":"2026-12-21"},"s125-encryption-at-rest":{"v":"1.37","on":"2026-12-21"},"s126-runtime-alert":{"v":"1.37","on":"2026-12-21"},"s127-apiserver-bench":{"v":"1.37","on":"2026-12-21"},"s128-manifest-review":{"v":"1.37","on":"2026-12-21"},"s129-zero-downtime":{"v":"1.37","on":"2026-12-21"},"s130-cert-user":{"v":"1.37","on":"2026-12-21"},"s131-review-csrs":{"v":"1.37","on":"2026-12-21"},"s132-leaked-cert":{"v":"1.37","on":"2026-12-21"},"s133-priorityclass-policy":{"v":"1.37","on":"2026-12-21"},"s134-context-tickets":{"v":"1.37","on":"2026-12-21"},"s135-cert-group-rbac":{"v":"1.37","on":"2026-12-21"},"s136-incident-checkout":{"v":"1.37","on":"2026-12-21"},"s137-incident-render":{"v":"1.37","on":"2026-12-21"},"s138-incident-release":{"v":"1.37","on":"2026-12-21"},"s139-incident-backend":{"v":"1.37","on":"2026-12-21"},"s140-worked-imagepull":{"v":"1.37","on":"2026-12-21"},"s141-worked-selector":{"v":"1.37","on":"2026-12-21"},"s142-worked-configmap":{"v":"1.37","on":"2026-12-21"},"s143-yaml-tab":{"v":"1.37","on":"2026-12-21"},"s144-yaml-indent":{"v":"1.37","on":"2026-12-21"},"s145-yaml-apiversion":{"v":"1.37","on":"2026-12-21"},"s146-yaml-selector":{"v":"1.37","on":"2026-12-21"},"s147-gateway-canary":{"v":"1.37","on":"2026-12-21"},"s148-gateway-referencegrant":{"v":"1.37","on":"2026-12-21"},"s149-crd-schema":{"v":"1.37","on":"2026-12-21"},"s150-helm-values":{"v":"1.37","on":"2026-12-21"},"s151-audit-policy":{"v":"1.37","on":"2026-12-21"},"s152-apparmor":{"v":"1.37","on":"2026-12-21"},"s153-falco-rule":{"v":"1.37","on":"2026-12-21"},"s154-trivy-report":{"v":"1.37","on":"2026-12-21"},"s155-version-skew":{"v":"1.37","on":"2026-12-21"},"s156-ephemeral-debug":{"v":"1.37","on":"2026-12-21"},"s157-debug-copy":{"v":"1.37","on":"2026-12-21"},"s158-vap-binding":{"v":"1.37","on":"2026-12-21"},"s159-vap-rejected":{"v":"1.37","on":"2026-12-21"},"s160-pvc-expand":{"v":"1.37","on":"2026-12-21"},"s161-immutable-config":{"v":"1.37","on":"2026-12-21"},"s162-projected-volume":{"v":"1.37","on":"2026-12-21"},"s163-native-sidecar":{"v":"1.37","on":"2026-12-21"},"s164-netpol-iprange":{"v":"1.37","on":"2026-12-21"},"s165-inplace-resize":{"v":"1.37","on":"2026-12-21"},"s166-user-namespace":{"v":"1.37","on":"2026-12-21"},"s167-explain-lookup":{"v":"1.37","on":"2026-12-21"},"s168-explain-required":{"v":"1.37","on":"2026-12-21"},"s169-build-from-explain":{"v":"1.37","on":"2026-12-21"},"s170-capstone-cka":{"v":"1.37","on":"2026-12-21"},"s171-capstone-ckad":{"v":"1.37","on":"2026-12-21"},"s172-capstone-cks":{"v":"1.37","on":"2026-12-21"},"s173-scheduler-down":{"v":"1.37","on":"2026-12-21"},"s174-controller-manager":{"v":"1.37","on":"2026-12-21"},"s175-apiserver-etcd":{"v":"1.37","on":"2026-12-21"},"s176-kube-proxy-mode":{"v":"1.37","on":"2026-12-21"},"s177-cni-missing":{"v":"1.37","on":"2026-12-21"},"s178-join-token-expired":{"v":"1.37","on":"2026-12-21"},"s179-metrics-server":{"v":"1.37","on":"2026-12-21"},"s180-no-default-sc":{"v":"1.37","on":"2026-12-21"},"s181-etcd-nospace":{"v":"1.37","on":"2026-12-21"},"s182-multi-logs":{"v":"1.37","on":"2026-12-21"},"s183-events-triage":{"v":"1.37","on":"2026-12-21"},"s184-removed-apis":{"v":"1.37","on":"2026-12-21"},"s185-labels-at-scale":{"v":"1.37","on":"2026-12-21"},"s186-named-port":{"v":"1.37","on":"2026-12-21"},"s187-adapter-sidecar":{"v":"1.37","on":"2026-12-21"},"s188-kustomize-overlay":{"v":"1.37","on":"2026-12-21"},"s189-helm-reuse-values":{"v":"1.37","on":"2026-12-21"},"s190-kubelet-hardening":{"v":"1.37","on":"2026-12-21"},"s191-bench-permissions":{"v":"1.37","on":"2026-12-21"},"s192-registry-policy":{"v":"1.37","on":"2026-12-21"},"s193-seccomp-localhost":{"v":"1.37","on":"2026-12-21"},"s194-apparmor-load":{"v":"1.37","on":"2026-12-21"},"s195-falco-shadow":{"v":"1.37","on":"2026-12-21"},"s196-falco-outbound":{"v":"1.37","on":"2026-12-21"},"s197-secret-in-configmap":{"v":"1.37","on":"2026-12-21"},"s198-topology-spread":{"v":"1.37","on":"2026-12-21"},"s199-pv-node-affinity":{"v":"1.37","on":"2026-12-21"},"s200-hostport-conflict":{"v":"1.37","on":"2026-12-21"},"s201-requests-above-limits":{"v":"1.37","on":"2026-12-21"},"s202-pull-policy-never":{"v":"1.37","on":"2026-12-21"},"s203-downward-api":{"v":"1.37","on":"2026-12-21"},"s204-job-suspended":{"v":"1.37","on":"2026-12-21"},"s205-readonly-rootfs":{"v":"1.37","on":"2026-12-21"},"s206-immutable-selector":{"v":"1.37","on":"2026-12-21"},"s207-pod-immutable":{"v":"1.37","on":"2026-12-21"},"s208-sts-parallel":{"v":"1.37","on":"2026-12-21"},"s209-svc-traffic-policy":{"v":"1.37","on":"2026-12-21"},"s210-image-digest":{"v":"1.37","on":"2026-12-21"},"s211-ndots-dnsconfig":{"v":"1.37","on":"2026-12-21"},"s212-rbac-bind":{"v":"1.37","on":"2026-12-21"},"s213-sts-canary":{"v":"1.37","on":"2026-12-21"},"s214-sts-finish-rollout":{"v":"1.37","on":"2026-12-21"},"s215-admin-cert-renew":{"v":"1.37","on":"2026-12-21"},"s216-gameday-three":{"v":"1.37","on":"2026-12-21"},"s217-netpol-and-or":{"v":"1.37","on":"2026-12-21"},"s218-missing-sa-view":{"v":"1.37","on":"2026-12-21"},"s219-runasnonroot":{"v":"1.37","on":"2026-12-21"},"s220-ingress-pathtype-port":{"v":"1.37","on":"2026-12-21"},"s221-inventory-report":{"v":"1.37","on":"2026-12-21"},"s222-audit-rule-order":{"v":"1.37","on":"2026-12-21"},"s223-kubelet-hardening":{"v":"1.37","on":"2026-12-21"},"s224-helm-drift":{"v":"1.37","on":"2026-12-21"},"s225-kustomize-patch-target":{"v":"1.37","on":"2026-12-21"},"s226-ingress-to-gateway":{"v":"1.37","on":"2026-12-21"},"s227-gameday-five":{"v":"1.37","on":"2026-12-21"},"s228-gameday-cks":{"v":"1.37","on":"2026-12-21"},"s229-pending-three-causes":{"v":"1.37","on":"2026-12-21"},"s230-crashloop-three-causes":{"v":"1.37","on":"2026-12-21"},"s231-noendpoints-three-causes":{"v":"1.37","on":"2026-12-21"},"s232-configerror-three-causes":{"v":"1.37","on":"2026-12-21"},"s233-noisy-namespace":{"v":"1.37","on":"2026-12-21"},"s234-upgrade-through-pdb":{"v":"1.37","on":"2026-12-21"},"s235-half-finished-upgrade":{"v":"1.37","on":"2026-12-21"},"s236-selective-restore":{"v":"1.37","on":"2026-12-21"},"s237-observability-evidence":{"v":"1.37","on":"2026-12-21"},"s238-two-workers-four-rules":{"v":"1.37","on":"2026-12-21"},"s239-add-context-then-work":{"v":"1.37","on":"2026-12-21"},"s240-incident-checkout-down":{"v":"1.37","on":"2026-12-21"},"s241-incident-night-deploy":{"v":"1.37","on":"2026-12-21"},"s242-incident-data-tier":{"v":"1.37","on":"2026-12-21"},"s243-incident-node-trouble":{"v":"1.37","on":"2026-12-21"},"s244-pv-retain-released":{"v":"1.37","on":"2026-12-21"},"s245-legacy-master-selector":{"v":"1.37","on":"2026-12-21"},"s246-no-longlived-token":{"v":"1.37","on":"2026-12-21"},"s247-ingress-three-faults":{"v":"1.37","on":"2026-12-21"},"s248-audit-api-flood":{"v":"1.37","on":"2026-12-21"},"s249-node-autoupdate-plan":{"v":"1.37","on":"2026-12-21"},"s250-registry-rate-limit":{"v":"1.37","on":"2026-12-21"},"s251-forbid-latest":{"v":"1.37","on":"2026-12-21"},"s252-rotate-immutable-secret":{"v":"1.37","on":"2026-12-21"},"s253-came-back-source-of-truth":{"v":"1.37","on":"2026-12-21"},"s254-came-back-hpa":{"v":"1.37","on":"2026-12-21"},"s255-came-back-pipeline-file":{"v":"1.37","on":"2026-12-21"},"s256-logs-find-noisy":{"v":"1.37","on":"2026-12-21"},"s257-readiness-downstream":{"v":"1.37","on":"2026-12-21"},"s258-graceful-shutdown":{"v":"1.37","on":"2026-12-21"},"s259-crd-required-fields":{"v":"1.37","on":"2026-12-21"},"s260-crd-delete-cascade":{"v":"1.37","on":"2026-12-21"},"s261-init-order":{"v":"1.37","on":"2026-12-21"},"s262-emptydir-memory":{"v":"1.37","on":"2026-12-21"},"s263-share-process-ns":{"v":"1.37","on":"2026-12-21"},"s264-patch-level-pin":{"v":"1.37","on":"2026-12-21"},"s265-subpath-no-update":{"v":"1.37","on":"2026-12-21"},"s266-imperative-only":{"v":"1.37","on":"2026-12-21"},"s267-explain-hunt":{"v":"1.37","on":"2026-12-21"},"s268-dry-run-edit":{"v":"1.37","on":"2026-12-21"},"s269-exam-mixed-five":{"v":"1.37","on":"2026-12-21"},"s270-paused-rollout":{"v":"1.37","on":"2026-12-21"},"s271-cpu-throttle":{"v":"1.37","on":"2026-12-21"},"s272-secret-env-vs-volume":{"v":"1.37","on":"2026-12-21"},"s273-netpol-blocks-dns":{"v":"1.37","on":"2026-12-21"},"s274-netpol-namespace-label":{"v":"1.37","on":"2026-12-21"},"s275-daemonset-comes-back":{"v":"1.37","on":"2026-12-21"},"s276-orphan-owner":{"v":"1.37","on":"2026-12-21"},"s277-pdb-statefulset-drain":{"v":"1.37","on":"2026-12-21"}};
+  KL.reviewed = {"s01-pending-cpu":{"v":"1.37","on":"2026-12-24"},"s02-imagepull":{"v":"1.37","on":"2026-12-24"},"s03-oomkilled":{"v":"1.37","on":"2026-12-24"},"s04-no-endpoints":{"v":"1.37","on":"2026-12-24"},"s05-config-error":{"v":"1.37","on":"2026-12-24"},"s06-rollout-rollback":{"v":"1.37","on":"2026-12-24"},"s07-scheduling":{"v":"1.37","on":"2026-12-24"},"s08-probes":{"v":"1.37","on":"2026-12-24"},"s09-jobs":{"v":"1.37","on":"2026-12-24"},"s10-sidecar":{"v":"1.37","on":"2026-12-24"},"s11-rbac-sa":{"v":"1.37","on":"2026-12-24"},"s12-netpol-isolate":{"v":"1.37","on":"2026-12-24"},"s13-pvc-pending":{"v":"1.37","on":"2026-12-24"},"s14-statefulset-pvc":{"v":"1.37","on":"2026-12-24"},"s15-quota-limits":{"v":"1.37","on":"2026-12-24"},"s16-hpa":{"v":"1.37","on":"2026-12-24"},"s17-drain-cordon":{"v":"1.37","on":"2026-12-24"},"s18-secret-env":{"v":"1.37","on":"2026-12-24"},"s19-ingress":{"v":"1.37","on":"2026-12-24"},"s20-pdb-spread":{"v":"1.37","on":"2026-12-24"},"s21-psa-restricted":{"v":"1.37","on":"2026-12-24"},"s22-sa-token":{"v":"1.37","on":"2026-12-24"},"s23-gateway-api":{"v":"1.37","on":"2026-12-24"},"s24-crd":{"v":"1.37","on":"2026-12-24"},"s25-kustomize":{"v":"1.37","on":"2026-12-24"},"s26-multitenant":{"v":"1.37","on":"2026-12-24"},"s27-image-scan":{"v":"1.37","on":"2026-12-24"},"s28-incident":{"v":"1.37","on":"2026-12-24"},"s29-svc-targetport":{"v":"1.37","on":"2026-12-24"},"s30-wrong-namespace":{"v":"1.37","on":"2026-12-24"},"s31-init-container":{"v":"1.37","on":"2026-12-24"},"s32-cm-env-missing":{"v":"1.37","on":"2026-12-24"},"s33-cm-volume":{"v":"1.37","on":"2026-12-24"},"s34-nodeselector":{"v":"1.37","on":"2026-12-24"},"s35-taint-toleration":{"v":"1.37","on":"2026-12-24"},"s36-node-affinity":{"v":"1.37","on":"2026-12-24"},"s37-pod-antiaffinity":{"v":"1.37","on":"2026-12-24"},"s38-memory-too-high":{"v":"1.37","on":"2026-12-24"},"s39-rollout-revision":{"v":"1.37","on":"2026-12-24"},"s40-cronjob-fix":{"v":"1.37","on":"2026-12-24"},"s41-job-bad-image":{"v":"1.37","on":"2026-12-24"},"s42-daemonset-all-nodes":{"v":"1.37","on":"2026-12-24"},"s43-headless-service":{"v":"1.37","on":"2026-12-24"},"s44-static-pv":{"v":"1.37","on":"2026-12-24"},"s45-hpa-wrong-target":{"v":"1.37","on":"2026-12-24"},"s46-pdb-blocks-drain":{"v":"1.37","on":"2026-12-24"},"s47-limitrange-max":{"v":"1.37","on":"2026-12-24"},"s48-quota-pods":{"v":"1.37","on":"2026-12-24"},"s49-clusterrole-nodes":{"v":"1.37","on":"2026-12-24"},"s50-rolebinding-wrong-role":{"v":"1.37","on":"2026-12-24"},"s51-netpol-egress":{"v":"1.37","on":"2026-12-24"},"s52-netpol-namespace":{"v":"1.37","on":"2026-12-24"},"s53-psa-baseline":{"v":"1.37","on":"2026-12-24"},"s54-hostpath-baseline":{"v":"1.37","on":"2026-12-24"},"s55-image-pull-secret":{"v":"1.37","on":"2026-12-24"},"s56-rollout-restart-secret":{"v":"1.37","on":"2026-12-24"},"s57-ingress-tls":{"v":"1.37","on":"2026-12-24"},"s58-nodeport-fixed":{"v":"1.37","on":"2026-12-24"},"s59-externalname":{"v":"1.37","on":"2026-12-24"},"s60-canary-weights":{"v":"1.37","on":"2026-12-24"},"s61-blue-green":{"v":"1.37","on":"2026-12-24"},"s62-kustomize-images":{"v":"1.37","on":"2026-12-24"},"s63-etcd-backup":{"v":"1.37","on":"2026-12-24"},"s64-jsonpath-nodes":{"v":"1.37","on":"2026-12-24"},"s65-custom-columns":{"v":"1.37","on":"2026-12-24"},"s66-imperative-speedrun":{"v":"1.37","on":"2026-12-24"},"s67-find-restarts":{"v":"1.37","on":"2026-12-24"},"s68-multi-ns-cleanup":{"v":"1.37","on":"2026-12-24"},"s69-stuck-terminating":{"v":"1.37","on":"2026-12-24"},"s70-kubelet-down":{"v":"1.37","on":"2026-12-24"},"s71-kubelet-swap":{"v":"1.37","on":"2026-12-24"},"s72-dead-webhook":{"v":"1.37","on":"2026-12-24"},"s73-expired-certs":{"v":"1.37","on":"2026-12-24"},"s74-privileged-hunt":{"v":"1.37","on":"2026-12-24"},"s75-rbac-least-privilege":{"v":"1.37","on":"2026-12-24"},"s76-image-hygiene":{"v":"1.37","on":"2026-12-24"},"s77-hardened-pod":{"v":"1.37","on":"2026-12-24"},"s78-default-sa-admin":{"v":"1.37","on":"2026-12-24"},"s79-kubeadm-upgrade":{"v":"1.37","on":"2026-12-24"},"s80-node-replace":{"v":"1.37","on":"2026-12-24"},"s81-disk-pressure":{"v":"1.37","on":"2026-12-24"},"s82-coredns-down":{"v":"1.37","on":"2026-12-24"},"s83-lb-pending":{"v":"1.37","on":"2026-12-24"},"s84-service-ladder":{"v":"1.37","on":"2026-12-24"},"s85-priority-preemption":{"v":"1.37","on":"2026-12-24"},"s86-qos-eviction":{"v":"1.37","on":"2026-12-24"},"s87-rightsizing":{"v":"1.37","on":"2026-12-24"},"s88-hpa-vs-quota":{"v":"1.37","on":"2026-12-24"},"s89-context-namespace":{"v":"1.37","on":"2026-12-24"},"s90-wrong-context":{"v":"1.37","on":"2026-12-24"},"s91-black-friday":{"v":"1.37","on":"2026-12-24"},"s92-silent-database":{"v":"1.37","on":"2026-12-24"},"s93-release-gone-wrong":{"v":"1.37","on":"2026-12-24"},"s94-capacity-crunch":{"v":"1.37","on":"2026-12-24"},"s95-pi-day-replay":{"v":"1.37","on":"2026-12-24"},"s96-two-nodes-down":{"v":"1.37","on":"2026-12-24"},"s97-pv-retain":{"v":"1.37","on":"2026-12-24"},"s98-drain-bare-pod":{"v":"1.37","on":"2026-12-24"},"s99-noexecute-eviction":{"v":"1.37","on":"2026-12-24"},"s100-hpa-unknown":{"v":"1.37","on":"2026-12-24"},"s101-clusterrole-reuse":{"v":"1.37","on":"2026-12-24"},"s102-httproute-fix":{"v":"1.37","on":"2026-12-24"},"s103-job-parallel":{"v":"1.37","on":"2026-12-24"},"s104-cronjob-policy":{"v":"1.37","on":"2026-12-24"},"s105-startup-probe":{"v":"1.37","on":"2026-12-24"},"s106-config-injection":{"v":"1.37","on":"2026-12-24"},"s107-rolling-strategy":{"v":"1.37","on":"2026-12-24"},"s108-old-apiversion":{"v":"1.37","on":"2026-12-24"},"s109-seccomp-default":{"v":"1.37","on":"2026-12-24"},"s110-default-deny":{"v":"1.37","on":"2026-12-24"},"s111-secret-volume":{"v":"1.37","on":"2026-12-24"},"s112-audit-hunt":{"v":"1.37","on":"2026-12-24"},"s113-open-binding":{"v":"1.37","on":"2026-12-24"},"s114-psa-rollout":{"v":"1.37","on":"2026-12-24"},"s115-etcd-restore":{"v":"1.37","on":"2026-12-24"},"s116-static-pod":{"v":"1.37","on":"2026-12-24"},"s117-corefile":{"v":"1.37","on":"2026-12-24"},"s118-sts-scale-down":{"v":"1.37","on":"2026-12-24"},"s119-quota-limitrange":{"v":"1.37","on":"2026-12-24"},"s120-ambassador":{"v":"1.37","on":"2026-12-24"},"s121-config-reload":{"v":"1.37","on":"2026-12-24"},"s122-job-backoff":{"v":"1.37","on":"2026-12-24"},"s123-helm-rollback":{"v":"1.37","on":"2026-12-24"},"s124-runtimeclass":{"v":"1.37","on":"2026-12-24"},"s125-encryption-at-rest":{"v":"1.37","on":"2026-12-24"},"s126-runtime-alert":{"v":"1.37","on":"2026-12-24"},"s127-apiserver-bench":{"v":"1.37","on":"2026-12-24"},"s128-manifest-review":{"v":"1.37","on":"2026-12-24"},"s129-zero-downtime":{"v":"1.37","on":"2026-12-24"},"s130-cert-user":{"v":"1.37","on":"2026-12-24"},"s131-review-csrs":{"v":"1.37","on":"2026-12-24"},"s132-leaked-cert":{"v":"1.37","on":"2026-12-24"},"s133-priorityclass-policy":{"v":"1.37","on":"2026-12-24"},"s134-context-tickets":{"v":"1.37","on":"2026-12-24"},"s135-cert-group-rbac":{"v":"1.37","on":"2026-12-24"},"s136-incident-checkout":{"v":"1.37","on":"2026-12-24"},"s137-incident-render":{"v":"1.37","on":"2026-12-24"},"s138-incident-release":{"v":"1.37","on":"2026-12-24"},"s139-incident-backend":{"v":"1.37","on":"2026-12-24"},"s140-worked-imagepull":{"v":"1.37","on":"2026-12-24"},"s141-worked-selector":{"v":"1.37","on":"2026-12-24"},"s142-worked-configmap":{"v":"1.37","on":"2026-12-24"},"s143-yaml-tab":{"v":"1.37","on":"2026-12-24"},"s144-yaml-indent":{"v":"1.37","on":"2026-12-24"},"s145-yaml-apiversion":{"v":"1.37","on":"2026-12-24"},"s146-yaml-selector":{"v":"1.37","on":"2026-12-24"},"s147-gateway-canary":{"v":"1.37","on":"2026-12-24"},"s148-gateway-referencegrant":{"v":"1.37","on":"2026-12-24"},"s149-crd-schema":{"v":"1.37","on":"2026-12-24"},"s150-helm-values":{"v":"1.37","on":"2026-12-24"},"s151-audit-policy":{"v":"1.37","on":"2026-12-24"},"s152-apparmor":{"v":"1.37","on":"2026-12-24"},"s153-falco-rule":{"v":"1.37","on":"2026-12-24"},"s154-trivy-report":{"v":"1.37","on":"2026-12-24"},"s155-version-skew":{"v":"1.37","on":"2026-12-24"},"s156-ephemeral-debug":{"v":"1.37","on":"2026-12-24"},"s157-debug-copy":{"v":"1.37","on":"2026-12-24"},"s158-vap-binding":{"v":"1.37","on":"2026-12-24"},"s159-vap-rejected":{"v":"1.37","on":"2026-12-24"},"s160-pvc-expand":{"v":"1.37","on":"2026-12-24"},"s161-immutable-config":{"v":"1.37","on":"2026-12-24"},"s162-projected-volume":{"v":"1.37","on":"2026-12-24"},"s163-native-sidecar":{"v":"1.37","on":"2026-12-24"},"s164-netpol-iprange":{"v":"1.37","on":"2026-12-24"},"s165-inplace-resize":{"v":"1.37","on":"2026-12-24"},"s166-user-namespace":{"v":"1.37","on":"2026-12-24"},"s167-explain-lookup":{"v":"1.37","on":"2026-12-24"},"s168-explain-required":{"v":"1.37","on":"2026-12-24"},"s169-build-from-explain":{"v":"1.37","on":"2026-12-24"},"s170-capstone-cka":{"v":"1.37","on":"2026-12-24"},"s171-capstone-ckad":{"v":"1.37","on":"2026-12-24"},"s172-capstone-cks":{"v":"1.37","on":"2026-12-24"},"s173-scheduler-down":{"v":"1.37","on":"2026-12-24"},"s174-controller-manager":{"v":"1.37","on":"2026-12-24"},"s175-apiserver-etcd":{"v":"1.37","on":"2026-12-24"},"s176-kube-proxy-mode":{"v":"1.37","on":"2026-12-24"},"s177-cni-missing":{"v":"1.37","on":"2026-12-24"},"s178-join-token-expired":{"v":"1.37","on":"2026-12-24"},"s179-metrics-server":{"v":"1.37","on":"2026-12-24"},"s180-no-default-sc":{"v":"1.37","on":"2026-12-24"},"s181-etcd-nospace":{"v":"1.37","on":"2026-12-24"},"s182-multi-logs":{"v":"1.37","on":"2026-12-24"},"s183-events-triage":{"v":"1.37","on":"2026-12-24"},"s184-removed-apis":{"v":"1.37","on":"2026-12-24"},"s185-labels-at-scale":{"v":"1.37","on":"2026-12-24"},"s186-named-port":{"v":"1.37","on":"2026-12-24"},"s187-adapter-sidecar":{"v":"1.37","on":"2026-12-24"},"s188-kustomize-overlay":{"v":"1.37","on":"2026-12-24"},"s189-helm-reuse-values":{"v":"1.37","on":"2026-12-24"},"s190-kubelet-hardening":{"v":"1.37","on":"2026-12-24"},"s191-bench-permissions":{"v":"1.37","on":"2026-12-24"},"s192-registry-policy":{"v":"1.37","on":"2026-12-24"},"s193-seccomp-localhost":{"v":"1.37","on":"2026-12-24"},"s194-apparmor-load":{"v":"1.37","on":"2026-12-24"},"s195-falco-shadow":{"v":"1.37","on":"2026-12-24"},"s196-falco-outbound":{"v":"1.37","on":"2026-12-24"},"s197-secret-in-configmap":{"v":"1.37","on":"2026-12-24"},"s198-topology-spread":{"v":"1.37","on":"2026-12-24"},"s199-pv-node-affinity":{"v":"1.37","on":"2026-12-24"},"s200-hostport-conflict":{"v":"1.37","on":"2026-12-24"},"s201-requests-above-limits":{"v":"1.37","on":"2026-12-24"},"s202-pull-policy-never":{"v":"1.37","on":"2026-12-24"},"s203-downward-api":{"v":"1.37","on":"2026-12-24"},"s204-job-suspended":{"v":"1.37","on":"2026-12-24"},"s205-readonly-rootfs":{"v":"1.37","on":"2026-12-24"},"s206-immutable-selector":{"v":"1.37","on":"2026-12-24"},"s207-pod-immutable":{"v":"1.37","on":"2026-12-24"},"s208-sts-parallel":{"v":"1.37","on":"2026-12-24"},"s209-svc-traffic-policy":{"v":"1.37","on":"2026-12-24"},"s210-image-digest":{"v":"1.37","on":"2026-12-24"},"s211-ndots-dnsconfig":{"v":"1.37","on":"2026-12-24"},"s212-rbac-bind":{"v":"1.37","on":"2026-12-24"},"s213-sts-canary":{"v":"1.37","on":"2026-12-24"},"s214-sts-finish-rollout":{"v":"1.37","on":"2026-12-24"},"s215-admin-cert-renew":{"v":"1.37","on":"2026-12-24"},"s216-gameday-three":{"v":"1.37","on":"2026-12-24"},"s217-netpol-and-or":{"v":"1.37","on":"2026-12-24"},"s218-missing-sa-view":{"v":"1.37","on":"2026-12-24"},"s219-runasnonroot":{"v":"1.37","on":"2026-12-24"},"s220-ingress-pathtype-port":{"v":"1.37","on":"2026-12-24"},"s221-inventory-report":{"v":"1.37","on":"2026-12-24"},"s222-audit-rule-order":{"v":"1.37","on":"2026-12-24"},"s223-kubelet-hardening":{"v":"1.37","on":"2026-12-24"},"s224-helm-drift":{"v":"1.37","on":"2026-12-24"},"s225-kustomize-patch-target":{"v":"1.37","on":"2026-12-24"},"s226-ingress-to-gateway":{"v":"1.37","on":"2026-12-24"},"s227-gameday-five":{"v":"1.37","on":"2026-12-24"},"s228-gameday-cks":{"v":"1.37","on":"2026-12-24"},"s229-pending-three-causes":{"v":"1.37","on":"2026-12-24"},"s230-crashloop-three-causes":{"v":"1.37","on":"2026-12-24"},"s231-noendpoints-three-causes":{"v":"1.37","on":"2026-12-24"},"s232-configerror-three-causes":{"v":"1.37","on":"2026-12-24"},"s233-noisy-namespace":{"v":"1.37","on":"2026-12-24"},"s234-upgrade-through-pdb":{"v":"1.37","on":"2026-12-24"},"s235-half-finished-upgrade":{"v":"1.37","on":"2026-12-24"},"s236-selective-restore":{"v":"1.37","on":"2026-12-24"},"s237-observability-evidence":{"v":"1.37","on":"2026-12-24"},"s238-two-workers-four-rules":{"v":"1.37","on":"2026-12-24"},"s239-add-context-then-work":{"v":"1.37","on":"2026-12-24"},"s240-incident-checkout-down":{"v":"1.37","on":"2026-12-24"},"s241-incident-night-deploy":{"v":"1.37","on":"2026-12-24"},"s242-incident-data-tier":{"v":"1.37","on":"2026-12-24"},"s243-incident-node-trouble":{"v":"1.37","on":"2026-12-24"},"s244-pv-retain-released":{"v":"1.37","on":"2026-12-24"},"s245-legacy-master-selector":{"v":"1.37","on":"2026-12-24"},"s246-no-longlived-token":{"v":"1.37","on":"2026-12-24"},"s247-ingress-three-faults":{"v":"1.37","on":"2026-12-24"},"s248-audit-api-flood":{"v":"1.37","on":"2026-12-24"},"s249-node-autoupdate-plan":{"v":"1.37","on":"2026-12-24"},"s250-registry-rate-limit":{"v":"1.37","on":"2026-12-24"},"s251-forbid-latest":{"v":"1.37","on":"2026-12-24"},"s252-rotate-immutable-secret":{"v":"1.37","on":"2026-12-24"},"s253-came-back-source-of-truth":{"v":"1.37","on":"2026-12-24"},"s254-came-back-hpa":{"v":"1.37","on":"2026-12-24"},"s255-came-back-pipeline-file":{"v":"1.37","on":"2026-12-24"},"s256-logs-find-noisy":{"v":"1.37","on":"2026-12-24"},"s257-readiness-downstream":{"v":"1.37","on":"2026-12-24"},"s258-graceful-shutdown":{"v":"1.37","on":"2026-12-24"},"s259-crd-required-fields":{"v":"1.37","on":"2026-12-24"},"s260-crd-delete-cascade":{"v":"1.37","on":"2026-12-24"},"s261-init-order":{"v":"1.37","on":"2026-12-24"},"s262-emptydir-memory":{"v":"1.37","on":"2026-12-24"},"s263-share-process-ns":{"v":"1.37","on":"2026-12-24"},"s264-patch-level-pin":{"v":"1.37","on":"2026-12-24"},"s265-subpath-no-update":{"v":"1.37","on":"2026-12-24"},"s266-imperative-only":{"v":"1.37","on":"2026-12-24"},"s267-explain-hunt":{"v":"1.37","on":"2026-12-24"},"s268-dry-run-edit":{"v":"1.37","on":"2026-12-24"},"s269-exam-mixed-five":{"v":"1.37","on":"2026-12-24"},"s270-paused-rollout":{"v":"1.37","on":"2026-12-24"},"s271-cpu-throttle":{"v":"1.37","on":"2026-12-24"},"s272-secret-env-vs-volume":{"v":"1.37","on":"2026-12-24"},"s273-netpol-blocks-dns":{"v":"1.37","on":"2026-12-24"},"s274-netpol-namespace-label":{"v":"1.37","on":"2026-12-24"},"s275-daemonset-comes-back":{"v":"1.37","on":"2026-12-24"},"s276-orphan-owner":{"v":"1.37","on":"2026-12-24"},"s277-pdb-statefulset-drain":{"v":"1.37","on":"2026-12-24"},"s278-linux-find-logs":{"v":"1.37","on":"2026-12-24"},"s279-linux-permissions":{"v":"1.37","on":"2026-12-24"},"s280-linux-tar-backup":{"v":"1.37","on":"2026-12-24"},"s281-linux-access-log":{"v":"1.37","on":"2026-12-24"},"s282-policy-read":{"v":"1.37","on":"2026-12-24"},"s283-policy-write":{"v":"1.37","on":"2026-12-24"}};
   KL.reviewedFor = "1.37";
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -21004,7 +21228,7 @@ EOF`] }),
 
 </script>
 <script>/* assets/js/live2.js */
-/* Live cluster extras for the lab screen, plus XP, the Kubo coach and colour packs.
+/* Live cluster extras for the lab screen, plus XP, the Fixbot coach (see cast.js) and colour packs.
    Diagram: a pulse on failing pods, OOM pop,
    the reason each node was rejected for a Pending pod, service traffic lines (with near-miss label hints),
    a packet trail for exec+wget/curl tests, and a "cluster healthy" sweep.
@@ -21159,46 +21383,47 @@ EOF`] }),
   window.addEventListener('kl:page', function () { setTimeout(xpChip, 100); });
   setTimeout(xpCheck, 400);
 
-  // ── 5. Kubo, the optional coach ──
-  var FACE = { idle: 'M20 38 q8 6 16 0', happy: 'M18 36 q10 12 20 0', think: 'M22 40 h12', oops: 'M20 42 q8 -6 16 0' };
+  // ── 5. Fixbot, the optional coach (the cast switch lives in cast.js) ──
+  var FACE = { idle: 'M20 40 q8 5 16 0', happy: 'M18 38 q10 11 20 0', think: 'M22 42 h12', oops: 'M20 44 q8 -6 16 0' };
   function kuboOn() { return ls('kubebreak:kubo') !== 'off'; }
-  function kuboSvg() { return '<svg viewBox="0 0 56 60" width="52" height="56" aria-hidden="true" focusable="false"><line x1="28" y1="6" x2="28" y2="13" stroke="#5eead4" stroke-width="2"/><circle cx="28" cy="5" r="3.5" fill="#fbbf24" class="l2-kb-ant"/><rect x="6" y="13" width="44" height="38" rx="14" fill="#0f766e" stroke="#5eead4" stroke-width="2"/><g class="l2-kb-eyes"><circle cx="20" cy="29" r="4.2" fill="#f0fdfa"/><circle cx="36" cy="29" r="4.2" fill="#f0fdfa"/><circle cx="21" cy="29.5" r="1.8" fill="#042f2e"/><circle cx="37" cy="29.5" r="1.8" fill="#042f2e"/></g><path class="l2-kb-m" d="' + FACE.idle + '" stroke="#f0fdfa" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect x="14" y="51" width="9" height="6" rx="3" fill="#0f766e"/><rect x="33" y="51" width="9" height="6" rx="3" fill="#0f766e"/></svg>'; }
+  function kuboSvg() { return KL.cast && KL.cast.fixbot ? KL.cast.fixbot() : ''; }
   function kuboEl() {
     var k = $('l2Kubo'); if (k) return k;
     k = document.createElement('div'); k.id = 'l2Kubo'; k.className = 'l2-kubo'; k.dataset.mood = 'idle';
-    k.innerHTML = '<div class="l2-kb-bub" id="l2Kb" role="status" aria-live="polite" hidden></div><button type="button" class="l2-kb-btn" id="l2KbBtn" aria-label="Kubo, your coach. Press to hear the last tip.">' + kuboSvg() + '</button><button type="button" class="l2-kb-hide" id="l2KbHide" aria-label="Hide Kubo" title="Hide Kubo">✕</button>';
+    k.innerHTML = '<div class="l2-kb-bub" id="l2Kb" role="status" aria-live="polite" hidden></div><button type="button" class="l2-kb-btn" id="l2KbBtn" aria-label="Fixbot, your coach. Press to hear the last tip.">' + kuboSvg() + '</button><button type="button" class="l2-kb-hide" id="l2KbHide" aria-label="Hide Fixbot" title="Hide Fixbot">✕</button>';
     document.body.appendChild(k);
-    k.querySelector('#l2KbBtn').onclick = function () { var r = run(); say(r && r.l2 && r.l2.lastTip || 'Tip: get, describe, then change one thing at a time.', 'idle'); };
-    k.querySelector('#l2KbHide').onclick = function () { ls('kubebreak:kubo', 'off'); syncKubo(); var c = $('l2KuboOn'); if (c) c.checked = false; };
+    k.querySelector('#l2KbBtn').onclick = function () { var r = run(); say(r && r.l2 && r.l2.lastTip || 'Tip: get, describe, change one thing at a time.', 'idle'); };
+    k.querySelector('#l2KbHide').onclick = function () { KL.cast.set(false); };
     return k;
   }
   function mood(m, ms) { var k = $('l2Kubo'); if (!k) return; k.dataset.mood = m; var p = k.querySelector('.l2-kb-m'); if (p) p.setAttribute('d', FACE[m] || FACE.idle); clearTimeout(mood.t); if (m !== 'idle') mood.t = setTimeout(function () { mood('idle'); }, ms || 4200); }
   function say(text, m) { var r = run(); if (!kuboOn() || !r || r.mode !== 'learn') return; var k = kuboEl(), b = $('l2Kb'); if (r.l2) r.l2.lastTip = text; b.hidden = false; k.classList.add('talk'); b.textContent = text; mood(m || 'idle'); clearTimeout(say.t); say.t = setTimeout(function () { b.hidden = true; k.classList.remove('talk'); }, 9000); }
   function syncKubo() { var r = run(), k = $('l2Kubo'), on = kuboOn() && r && r.mode === 'learn' && $('labRunner') && $('labRunner').offsetParent; if (on) kuboEl(); else if (k) k.remove(); }
   function tipOnce(key, text, m) { var r = run(); if (!r) return; var S = st(r); if (S.tips[key]) return; S.tips[key] = 1; say(text, m); }
-  function idleArm() { clearTimeout(idleArm.t); idleArm.t = setTimeout(function () { var r = run(); if (r && r.mode === 'learn' && $('labRunner') && $('labRunner').offsetParent) tipOnce('idle' + Math.floor(Date.now() / 240000), 'Stuck? Take it in order: get, describe, read the Events, change one thing, then Check.', 'think'); }, 90000); }
+  function idleArm() { clearTimeout(idleArm.t); idleArm.t = setTimeout(function () { var r = run(); if (r && r.mode === 'learn' && $('labRunner') && $('labRunner').offsetParent) tipOnce('idle' + Math.floor(Date.now() / 240000), 'Stuck? get, describe, read Events, change one thing, Check.', 'think'); }, 90000); }
+  window.addEventListener('kl:cast', function () { syncKubo(); var c = $('l2KuboOn'); if (c) c.checked = kuboOn(); });
   window.addEventListener('kl:runner', function () { setTimeout(function () { syncKubo(); toolsToggle(); idleArm(); }, 500); });
   window.addEventListener('kl:page', function (e) { if (e.detail && e.detail.name !== 'lab') { var k = $('l2Kubo'); if (k) k.remove(); clearTimeout(idleArm.t); } });
   window.addEventListener('kl:cmd', function (e) {
     idleArm(); var d = e.detail || {}, res = d.res || {}, out = (res.stdout || '') + '\n' + (res.stderr || '');
-    if (/CrashLoopBackOff/.test(out)) tipOnce('crash', 'CrashLoopBackOff: the container keeps dying. Logs of the previous run (--previous) usually say why.', 'think');
-    else if (/ImagePullBackOff|ErrImagePull/.test(out)) tipOnce('pull', 'Image pull problem: describe the pod and read the Events at the bottom for the exact reason.', 'think');
-    else if (/\bPending\b/.test(out) && /get pods?|get po\b/.test(d.line || '')) tipOnce('pend', 'A Pending pod has not been placed yet. Describe it: the scheduler writes the reason in Events.', 'think');
-    else if (res.code && /forbidden/i.test(res.stderr || '')) tipOnce('forb', 'Forbidden means RBAC. Try: kubectl auth can-i <verb> <resource> and look at the Role and RoleBinding.', 'oops');
-    else if (res.code && /not ?found/i.test(res.stderr || '')) tipOnce('nf', 'Not found. Check the namespace (-n) or list the kind with -A to see where it lives.', 'oops');
-    else if (res.code && /unknown field|error validating|invalid/i.test(res.stderr || '')) tipOnce('inv', 'The manifest was rejected. kubectl explain <kind>.<field> shows the valid fields and types.', 'oops');
+    if (/CrashLoopBackOff/.test(out)) tipOnce('crash', 'CrashLoopBackOff: read the logs with --previous.', 'think');
+    else if (/ImagePullBackOff|ErrImagePull/.test(out)) tipOnce('pull', 'Image pull problem: describe the pod, read Events.', 'think');
+    else if (/\bPending\b/.test(out) && /get pods?|get po\b/.test(d.line || '')) tipOnce('pend', 'Pending: describe the pod. Events say why.', 'think');
+    else if (res.code && /forbidden/i.test(res.stderr || '')) tipOnce('forb', 'Forbidden is RBAC. Try kubectl auth can-i.', 'oops');
+    else if (res.code && /not ?found/i.test(res.stderr || '')) tipOnce('nf', 'Not found: check the namespace with -n or -A.', 'oops');
+    else if (res.code && /unknown field|error validating|invalid/i.test(res.stderr || '')) tipOnce('inv', 'Manifest rejected: kubectl explain shows valid fields.', 'oops');
   });
   window.addEventListener('kl:check', function (e) {
     var r = e.detail && e.detail.run, res = e.detail && e.detail.res; if (!r || !res || r.mode !== 'learn') return; var S = st(r), now = res.tasks.filter(function (t) { return t.ok; }).length;
-    if (res.ok) { say('All tasks pass. Open the debrief to see what the fix was really about.', 'happy'); S.fails = 0; }
+    if (res.ok) { say('All pass. Open the debrief to see why.', 'happy'); S.fails = 0; }
     else if (S.okN != null && now > S.okN) { say('Nice, another task passes.', 'happy'); S.fails = 0; }
-    else if (S.okN != null && now <= S.okN) { S.fails++; if (S.fails >= 2) say('Two checks in a row without progress. Re-read the failing line under the task, or open a hint.', 'think'); }
+    else if (S.okN != null && now <= S.okN) { S.fails++; if (S.fails >= 2) say('No progress twice. Re-read the failing line or open a hint.', 'think'); }
     S.okN = now;
   });
   function toolsToggle() {
     var p = document.querySelector('.lr-tools-panel'); if (!p || $('l2KuboOn')) return;
-    var l = document.createElement('label'); l.className = 'l2-kt'; l.innerHTML = '<input type="checkbox" id="l2KuboOn"> Show Kubo, the coach';
-    p.appendChild(l); var c = l.firstChild; c.checked = kuboOn(); c.onchange = function () { ls('kubebreak:kubo', c.checked ? 'on' : 'off'); syncKubo(); if (c.checked) say('Hi, I am Kubo. I only give nudges, never the answer.', 'happy'); };
+    var l = document.createElement('label'); l.className = 'l2-kt'; l.innerHTML = '<input type="checkbox" id="l2KuboOn"> Show the cast (Fixbot, Kuro, Shelly)';
+    p.appendChild(l); var c = l.firstChild; c.checked = kuboOn(); c.onchange = function () { KL.cast.set(c.checked); if (c.checked) say('Hi, I am Fixbot. Nudges only, never the answer.', 'happy'); };
   }
 
   // ── 6. colour packs: Terminal (dark base) and Paper (light base) ──
@@ -21261,6 +21486,7 @@ EOF`] }),
     var list = $('ilabsList'); if (!list) return; var n = 0, tot = 0;
     list.querySelectorAll('.ilab-card[data-id]').forEach(function (c) { var l = KL.Labs.byId[c.dataset.id]; tot++; var ok = !l || CH.f === 'all' || chipMatch(l, CH.f); c.hidden = !ok; if (ok) n++; });
     var st = $('l2ChipN'); if (st) st.textContent = CH.f === 'all' ? '' : 'Showing ' + n + ' of ' + tot + ' labs.';
+    var em = $('l2Empty'); if (n === 0 && tot > 0) { if (!em) { em = document.createElement('div'); em.id = 'l2Empty'; list.parentNode.insertBefore(em, list); } em.innerHTML = KL.cast ? KL.cast.empty('No labs match this filter.') : '<p>No labs match this filter.</p>'; } else if (em) em.remove();
   }
   function chips() {
     var tb = document.querySelector('.labs-toolbar'); if (!tb || $('l2Chips')) return;
@@ -21419,6 +21645,143 @@ EOF`] }),
 
   KL.friendly = { explain: explain, cands: cands, chipMatch: chipMatch, CHIPS: CHIPS };
 })();
+
+</script>
+<script>/* assets/js/cast.js */
+/* The KubeBreak cast: three original characters, each with one job.
+   Fixbot (robot)  - the coach in the corner and the "fixed" moment when every check passes.
+   Kuro (cat)      - the "something broke" moment when a lab starts.
+   Shelly (crab)   - the face of the brand: home page, 404, empty states.
+   Rules: Learn mode only for the lab moments, never in Exam or Real mode, no moments on phones,
+   no speech longer than a short line, nothing animates under data-motion=off or prefers-reduced-motion,
+   and one switch (kubebreak:kubo) turns the whole cast off. */
+(function (root) {
+  'use strict';
+  var KL = root.KL = root.KL || {};
+  var KEY = 'kubebreak:kubo';
+  function $(id) { return document.getElementById(id); }
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { /* storage may be blocked */ } return null; }
+  function on() { return ls(KEY) !== 'off'; }
+  function reduced() { return document.documentElement.getAttribute('data-motion') === 'off' || (root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  function wide() { return !root.matchMedia || root.matchMedia('(min-width: 761px)').matches; }
+  function run() { return KL.runner && KL.runner.cur && KL.runner.cur(); }
+  function set(v) { ls(KEY, v ? 'on' : 'off'); root.dispatchEvent(new CustomEvent('kl:cast', { detail: { on: !!v } })); }
+
+  // ── drawings ──
+  var FACE = { idle: 'M20 40 q8 5 16 0', happy: 'M18 38 q10 11 20 0', think: 'M22 42 h12', oops: 'M20 44 q8 -6 16 0' };
+  /* Fixbot as the coach (56x60). Keeps the l2-kb-* hooks that the coach code uses. */
+  function fixbot() {
+    return '<svg viewBox="0 0 56 60" width="52" height="56" aria-hidden="true" focusable="false">' +
+      '<line x1="28" y1="6" x2="28" y2="13" stroke="#4a5f85" stroke-width="2"/><circle cx="28" cy="5" r="3.5" fill="#c9a24b" class="l2-kb-ant"/>' +
+      '<rect x="6" y="13" width="44" height="40" rx="15" fill="#2b3a55" stroke="#5c6f96" stroke-width="2"/>' +
+      '<rect x="11" y="19" width="34" height="18" rx="9" fill="#0b1220"/>' +
+      '<g class="l2-kb-eyes"><circle cx="21" cy="28" r="3.6" fill="#5dcaa5"/><circle cx="35" cy="28" r="3.6" fill="#5dcaa5"/></g>' +
+      '<path class="l2-kb-m" d="' + FACE.idle + '" stroke="#5dcaa5" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
+      '<circle cx="28" cy="49" r="1.8" fill="#c9a24b"/></svg>';
+  }
+  /* Shelly: a hermit crab whose shell is a shipping container (120x120). */
+  function shelly(cls) {
+    return '<svg class="' + (cls || '') + '" viewBox="0 0 120 120" aria-hidden="true" focusable="false">' +
+      '<g class="cs-walk"><g class="cs-stalk"><line x1="72" y1="78" x2="76" y2="62" stroke="#993c1d" stroke-width="3" stroke-linecap="round"/><circle cx="76" cy="60" r="6" fill="#fff" stroke="#993c1d" stroke-width="2"/><circle cx="78" cy="60" r="2.5" fill="#2b1a12"/></g>' +
+      '<g class="cs-stalk cs-d"><line x1="86" y1="80" x2="92" y2="66" stroke="#993c1d" stroke-width="3" stroke-linecap="round"/><circle cx="92" cy="64" r="6" fill="#fff" stroke="#993c1d" stroke-width="2"/><circle cx="94" cy="64" r="2.5" fill="#2b1a12"/></g>' +
+      '<path d="M62 100Q62 82 82 80Q104 80 104 100Z" fill="#f0997b" stroke="#993c1d" stroke-width="2.5"/>' +
+      '<g class="cs-claw"><path d="M96 88L108 82Q114 80 112 88Q110 94 104 92Z" fill="#f0997b" stroke="#993c1d" stroke-width="2.5" stroke-linejoin="round"/></g>' +
+      '<path d="M68 100L64 108M80 100L78 108M92 100L94 108" stroke="#993c1d" stroke-width="3" stroke-linecap="round"/>' +
+      '<rect x="8" y="42" width="62" height="52" rx="4" fill="#378add" stroke="#0c447c" stroke-width="2.5"/>' +
+      '<path d="M18 44V92M28 44V92M38 44V92M48 44V92M58 44V92" stroke="#0c447c" stroke-width="2" opacity=".55"/>' +
+      '<rect x="8" y="42" width="62" height="7" fill="#185fa5" stroke="#0c447c" stroke-width="2"/>' +
+      '<rect x="30" y="64" width="10" height="9" rx="2" fill="#fac775" stroke="#633806" stroke-width="1.5"/></g></svg>';
+  }
+  /* A moment is a short scene on a dark card. who: kuro | fixbot. */
+  var KURO = '<g transform="translate(4 2) scale(.72)"><g class="cs-tail"><path d="M36 94Q14 90 20 66Q22 56 30 60" fill="none" stroke="#1a2236" stroke-width="8" stroke-linecap="round"/></g>' +
+    '<ellipse cx="55" cy="82" rx="22" ry="18" fill="#1a2236" stroke="#3b4a6b" stroke-width="2"/><polygon points="50,46 52,30 61,42" fill="#1a2236" stroke="#3b4a6b" stroke-width="2"/><polygon points="64,42 73,30 75,46" fill="#1a2236" stroke="#3b4a6b" stroke-width="2"/>' +
+    '<circle cx="62" cy="58" r="15" fill="#1a2236" stroke="#3b4a6b" stroke-width="2"/><ellipse cx="57" cy="57" rx="3" ry="4.5" fill="#c9a24b"/><ellipse cx="68" cy="57" rx="3" ry="4.5" fill="#c9a24b"/><rect x="56.4" y="53" width="1.4" height="8" fill="#0b1220"/><rect x="67.4" y="53" width="1.4" height="8" fill="#0b1220"/></g>';
+  function sceneKuro() {
+    return '<svg viewBox="0 0 240 110" width="240" height="110" aria-hidden="true" focusable="false"><rect width="240" height="110" rx="10" fill="#101a2b"/>' +
+      '<rect x="6" y="74" width="150" height="4" rx="2" fill="#5c6f96"/><rect x="6" y="104" width="228" height="2" fill="#26344f"/>' + KURO +
+      '<g class="cs-paw"><path d="M54 55L106 66" stroke="#1a2236" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="108" cy="66" r="4.5" fill="#26344f"/></g>' +
+      '<g class="cs-pod"><rect x="112" y="54" width="20" height="20" rx="4" fill="#1e2b45" stroke="#5c6f96" stroke-width="1.8"/><path class="cs-crack" d="M122 54L118 62L125 67L121 74" fill="none" stroke="#e24b4a" stroke-width="2" stroke-linecap="round"/></g></svg>';
+  }
+  function sceneFixbot() {
+    return '<svg viewBox="0 0 240 110" width="240" height="110" aria-hidden="true" focusable="false"><rect width="240" height="110" rx="10" fill="#101a2b"/><rect x="6" y="104" width="228" height="2" fill="#26344f"/>' +
+      '<g class="cs-bot"><g transform="translate(200 30) scale(-.62 .62)"><g class="cs-hov">' +
+      '<ellipse cx="95" cy="104" rx="10" ry="3" fill="#5dcaa5" opacity=".7"/><path d="M74 70L60 86" stroke="#4a5f85" stroke-width="6" stroke-linecap="round" fill="none"/>' +
+      '<rect x="72" y="56" width="46" height="42" rx="20" fill="#2b3a55" stroke="#4a5f85" stroke-width="2"/><circle cx="95" cy="78" r="5" fill="#5dcaa5"/>' +
+      '<path d="M118 68L150 88" stroke="#4a5f85" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="152" cy="89" r="3.5" fill="#c9a24b"/>' +
+      '<rect x="76" y="26" width="38" height="30" rx="14" fill="#3a4c70" stroke="#4a5f85" stroke-width="2"/><rect x="81" y="32" width="28" height="16" rx="8" fill="#0b1220"/>' +
+      '<circle cx="90" cy="40" r="3" fill="#5dcaa5"/><circle cx="100" cy="40" r="3" fill="#5dcaa5"/><line x1="95" y1="26" x2="95" y2="17" stroke="#4a5f85" stroke-width="2.5"/><circle cx="95" cy="15" r="3.5" fill="#c9a24b"/></g></g></g>' +
+      '<rect x="64" y="78" width="26" height="26" rx="4" fill="#1e2b45" stroke="#5c6f96" stroke-width="1.8"/>' +
+      '<path class="cs-bad" d="M77 78L72 88L81 94L76 104" fill="none" stroke="#e24b4a" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<path class="cs-seam" d="M77 78L72 88L81 94L76 104" fill="none" stroke="#c9a24b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<circle class="cs-spk" cx="92" cy="88" r="2.4" fill="#e8c46a"/><circle class="cs-spk cs-s2" cx="95" cy="84" r="1.8" fill="#fff"/><circle class="cs-spk cs-s3" cx="90" cy="92" r="1.8" fill="#e8c46a"/></svg>';
+  }
+
+  // ── moments ──
+  var seen = {}, busy = false;
+  function canMoment() {
+    var r = run(); var lr = $('labRunner');
+    return on() && wide() && !reduced() && r && r.mode === 'learn' && lr && lr.offsetParent;
+  }
+  function moment(who, text, ms) {
+    if (busy || !canMoment()) return false;
+    var anchor = $('lrDia'); if (!anchor || !anchor.offsetParent) anchor = $('labRunner');
+    var b = anchor.getBoundingClientRect(); if (b.width < 260) return false;
+    busy = true;
+    var d = document.createElement('div'); d.className = 'cs-moment cs-' + who; d.setAttribute('aria-hidden', 'true');
+    d.style.top = Math.min(Math.max(80, b.top + 8), Math.max(80, root.innerHeight - 126)) + 'px'; d.style.left = Math.max(8, b.right - 252) + 'px';
+    d.innerHTML = (who === 'kuro' ? sceneKuro() : sceneFixbot()) + '<div class="cs-cap">' + text + '</div>';
+    document.body.appendChild(d);
+    setTimeout(function () { d.remove(); busy = false; }, ms || 3600);
+    return true;
+  }
+  root.addEventListener('kl:runner', function (e) {
+    var lab = e.detail && e.detail.lab; if (!lab) return; var id = lab.id; if (seen[id]) return; seen[id] = 1;
+    setTimeout(function () { var r = run(); if (r && r.lab && r.lab.id === id) moment('kuro', 'Something broke.', 3600); }, 900);
+  });
+  root.addEventListener('kl:result', function (e) {
+    var r = e.detail && e.detail.run, res = e.detail && e.detail.res; if (!r || !res || !res.ok) return;
+    if (!r.cs) r.cs = {}; if (r.cs.fixed) return; r.cs.fixed = 1;
+    setTimeout(function () { moment('fixbot', 'Fixed.', 3600); }, 500);
+  });
+  root.addEventListener('kl:page', function () { document.querySelectorAll('.cs-moment').forEach(function (x) { x.remove(); }); busy = false; });
+
+  // ── Shelly on the home page, and in empty states ──
+  function twoCols() { var g = document.querySelector('#page-home .hero-grid'); return !!g && getComputedStyle(g).gridTemplateColumns.split(' ').length > 1; }
+  function home() {
+    var t = document.querySelector('#page-home .hero-terminal'); if (!t) return;
+    var cur = $('csHome'), inTerm = twoCols();
+    if (!on()) { if (cur) cur.remove(); return; }
+    if (cur && cur.classList.contains('cs-in') === inTerm) return;
+    if (cur) cur.remove();
+    var d = document.createElement('div'); d.id = 'csHome'; d.className = 'cs-home' + (inTerm ? ' cs-in' : ''); d.setAttribute('aria-hidden', 'true');
+    d.innerHTML = '<div class="cs-ground"></div><div class="cs-roam">' + shelly('cs-shelly') + '</div>';
+    if (inTerm) t.appendChild(d); else t.parentNode.insertBefore(d, t.nextSibling);
+  }
+  var rz; root.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(home, 250); });
+  function syncHome() { home(); }
+  root.addEventListener('kl:page', function (e) { if (e.detail && e.detail.name === 'home') setTimeout(home, 80); });
+  root.addEventListener('kl:cast', syncHome);
+  document.addEventListener('DOMContentLoaded', function () { setTimeout(home, 300); });
+  if (document.readyState !== 'loading') setTimeout(home, 300);
+  function empty(msg) {
+    return '<div class="cs-empty" role="status">' + shelly('cs-shelly cs-sm') + '<div><b>' + msg + '</b><br><span>Shelly looked everywhere. Try another filter.</span></div></div>';
+  }
+
+  // ── Settings row: Characters On/Off ──
+  if (KL.route) KL.route('settings', function () {
+    setTimeout(function () {
+      var host = $('setTheme'); if (!host || $('csSet')) return; var card = host.closest('.u3-card') || host.parentNode;
+      var d = document.createElement('div'); d.id = 'csSet';
+      function draw() { var o = on(); d.innerHTML = '<div class="u3-eyebrow" style="margin-top:12px">Characters</div><div class="seg" role="group" aria-label="Characters">' +
+        '<button type="button" data-cs="on" aria-pressed="' + o + '">On</button><button type="button" data-cs="off" aria-pressed="' + !o + '">Off</button></div>' +
+        '<p class="cs-note">Fixbot (coach), Kuro and Shelly. Learn mode only; never in Exam mode.</p>'; }
+      draw(); card.appendChild(d);
+      d.onclick = function (e) { var b = e.target.closest('[data-cs]'); if (!b) return; set(b.dataset.cs === 'on'); draw(); };
+    }, 80);
+  });
+
+  KL.cast = { on: on, set: set, fixbot: fixbot, shelly: shelly, moment: moment, empty: empty, FACE: FACE, scenes: { kuro: sceneKuro, fixbot: sceneFixbot } };
+})(typeof window !== 'undefined' ? window : this);
 
 </script>
 <script>/* assets/js/device.js */
@@ -21653,6 +22016,27 @@ EOF`] }),
     h += '<p class="rd-foot"><b>Practise more before you sit the real exam.</b> This range comes from simulator labs: it cannot predict a real result. The real exam is proctored and timed on live clusters, with unfamiliar wording and less hand-holding, and simulator scores usually run higher than real ones. Repeat the labs without hints, practise on a real cluster (kind or minikube), and use the practice environment that comes with your exam registration.</p></section>';
     return h;
   };
+
+  // Per-domain meter: for each official domain (published weight) show practice done, the latest full-mock score in it, and reviews due.
+  // "Spend next" orders domains by weight x gap. It is a study guide computed from this device's progress, not a prediction.
+  KL.domainMeter = function (track) {
+    var E = KL.exam, CU = E && E.CURR && E.CURR[track]; if (!CU || !E.bucket) return null;
+    var due = {}; try { KL.labReview.due().forEach(function (id) { var l = KL.Labs.byId[id]; if (l && (l.track || []).indexOf(track) >= 0) { var d = E.bucket(track, l); due[d] = (due[d] || 0) + 1; } }); } catch (e) { /* ignore */ }
+    var last = {}; exams(track).forEach(function (e) { (e.doms || []).forEach(function (d) { last[d[0]] = d[1]; }); });
+    var tot = {}, done = {}; KL.Labs.list.forEach(function (l) { if ((l.track || []).indexOf(track) < 0) return; var d = E.bucket(track, l); tot[d] = (tot[d] || 0) + 1; if (store.labDone(l.id)) done[d] = (done[d] || 0) + 1; });
+    return CU.map(function (c) {
+      var n = tot[c[0]] || 0, dn = done[c[0]] || 0, cov = n ? dn / n : 0, m = last[c[0]], strength = m === undefined ? cov : (cov * 0.4 + (m / 100) * 0.6);
+      return { name: c[0], w: c[1], n: n, done: dn, cov: cov, mock: m === undefined ? null : m, due: due[c[0]] || 0, gap: c[1] * (1 - strength) + (due[c[0]] || 0) * 0.5 };
+    });
+  };
+  KL.domainMeterHtml = function (track) {
+    var rows = KL.domainMeter(track); if (!rows) return '';
+    var next = rows.slice().sort(function (a, b) { return b.gap - a.gap; })[0];
+    return '<section class="rd rd-dom" aria-label="Readiness by domain for ' + esc(track) + '"><h3>🧭 By domain · ' + esc(track) + '</h3><table class="rd-dt"><thead><tr><th scope="col">Domain (published weight)</th><th scope="col">Labs done</th><th scope="col">Last full mock</th><th scope="col">Due</th></tr></thead><tbody>' + rows.map(function (r) {
+      return '<tr' + (r === next ? ' class="rd-next"' : '') + '><th scope="row">' + esc(r.name) + ' <span class="rd-w">' + r.w + '%</span></th><td><span class="rd-mini" role="img" aria-label="' + Math.round(r.cov * 100) + ' percent of labs done"><i style="width:' + Math.round(r.cov * 100) + '%"></i></span> ' + r.done + '/' + r.n + '</td><td>' + (r.mock === null ? '–' : r.mock + '%') + '</td><td>' + (r.due || '–') + '</td></tr>'; }).join('') + '</tbody></table>' +
+      '<p class="rd-line"><b>Spend the next hour on:</b> ' + esc(next.name) + ' (' + next.w + '% of the exam' + (next.done < next.n ? ', ' + (next.n - next.done) + ' labs not yet done' : '') + (next.due ? ', ' + next.due + ' due for review' : '') + ').</p>' +
+      '<p class="rd-foot">Built from this device only: labs done, your latest full-mock score per domain, and reviews due. Weights are the published ones for the exam; a high bar here does not predict a result.</p></section>';
+  };
   window.addEventListener('kl:store', function () { /* coverage page re-renders itself on kl:store */ });
 })();
 
@@ -21694,7 +22078,7 @@ EOF`] }),
     var h = '<div class="section-header"><div class="section-tag">Your gaps</div><h2 class="section-title">Competency coverage</h2><p class="section-desc">Every lab is tagged with the skills it exercises. A skill counts as practised once you finish a lab that uses it. Skill lists follow the <b>public</b> CNCF curriculum outlines in our own words; they are not exam questions. Stored only in this browser.</p></div>';
     h += '<div class="cov-tabs" role="tablist">' + ['CKA', 'CKAD', 'CKS'].map(function (t) { var x = stats(t); return '<button role="tab" aria-selected="' + (t === tab) + '" class="cov-tab' + (t === tab ? ' on' : '') + '" data-t="' + t + '"><b>' + t + '</b><span>' + x.done + ' / ' + x.total + '</span></button>'; }).join('') + '</div>';
     h += '<div class="cov-head"><div class="cov-big"><b>' + s.done + '</b><span>of ' + s.total + ' skills practised</span></div>' + meter(s) + '<p class="cov-note">' + (s.nosim ? s.nosim + ' skill' + (s.nosim > 1 ? 's' : '') + ' are excluded because a browser simulator cannot teach them honestly. They are listed below; use a real cluster for those.' : 'Every skill in this track has at least one lab.') + '</p></div>';
-    if (KL.readinessHtml) h += KL.readinessHtml(tab);
+    if (KL.readinessHtml) h += KL.readinessHtml(tab); if (KL.domainMeterHtml && /^(CKA|CKAD|CKS)$/.test(tab)) h += KL.domainMeterHtml(tab);
     var byD = {}; s.items.forEach(function (it) { (byD[it.domain] = byD[it.domain] || []).push(it); });
     Object.keys(byD).forEach(function (d) {
       var its = byD[d], tot = its.filter(function (i) { return i.state !== 'nosim'; }).length, dn = its.filter(function (i) { return i.state === 'done'; }).length;
@@ -21974,7 +22358,7 @@ EOF`] }),
     x.fillStyle = '#93a8c9'; x.font = '400 38px ' + F; wrap(x, r.lab.title.replace(/`/g, ''), 1040).slice(0, 3).forEach(function (l, i) { x.fillText(l, 80, 275 + i * 50); });
     var st = [[(mm < 10 ? '0' : '') + mm + ':' + (ss < 10 ? '0' : '') + ss, 'time'], [String(r.hist.length), 'commands'], [String(hints), 'hints'], [String(r.checks), 'checks']];
     st.forEach(function (s, i) { var px = 80 + i * 260; x.fillStyle = '#63a4ff'; x.font = '700 54px ' + F; x.fillText(s[0], px, 470); x.fillStyle = '#93a8c9'; x.font = '400 24px ' + F; x.fillText(s[1], px, 505); });
-    x.fillStyle = '#e8eefc'; x.font = '700 34px ' + F; x.fillText('Kube', 80, 576); var w = x.measureText('Kube').width; x.fillStyle = '#63a4ff'; x.fillText('Drill', 80 + w, 576);
+    x.fillStyle = '#e8eefc'; x.font = '700 34px ' + F; x.fillText('Kube', 80, 576); var w = x.measureText('Kube').width; x.fillStyle = '#63a4ff'; x.fillText('Break', 80 + w, 576);
     x.fillStyle = '#93a8c9'; x.font = '400 24px ' + F; x.fillText('kubebreak.eknathalabs.com', 300, 576);
     c.toBlob(function (b) { cb(b); }, 'image/png');
   };
@@ -22704,6 +23088,210 @@ EOF`] }),
 })();
 
 </script>
+<script>/* assets/js/data/craft-data.js */
+/* Exam-craft data: a small offline INDEX of official kubernetes.io pages for the docs hunt, and broken-manifest drills for the YAML tab.
+   All original. The index is a hand-picked subset (not a live copy of the docs); the real exam allows only the sites its handbook lists. */
+(function (root) {
+  'use strict';
+  var KL = root.KL = root.KL || {}, K = 'https://kubernetes.io/docs/';
+  var INDEX = [
+    ['Pods', 'concepts/workloads/pods/', 'pod lifecycle phase restart policy termination'],
+    ['Init containers', 'concepts/workloads/pods/init-containers/', 'init container run before app start order wait'],
+    ['Liveness, readiness and startup probes', 'tasks/configure-pod-container/configure-liveness-readiness-startup-probes/', 'probe liveness readiness startup httpGet exec tcpSocket initialDelaySeconds'],
+    ['Deployments', 'concepts/workloads/controllers/deployment/', 'deployment rollout rollback strategy revision maxSurge maxUnavailable'],
+    ['StatefulSets', 'concepts/workloads/controllers/statefulset/', 'statefulset stable identity volumeClaimTemplates ordered headless'],
+    ['DaemonSet', 'concepts/workloads/controllers/daemonset/', 'daemonset one pod per node'],
+    ['Jobs', 'concepts/workloads/controllers/job/', 'job completions parallelism backoffLimit ttlSecondsAfterFinished'],
+    ['Services', 'concepts/services-networking/service/', 'service clusterip nodeport loadbalancer externalname selector targetPort headless'],
+    ['Ingress', 'concepts/services-networking/ingress/', 'ingress host path pathType tls ingressClassName'],
+    ['Network policies', 'concepts/services-networking/network-policies/', 'networkpolicy ingress egress podSelector namespaceSelector ipBlock default deny'],
+    ['ConfigMaps', 'concepts/configuration/configmap/', 'configmap env envFrom volume mount data binaryData immutable'],
+    ['Secrets', 'concepts/configuration/secret/', 'secret opaque tls dockerconfigjson base64 stringData mount'],
+    ['Resource quotas', 'concepts/policy/resource-quotas/', 'resourcequota namespace limit count pods requests.cpu'],
+    ['Limit ranges', 'concepts/policy/limit-range/', 'limitrange default request limit min max per container'],
+    ['Taints and tolerations', 'concepts/scheduling-eviction/taint-and-toleration/', 'taint toleration NoSchedule NoExecute PreferNoSchedule effect'],
+    ['Assigning pods to nodes', 'concepts/scheduling-eviction/assign-pod-node/', 'nodeSelector node affinity pod affinity anti-affinity nodeName'],
+    ['Persistent volumes', 'concepts/storage/persistent-volumes/', 'pv pvc persistentvolumeclaim accessModes reclaimPolicy storageClassName volumeMode'],
+    ['Using RBAC authorization', 'reference/access-authn-authz/rbac/', 'role rolebinding clusterrole clusterrolebinding verbs resources subjects'],
+    ['Pod Security Admission', 'concepts/security/pod-security-admission/', 'pod security admission namespace label enforce audit warn baseline restricted privileged'],
+    ['Configure service accounts', 'tasks/configure-pod-container/configure-service-account/', 'serviceaccount token automount imagePullSecrets'],
+    ['Pull an image from a private registry', 'tasks/configure-pod-container/pull-image-private-registry/', 'imagePullSecrets docker registry credentials docker-registry secret'],
+    ['Back up and restore etcd', 'tasks/administer-cluster/configure-upgrade-etcd/', 'etcd snapshot save restore etcdctl etcdutl backup'],
+    ['Safely drain a node', 'tasks/administer-cluster/safely-drain-node/', 'drain cordon uncordon evict node maintenance'],
+    ['Pod disruption budgets', 'tasks/run-application/configure-pdb/', 'pdb minAvailable maxUnavailable voluntary disruption'],
+    ['Horizontal Pod Autoscaling', 'tasks/run-application/horizontal-pod-autoscale/', 'hpa autoscale cpu utilization metrics scale min max replicas'],
+    ['Custom resources (CRD)', 'tasks/extend-kubernetes/custom-resources/custom-resource-definitions/', 'crd customresourcedefinition schema group versions'],
+    ['Kustomize', 'tasks/manage-kubernetes-objects/kustomization/', 'kustomize kustomization.yaml overlay patch namePrefix resources base'],
+    ['JSONPath support', 'reference/kubectl/jsonpath/', 'jsonpath output range filter custom-columns'],
+    ['kubectl quick reference', 'reference/kubectl/quick-reference/', 'kubectl cheat sheet commands alias autocomplete apply get describe logs exec'],
+    ['Static Pods', 'tasks/configure-pod-container/static-pod/', 'static pod manifest directory kubelet staticPodPath /etc/kubernetes/manifests'],
+    ['Upgrading kubeadm clusters', 'tasks/administer-cluster/kubeadm/kubeadm-upgrade/', 'kubeadm upgrade plan apply node control plane version skew'],
+    ['Configure a security context', 'tasks/configure-pod-container/security-context/', 'securityContext runAsUser runAsNonRoot capabilities readOnlyRootFilesystem fsGroup privileged'],
+    ['Volumes', 'concepts/storage/volumes/', 'volume emptyDir hostPath projected configMap secret mount'],
+    ['Storage classes', 'concepts/storage/storage-classes/', 'storageclass provisioner volumeBindingMode allowVolumeExpansion default']
+  ].map(function (r) { return { t: r[0], u: K + r[1], k: r[2] }; });
+  function ix(title) { for (var i = 0; i < INDEX.length; i++) if (INDEX[i].t === title) return i; throw new Error('craft index: ' + title); }
+  // [question, answer page title, where in the page to look]
+  var HUNT = [
+    ['You need a Pod that runs a setup step to completion before the app container starts.', 'Init containers', 'the example Pod with an initContainers list'],
+    ['A container keeps being restarted: find the page that defines the three kinds of probe and their fields.', 'Liveness, readiness and startup probes', 'the "Define a liveness command" and "httpGet" examples'],
+    ['You must keep a node out of scheduling and move its Pods before maintenance.', 'Safely drain a node', 'the kubectl drain command and its flags'],
+    ['Save a point-in-time copy of etcd and bring it back.', 'Back up and restore etcd', 'the snapshot save and restore sections'],
+    ['Allow only some Pods to reach a database Pod: which object, and what does the default look like?', 'Network policies', 'the NetworkPolicy resource and default deny examples'],
+    ['A Pod must pull from a private registry. Find the Secret type and the field on the Pod.', 'Pull an image from a private registry', 'the docker-registry Secret and imagePullSecrets example'],
+    ['Limit how many Pods and how much CPU a namespace may use.', 'Resource quotas', 'the example ResourceQuota objects'],
+    ['Give each container in a namespace a default request and limit.', 'Limit ranges', 'the default and defaultRequest fields'],
+    ['Run a container as a non-root user with a read-only root filesystem.', 'Configure a security context', 'the securityContext fields in the Pod spec examples'],
+    ['Keep a node pool for special Pods: how do you repel everything else, and let some Pods in?', 'Taints and tolerations', 'the taint command and the tolerations example'],
+    ['Pin a Pod to nodes that carry a label.', 'Assigning pods to nodes', 'the nodeSelector section'],
+    ['Create a PersistentVolumeClaim and read its access modes.', 'Persistent volumes', 'the PersistentVolumeClaims and access modes sections'],
+    ['Give a subject read-only access to Pods in one namespace.', 'Using RBAC authorization', 'the Role and RoleBinding examples'],
+    ['Enforce the baseline Pod Security Standard on a namespace with a label.', 'Pod Security Admission', 'the namespace label format'],
+    ['Print only the names of all Pods with a JSONPath expression.', 'JSONPath support', 'the range and path examples'],
+    ['Upgrade the control plane with kubeadm: which commands and in what order?', 'Upgrading kubeadm clusters', 'the control plane upgrade steps'],
+    ['A kubelet reads Pod definitions from a directory on the node.', 'Static Pods', 'the static pod path configuration'],
+    ['Keep at least two replicas up during voluntary disruptions.', 'Pod disruption budgets', 'minAvailable in the example PDB']
+  ].map(function (r) { return { q: r[0], a: ix(r[1]), where: r[2] }; });
+  function docs(text) { var out = []; try { jsyaml.loadAll(text, function (d) { if (d) out.push(d); }); } catch (e) { return { err: String(e.message || e).split('\n')[0], line: e.mark ? e.mark.line + 1 : null }; } return { docs: out }; }
+  function get(o, p) { return String(p).split('.').reduce(function (a, k) { return a == null ? a : a[k]; }, o); }
+  function res(t, f) { var d = docs(t); if (d.err) return { ok: false, why: 'YAML error: ' + d.err }; return f(d.docs); }
+  var DEP = function (spec, tpl) { return ['apiVersion: apps/v1', 'kind: Deployment', 'metadata:', '  name: web', 'spec:', '  replicas: 2', '  selector:', '    matchLabels:', '      app: web', '  template:', '    metadata:', '      labels:', '        app: web', '    spec:'].concat(tpl).join('\n') + '\n'; };
+  var YAMLS = [
+    { id: 'y-spec-indent', title: 'The containers list fell out of the Pod spec', par: 45, tip: 'In vim: visual-select the lines (V, then j), then press > to indent. Use :set sw=2 et first.',
+      text: DEP(0, ['    containers:', '    - name: web', '      image: nginx:1.27']).replace('    spec:\n    containers:', '    spec:\n    containers:'),
+      check: function (t) { return res(t, function (d) { var c = get(d[0], 'spec.template.spec.containers'); return Array.isArray(c) && c[0] && c[0].image === 'nginx:1.27' ? { ok: true } : { ok: false, why: 'containers must sit under spec.template.spec' }; }); }, fix: 'Indent the three container lines by two spaces so they sit under the template\'s spec.' },
+    { id: 'y-tabs', title: 'A tab character crept in', par: 45, tip: 'YAML forbids tabs. In vim: :set et then :retab, or :%s/\\t/  /g.',
+      text: 'apiVersion: v1\nkind: Pod\nmetadata:\n  name: tabby\nspec:\n\tcontainers:\n\t- name: c\n\t  image: nginx:1.27\n',
+      check: function (t) { return /\t/.test(t) ? { ok: false, why: 'The text still contains a tab character.' } : res(t, function (d) { return get(d[0], 'spec.containers.0.image') === 'nginx:1.27' ? { ok: true } : { ok: false, why: 'The Pod should keep its container and image.' }; }); }, fix: 'Replace each tab with two spaces (keep the relative depth).' },
+    { id: 'y-dash', title: 'The container is a map, not a list item', par: 40, tip: 'A list item needs "- ". In vim: move to the line, I (insert at line start), type "- ".',
+      text: 'apiVersion: v1\nkind: Pod\nmetadata:\n  name: p\nspec:\n  containers:\n    name: c\n    image: nginx:1.27\n',
+      check: function (t) { return res(t, function (d) { var c = get(d[0], 'spec.containers'); return Array.isArray(c) && c[0] && c[0].name === 'c' && c[0].image === 'nginx:1.27' ? { ok: true } : { ok: false, why: 'spec.containers must be a list.' }; }); }, fix: 'Start the first line of the container with "- " and align the next key with "name".' },
+    { id: 'y-types', title: 'Numbers where text is required, text where a number is required', par: 60, tip: 'An env value must be a string; replicas and ports are numbers. Quote 8080, unquote "2".',
+      text: 'apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: api\nspec:\n  replicas: "2"\n  selector:\n    matchLabels:\n      app: api\n  template:\n    metadata:\n      labels:\n        app: api\n    spec:\n      containers:\n      - name: api\n        image: nginx:1.27\n        ports:\n        - containerPort: "80"\n        env:\n        - name: PORT\n          value: 8080\n',
+      check: function (t) { return res(t, function (d) { var x = d[0]; if (typeof get(x, 'spec.replicas') !== 'number') return { ok: false, why: 'replicas must be a number.' }; var c = get(x, 'spec.template.spec.containers.0'); if (!c || typeof c.ports[0].containerPort !== 'number') return { ok: false, why: 'containerPort must be a number.' }; if (typeof c.env[0].value !== 'string') return { ok: false, why: 'An env value must be a string (quote it).' }; return { ok: true }; }); }, fix: 'replicas: 2, containerPort: 80, value: "8080".' },
+    { id: 'y-three-images', title: 'Change the image tag in three places', par: 40, tip: 'In vim: :%s/1.20/1.27/g changes every match at once. Check with :%s/1.20//gn (counts, changes nothing).',
+      text: 'apiVersion: v1\nkind: Pod\nmetadata:\n  name: trio\nspec:\n  initContainers:\n  - name: init\n    image: nginx:1.20\n  containers:\n  - name: a\n    image: nginx:1.20\n  - name: b\n    image: nginx:1.20\n',
+      check: function (t) { return res(t, function (d) { var s = d[0].spec, all = [s.initContainers[0], s.containers[0], s.containers[1]]; return all.every(function (c) { return c.image === 'nginx:1.27'; }) ? { ok: true } : { ok: false, why: 'Every container (including the init container) must use nginx:1.27.' }; }); }, fix: ':%s/nginx:1.20/nginx:1.27/g' },
+    { id: 'y-selector', title: 'The selector does not match the Pod template labels', par: 40, tip: 'The Deployment selects Pods by labels; the template must carry the same ones.',
+      text: DEP(0, ['      containers:', '      - name: web', '        image: nginx:1.27']).replace('        app: web\n    spec:', '        app: webapp\n    spec:'),
+      check: function (t) { return res(t, function (d) { var m = get(d[0], 'spec.selector.matchLabels.app'), l = get(d[0], 'spec.template.metadata.labels.app'); return m && m === l ? { ok: true } : { ok: false, why: 'selector.matchLabels and template labels must agree.' }; }); }, fix: 'Make both say app: web (or both webapp).' },
+    { id: 'y-separator', title: 'Two objects in one file, no separator', par: 45, tip: 'Separate documents with a line that holds only ---. In vim: o to open a line, type ---.',
+      text: 'apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: web\nspec:\n  replicas: 1\n  selector:\n    matchLabels:\n      app: web\n  template:\n    metadata:\n      labels:\n        app: web\n    spec:\n      containers:\n      - name: web\n        image: nginx:1.27\napiVersion: v1\nkind: Service\nmetadata:\n  name: web\nspec:\n  selector:\n    app: web\n  ports:\n  - port: 80\n',
+      check: function (t) { return res(t, function (d) { var kinds = d.map(function (x) { return x.kind; }).join(','); return kinds === 'Deployment,Service' ? { ok: true } : { ok: false, why: 'The file must hold two documents: a Deployment and a Service (found: ' + (kinds || 'none') + ').' }; }); }, fix: 'Insert a line with --- between the two objects.' },
+    { id: 'y-resources', title: 'Add requests and limits to the container', par: 60, tip: 'Type once, copy the shape: yy to copy a line, p to paste, then edit. Keep the indentation of the siblings.',
+      text: 'apiVersion: v1\nkind: Pod\nmetadata:\n  name: sized\nspec:\n  containers:\n  - name: app\n    image: nginx:1.27\n',
+      check: function (t) { return res(t, function (d) { var r = get(d[0], 'spec.containers.0.resources'); return r && get(r, 'requests.cpu') === '100m' && get(r, 'limits.memory') === '128Mi' ? { ok: true } : { ok: false, why: 'Need resources.requests.cpu: 100m and resources.limits.memory: 128Mi on the container.' }; }); }, fix: 'resources:\\n  requests:\\n    cpu: 100m\\n  limits:\\n    memory: 128Mi   (under the container, aligned with image).' },
+    { id: 'y-duplicate', title: 'A key appears twice', par: 40, tip: 'Most parsers reject (or silently keep the last of) duplicate keys. In vim: dd deletes the extra line.',
+      text: 'apiVersion: v1\nkind: Pod\nmetadata:\n  name: dup\nspec:\n  containers:\n  - name: c\n    image: nginx:1.26\n    image: nginx:1.27\n',
+      check: function (t) { return res(t, function (d) { return get(d[0], 'spec.containers.0.image') === 'nginx:1.27' ? { ok: true } : { ok: false, why: 'Keep one image line: nginx:1.27.' }; }); }, fix: 'Delete the nginx:1.26 line.' },
+    { id: 'y-targetport', title: 'The Service sends traffic to the wrong port', par: 45, tip: 'The container listens on 80 (see the comment). targetPort is the container side.',
+      text: '# the app container listens on port 80\napiVersion: v1\nkind: Service\nmetadata:\n  name: web\nspec:\n  selector:\n    app: web\n  ports:\n  - port: 8080\n    targetPort: 8080\n',
+      check: function (t) { return res(t, function (d) { var p = get(d[0], 'spec.ports.0'); return p && p.port === 8080 && p.targetPort === 80 ? { ok: true } : { ok: false, why: 'Keep port: 8080 and set targetPort to 80.' }; }); }, fix: 'targetPort: 80' },
+    { id: 'y-env-misaligned', title: 'A list item is misaligned', par: 45, tip: 'List items under one key must start at the same column. In vim: 1 space too far? Use < to shift left, > right.',
+      text: 'apiVersion: v1\nkind: Pod\nmetadata:\n  name: envy\nspec:\n  containers:\n  - name: c\n    image: nginx:1.27\n    env:\n    - name: MODE\n      value: "prod"\n     - name: LEVEL\n      value: "info"\n',
+      check: function (t) { return res(t, function (d) { var e = get(d[0], 'spec.containers.0.env'); return Array.isArray(e) && e.length === 2 && e[1].name === 'LEVEL' && e[1].value === 'info' ? { ok: true } : { ok: false, why: 'The env list needs both MODE and LEVEL.' }; }); }, fix: 'Align the second "- name" with the first (4 spaces) and its value with "name".' }
+  ];
+  KL.craft = KL.craft || {}; KL.craft.INDEX = INDEX; KL.craft.HUNT = HUNT; KL.craft.YAMLS = YAMLS; KL.craft.docs = docs;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>/* assets/js/craft.js */
+/* Exam craft (on the Drills page): a docs hunt (find the right official page fast, from a small offline index) and YAML repair drills
+   (indentation, types, separators, multi-line edits). Times are saved on this device only. The index is a teaching subset, not the live docs. */
+(function () {
+  'use strict';
+  var KL = window.KL, C = KL.craft, KEY = 'kubebreak:craft', st = { tab: 'hunt', run: null, result: null, n: 6 }, timer = null;
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) { /* ignore */ } }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function stop() { clearInterval(timer); timer = null; }
+  function fmt(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+  function root() { return document.getElementById('drillRoot'); }
+  function bump(key, ok, t) { var d = load(), r = d[key] = d[key] || { runs: 0, ok: 0 }; r.runs++; if (ok) { r.ok++; r.best = r.best ? Math.min(r.best, Math.round(t)) : Math.round(t); } save(d); }
+
+  // ── docs hunt ──
+  var LIMIT = 90, PENALTY = 10;
+  function search(q) {
+    var tk = String(q || '').toLowerCase().split(/[^a-z0-9.\/-]+/).filter(function (x) { return x.length > 1; }); if (!tk.length) return [];
+    return C.INDEX.map(function (p, i) { var hay = (p.t + ' ' + p.k).toLowerCase(), s = 0; tk.forEach(function (w) { if (p.t.toLowerCase().indexOf(w) >= 0) s += 3; else if (hay.indexOf(w) >= 0) s += 1; }); return { i: i, s: s }; }).filter(function (x) { return x.s > 0; }).sort(function (a, b) { return b.s - a.s; }).slice(0, 6);
+  }
+  C.search = search;
+  function startHunt() { var ids = shuffle(C.HUNT.map(function (h, i) { return i; })).slice(0, st.n); st.run = { kind: 'hunt', ids: ids, i: 0, res: [], t0: 0, wrong: 0, searches: 0, q: '' }; st.result = null; nextHunt(); }
+  function nextHunt() {
+    var r = st.run; stop(); if (r.i >= r.ids.length) return finish(); r.t0 = Date.now(); r.wrong = 0; r.searches = 0; r.q = ''; r.msg = ''; drawHunt();
+    timer = setInterval(function () { var el = document.getElementById('chTime'); var left = LIMIT - (Date.now() - r.t0) / 1000 - r.wrong * PENALTY; if (el) { el.textContent = fmt(left); el.classList.toggle('over', left < 15); } if (left <= 0) endHunt('time'); }, 500);
+  }
+  function endHunt(how, pick) {
+    var r = st.run; if (!r) return; stop(); var h = C.HUNT[r.ids[r.i]], t = (Date.now() - r.t0) / 1000 + r.wrong * PENALTY;
+    r.res.push({ h: h, how: how, t: Math.min(t, LIMIT), wrong: r.wrong, searches: r.searches }); bump('hunt:' + r.ids[r.i], how === 'ok', t); r.i++;
+    if (how === 'ok') { r.msg = ''; setTimeout(nextHunt, 500); } else nextHunt();
+  }
+  function drawHunt() {
+    var r = st.run, h = C.HUNT[r.ids[r.i]], res = search(r.q);
+    root().innerHTML = '<div class="dr-card"><div class="dr-top"><span>Docs hunt ' + (r.i + 1) + ' of ' + r.ids.length + '</span><span class="dr-time" id="chTime" aria-label="Time left">' + fmt(LIMIT) + '</span></div>' +
+      '<p class="dr-q">' + esc(h.q) + '</p><label class="pro-note" for="chQ">Search the offline page index (words from the task, an object name, a field):</label>' +
+      '<input class="dr-in" id="chQ" type="text" autocomplete="off" spellcheck="false" value="' + esc(r.q) + '" placeholder="e.g. snapshot, toleration, imagePullSecrets">' +
+      '<ul class="ch-res" id="chRes" aria-label="Matching pages">' + res.map(function (x) { var p = C.INDEX[x.i]; return '<li><button type="button" class="ch-pick" data-i="' + x.i + '"><b>' + esc(p.t) + '</b><span>' + esc(p.u.replace('https://kubernetes.io', '')) + '</span></button></li>'; }).join('') + (r.q && !res.length ? '<li class="pro-note">No page matches. Try a different word.</li>' : '') + '</ul>' +
+      '<div class="dr-msg ' + (r.msg ? 'bad' : '') + '" id="chMsg" role="status" aria-live="polite">' + esc(r.msg || '') + '</div><div class="dr-sets"><button type="button" class="btn-secondary" id="chSkip">Skip (show the page)</button><button type="button" class="btn-secondary" id="chStop">Stop round</button></div>' +
+      '<p class="pro-note">A wrong pick costs ' + PENALTY + ' seconds. Pick the one page you would open in the real docs.</p></div>';
+    var q = document.getElementById('chQ'); q.focus(); try { q.setSelectionRange(q.value.length, q.value.length); } catch (e) { /* ignore */ }
+    q.oninput = function () { r.q = q.value; r.searches++; var l = document.getElementById('chRes'), rs = search(r.q); l.innerHTML = rs.map(function (x) { var p = C.INDEX[x.i]; return '<li><button type="button" class="ch-pick" data-i="' + x.i + '"><b>' + esc(p.t) + '</b><span>' + esc(p.u.replace('https://kubernetes.io', '')) + '</span></button></li>'; }).join('') + (r.q && !rs.length ? '<li class="pro-note">No page matches. Try a different word.</li>' : ''); bindPicks(); };
+    bindPicks();
+    document.getElementById('chSkip').onclick = function () { endHunt('skip'); }; document.getElementById('chStop').onclick = function () { stop(); st.run.i = st.run.ids.length; finish(); };
+  }
+  function bindPicks() { Array.prototype.forEach.call(document.querySelectorAll('.ch-pick'), function (b) { b.onclick = function () { var r = st.run, h = C.HUNT[r.ids[r.i]], i = +b.dataset.i; if (i === h.a) endHunt('ok'); else { r.wrong++; r.msg = 'Not ' + C.INDEX[i].t + ': that page is about something else. +' + PENALTY + 's'; var m = document.getElementById('chMsg'); if (m) { m.textContent = r.msg; m.className = 'dr-msg bad'; } } }; }); }
+
+  // ── YAML drills ──
+  function startYaml() { var ids = shuffle(C.YAMLS.map(function (y, i) { return i; })).slice(0, st.n); st.run = { kind: 'yaml', ids: ids, i: 0, res: [], t0: 0, tries: 0 }; st.result = null; nextYaml(); }
+  function nextYaml() {
+    var r = st.run; stop(); if (r.i >= r.ids.length) return finish(); r.t0 = Date.now(); r.tries = 0; var y = C.YAMLS[r.ids[r.i]]; r.limit = y.par * 3; drawYaml();
+    timer = setInterval(function () { var el = document.getElementById('chTime'), left = r.limit - (Date.now() - r.t0) / 1000; if (el) { el.textContent = fmt(left); el.classList.toggle('over', left < 10); } if (left <= 0) endYaml('time'); }, 500);
+  }
+  function endYaml(how, text) { var r = st.run; if (!r) return; stop(); var y = C.YAMLS[r.ids[r.i]], t = (Date.now() - r.t0) / 1000; r.res.push({ y: y, how: how, t: t, tries: r.tries }); bump('yaml:' + y.id, how === 'ok', t); r.i++; if (how === 'ok') setTimeout(nextYaml, 500); else nextYaml(); }
+  function drawYaml() {
+    var r = st.run, y = C.YAMLS[r.ids[r.i]];
+    root().innerHTML = '<div class="dr-card"><div class="dr-top"><span>YAML repair ' + (r.i + 1) + ' of ' + r.ids.length + ' · ' + esc(y.title) + '</span><span class="dr-time" id="chTime" aria-label="Time left">' + fmt(r.limit) + '</span></div>' +
+      '<p class="pro-note">Fix the manifest so it parses and says what it should. Check as often as you like; each check counts as a try. <b>Esc</b> then <b>Tab</b> leaves the editor.</p>' +
+      '<label class="pro-note" for="chEd">Manifest</label><textarea class="dr-in ch-ed" id="chEd" rows="16" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off">' + esc(y.text) + '</textarea>' +
+      '<div class="dr-msg" id="chMsg" role="status" aria-live="polite"></div><div class="dr-sets"><button type="button" class="btn-primary" id="chCheck">Check (Ctrl+Enter)</button><button type="button" class="btn-secondary" id="chSkip">Skip (show the fix)</button><button type="button" class="btn-secondary" id="chStop">Stop round</button></div>' +
+      '<details class="ch-vim"><summary>vim keys for this one</summary><p class="pro-note">' + esc(y.tip) + '</p></details></div>';
+    var ed = document.getElementById('chEd'), esc1 = false; ed.focus();
+    ed.onkeydown = function (e) {
+      if (e.key === 'Escape') { esc1 = true; return; }
+      if (e.key === 'Tab' && !esc1 && !e.shiftKey) { e.preventDefault(); var s = ed.selectionStart; ed.value = ed.value.slice(0, s) + '  ' + ed.value.slice(ed.selectionEnd); ed.selectionStart = ed.selectionEnd = s + 2; return; }
+      esc1 = false; if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); check(); }
+    };
+    function check() { r.tries++; var v = y.check(ed.value), m = document.getElementById('chMsg'); if (v.ok) { m.textContent = 'Correct.'; m.className = 'dr-msg good'; endYaml('ok'); } else { m.textContent = v.why; m.className = 'dr-msg bad'; } }
+    document.getElementById('chCheck').onclick = check; document.getElementById('chSkip').onclick = function () { endYaml('skip'); }; document.getElementById('chStop').onclick = function () { stop(); r.i = r.ids.length; finish(); };
+  }
+
+  function finish() { var r = st.run; stop(); st.result = r; st.run = null; draw(); }
+  function resultHtml(r) {
+    if (!r.res.length) return '<div class="dr-card"><p>Nothing finished. Start a round when you are ready.</p></div>';
+    var okc = r.res.filter(function (x) { return x.how === 'ok'; });
+    if (r.kind === 'hunt') return '<div class="dr-card"><h3>Hunt finished: ' + okc.length + ' of ' + r.res.length + ' found' + (okc.length ? ' · median ' + Math.round(median(okc.map(function (x) { return x.t; }))) + 's' : '') + '</h3><table class="dr-tab"><thead><tr><th></th><th>Task</th><th>Time</th><th>Wrong picks</th><th>The page</th></tr></thead><tbody>' + r.res.map(function (x) { var p = C.INDEX[x.h.a]; return '<tr><td class="' + (x.how === 'ok' ? 'p' : 'f') + '">' + (x.how === 'ok' ? '✓' : (x.how === 'skip' ? '↷' : '✗')) + '</td><td>' + esc(x.h.q) + '</td><td>' + Math.round(x.t) + 's</td><td>' + x.wrong + '</td><td><a href="' + esc(p.u) + '" target="_blank" rel="noopener noreferrer">' + esc(p.t) + '</a><br><em>Look at ' + esc(x.h.where) + '.</em></td></tr>'; }).join('') + '</tbody></table><p class="pro-note">In the real exam, use the page\'s own search box with one or two precise words, then jump to the example with Ctrl+F. This index is a small offline subset, so real search results will differ.</p></div>';
+    return '<div class="dr-card"><h3>YAML round finished: ' + okc.length + ' of ' + r.res.length + ' fixed' + (okc.length ? ' · median ' + Math.round(median(okc.map(function (x) { return x.t; }))) + 's' : '') + '</h3><table class="dr-tab"><thead><tr><th></th><th>Drill</th><th>Time</th><th>Par</th><th>Checks</th><th>The fix</th></tr></thead><tbody>' + r.res.map(function (x) { return '<tr><td class="' + (x.how === 'ok' ? 'p' : 'f') + '">' + (x.how === 'ok' ? '✓' : (x.how === 'skip' ? '↷' : '✗')) + '</td><td>' + esc(x.y.title) + '</td><td class="' + (x.how === 'ok' && x.t <= x.y.par * 2 ? 'p' : 'f') + '">' + Math.round(x.t) + 's</td><td>' + x.y.par + 's</td><td>' + x.tries + '</td><td>' + esc(x.y.fix) + '<br><em>' + esc(x.y.tip) + '</em></td></tr>'; }).join('') + '</tbody></table><p class="pro-note">The editor here is a plain text box, not vim. The vim keys shown are the real ones to practise on a node, where the exam gives you vim or nano.</p></div>';
+  }
+  function median(a) { a = a.slice().sort(function (x, y) { return x - y; }); return a.length ? a[Math.floor(a.length / 2)] : 0; }
+  function setup() {
+    if (st.tab === 'hunt') return '<div class="dr-card"><h3>Docs hunt</h3><p class="pro-note">' + C.HUNT.length + ' tasks of the form “which official page covers this?”. Search a small offline index of ' + C.INDEX.length + ' kubernetes.io pages, pick the right one, 90 seconds each. Finding the page quickly is half of every doc-assisted task.</p><label class="pro-note" for="chN">Tasks per round</label> <select id="chN"><option>4</option><option selected>6</option><option>10</option></select> <button type="button" class="btn-primary" id="chGo">Start</button></div>';
+    return '<div class="dr-card"><h3>YAML repair</h3><p class="pro-note">' + C.YAMLS.length + ' broken manifests: indentation, tabs, types, selectors, separators, repeated edits. Par time is what a practised person needs; you get three times that.</p><label class="pro-note" for="chN">Drills per round</label> <select id="chN"><option>3</option><option selected>4</option><option>6</option></select> <button type="button" class="btn-primary" id="chGo">Start</button></div>';
+  }
+  function tabs() { return '<div class="dr-tabs" role="tablist"><button type="button" role="tab" data-tab="cmd" aria-selected="false">⚡ Command drills</button><button type="button" role="tab" data-tab="race" aria-selected="false">📖 Doc races</button><button type="button" role="tab" data-tab="hunt" class="' + (st.tab === 'hunt' ? 'on' : '') + '" aria-selected="' + (st.tab === 'hunt') + '">🔎 Docs hunt</button><button type="button" role="tab" data-tab="yaml" class="' + (st.tab === 'yaml' ? 'on' : '') + '" aria-selected="' + (st.tab === 'yaml') + '">🧩 YAML repair</button></div>'; }
+  function draw() {
+    var el = root(); if (!el) return;
+    if (st.run) return st.run.kind === 'hunt' ? drawHunt() : drawYaml();
+    el.innerHTML = '<div class="section-header"><div class="section-tag">Speed</div><h2 class="section-title">Drills</h2><p class="section-desc">Short timed tasks for the habits the exam rewards. These two tabs train finding the right page and repairing manifests under time pressure.</p></div>' + tabs() + setup() + (st.result && st.result.kind === st.tab ? resultHtml(st.result) : '') + saved();
+    document.getElementById('chGo').onclick = function () { st.n = parseInt(document.getElementById('chN').value, 10); st.tab === 'hunt' ? startHunt() : startYaml(); };
+    Array.prototype.forEach.call(document.querySelectorAll('.dr-tabs button'), function (b) { b.onclick = function () { if (b.dataset.tab === 'hunt' || b.dataset.tab === 'yaml') { st.tab = b.dataset.tab; st.result = null; draw(); } else KL.craft.leave(b.dataset.tab); }; });
+  }
+  function saved() { var d = load(), n = Object.keys(d).filter(function (k) { return d[k].ok; }).length; return n ? '<p class="pro-note">Saved on this device: ' + n + ' of ' + (C.HUNT.length + C.YAMLS.length) + ' hunts and repairs completed at least once.</p>' : ''; }
+  C.stop = stop; C.draw = draw; C.open = function (tab) { st.tab = tab; st.run = null; stop(); draw(); };
+  window.addEventListener('hashchange', function () { if (!/^#drills/.test(location.hash) && st.run) { stop(); st.run = null; } });
+})();
+
+</script>
 <script>/* assets/js/drills.js */
 /* Drills page (#drills): command-speed drills and documentation-lookup races. Outcome-checked in the simulator (any correct command counts).
    Times are saved on this device only. A drill measures how fast you can do a task you already understand: it does not teach the concept. */
@@ -22838,8 +23426,8 @@ EOF`] }),
     var ok = keys.filter(function (k) { return st[k].ok; }).length;
     return '<p class="pro-note">Saved on this device: ' + ok + ' of ' + (DR.DRILLS.length + DR.RACES.length) + ' drills and races completed at least once.</p>';
   }
-  function head() { return '<div class="section-header"><div class="section-tag">Speed</div><h2 class="section-title">Drills</h2><p class="section-desc">Short timed tasks for the habits the exam rewards: imperative commands and finding fields fast. Checked on the outcome in the simulator, so any correct command counts.</p></div><div class="dr-tabs" role="tablist"><button type="button" role="tab" data-tab="cmd" class="' + (S.tab === 'cmd' ? 'on' : '') + '" aria-selected="' + (S.tab === 'cmd') + '">⚡ Command drills</button><button type="button" role="tab" data-tab="race" class="' + (S.tab === 'race' ? 'on' : '') + '" aria-selected="' + (S.tab === 'race') + '">📖 Doc races</button></div>'; }
-  function bindTabs() { document.querySelectorAll('.dr-tabs button').forEach(function (b) { b.onclick = function () { if (S.run && !confirm('Stop this round?')) return; stopTimer(); S.run = null; S.result = null; S.tab = b.dataset.tab; draw(); }; }); }
+  function head() { return '<div class="section-header"><div class="section-tag">Speed</div><h2 class="section-title">Drills</h2><p class="section-desc">Short timed tasks for the habits the exam rewards: imperative commands and finding fields fast. Checked on the outcome in the simulator, so any correct command counts.</p></div><div class="dr-tabs" role="tablist"><button type="button" role="tab" data-tab="cmd" class="' + (S.tab === 'cmd' ? 'on' : '') + '" aria-selected="' + (S.tab === 'cmd') + '">⚡ Command drills</button><button type="button" role="tab" data-tab="race" class="' + (S.tab === 'race' ? 'on' : '') + '" aria-selected="' + (S.tab === 'race') + '">📖 Doc races</button><button type="button" role="tab" data-tab="hunt" aria-selected="false">🔎 Docs hunt</button><button type="button" role="tab" data-tab="yaml" aria-selected="false">🧩 YAML repair</button></div>'; }
+  function bindTabs() { document.querySelectorAll('.dr-tabs button').forEach(function (b) { b.onclick = function () { if (S.run && !confirm('Stop this round?')) return; stopTimer(); S.run = null; S.result = null; if (b.dataset.tab === 'hunt' || b.dataset.tab === 'yaml') { KL.craft.open(b.dataset.tab); return; } S.tab = b.dataset.tab; draw(); }; }); }
   function draw() {
     var root = $('drillRoot'); if (!root) return;
     if (S.run) { return S.run.kind === 'cmd' ? drawCmd() : drawRace(); }
@@ -22850,7 +23438,8 @@ EOF`] }),
     bindTabs(); var go = $('drGo'); if (go) go.onclick = function () { S.n = parseInt($('drN').value, 10); if ($('drCat')) S.cat = $('drCat').value; S.tab === 'cmd' ? startCmd() : startRace(); };
   }
   window.addEventListener('hashchange', function () { if (!/^#drills/.test(location.hash) && S.run) { stopTimer(); S.run = null; } });
-  KL.route('drills', function () { if (!S.run) draw(); else draw(); });
+  KL.craft = KL.craft || {}; KL.craft.leave = function (t) { S.tab = t; S.result = null; draw(); };
+  KL.route('drills', function () { if (KL.craft.stop) KL.craft.stop(); if (location.hash === '#drills/hunt' || location.hash === '#drills/yaml') { KL.craft.open(location.hash.split('/')[1]); return; } draw(); });
   KL.drillsApi = { state: S, verdict: verdict, mkSim: mkSim };
 })();
 
