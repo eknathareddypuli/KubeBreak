@@ -17,7 +17,7 @@ Notes
 - Check scripts assert the same end state as the in-browser Check button. Real clusters converge slower: re-run `check.sh` after a few seconds.
 - These packs are generated, and have been syntax-checked (`bash -n`) but **not every lab has been run end-to-end against a real cluster** — please open an issue if one misbehaves.
 
-## Labs (277)
+## Labs (283)
 
 | Lab | Level | Tracks | Time |
 |---|---|---|---|
@@ -298,3 +298,9 @@ Notes
 | [S275 The agent pod comes back every time you delete it](s275-daemonset-comes-back/README.md) | Intermediate | CKA | 10 min |
 | [S276 Pods return after delete: find the owner and retire the workload](s276-orphan-owner/README.md) | Beginner | CKAD, CKA | 8 min |
 | [S277 Drain hangs on a StatefulSet: the budget allows zero disruptions](s277-pdb-statefulset-drain/README.md) | Advanced | CKA | 12 min |
+| [S278 Linux: find the log files and count the errors](s278-linux-find-logs/README.md) | Beginner | CKA | 8 min |
+| [S279 Linux: shared folder, private key, runnable script](s279-linux-permissions/README.md) ⚠ partly simulator-based | Beginner | CKA | 8 min |
+| [S280 Linux: back up a folder with tar and restore one file](s280-linux-tar-backup/README.md) | Beginner | CKA | 8 min |
+| [S281 Linux: answer questions from an access log](s281-linux-access-log/README.md) | Beginner | CKA | 8 min |
+| [S282 Policy engine: which of these Pods would the policy block?](s282-policy-read/README.md) | Intermediate | CKS | 8 min |
+| [S283 Policy engine: write a policy that blocks the latest tag](s283-policy-write/README.md) | Intermediate | CKS | 12 min |
