@@ -111,3 +111,4 @@
 @keyframes l2-shim{0%,100%{opacity:.55}50%{opacity:1}}
 .dia-trace.dia-np{position:absolute;top:0;left:0;right:0;z-index:6;margin:0;pointer-events:none;backdrop-filter:blur(2px);background:rgba(14,116,144,.9);color:#fff}.dia-trace.dia-np .bad{color:#fecaca}
 [data-pack=paper] .rd2-r{color:#92400e}
+@media (max-width:760px){.l2-kubo:not(.talk){display:none}}

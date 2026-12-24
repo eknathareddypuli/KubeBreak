@@ -1,0 +1,50 @@
+/* The cast: Fixbot, Kuro, Shelly. All motion is behind the motion guards; the lab moments are never created when motion is off. */
+.cs-moment{position:fixed;z-index:850;width:240px;pointer-events:none;border-radius:10px;box-shadow:0 6px 22px rgba(0,0,0,.28);overflow:hidden}
+.cs-moment svg{display:block}
+.cs-cap{position:absolute;left:8px;bottom:6px;padding:2px 9px;border-radius:999px;background:rgba(16,26,43,.88);color:#eaf0fb;font:600 12px/1.5 system-ui,sans-serif;border:1px solid #3b4a6b}
+.cs-empty{display:flex;align-items:center;gap:14px;padding:14px 16px;margin:12px 0;border:1px dashed var(--border);border-radius:12px;color:var(--text2)}
+.cs-empty b{color:var(--text)}
+.cs-empty svg{flex:none;width:64px;height:64px}
+.cs-note{font-size:12px;color:var(--text2);margin:6px 0 0}
+.cs-home{position:relative;height:84px;margin:6px 0 0;overflow:hidden}
+.cs-ground{position:absolute;left:0;right:0;bottom:8px;height:2px;border-radius:2px;background:var(--border)}
+.cs-roam{position:absolute;left:0;bottom:6px;width:100%}
+.cs-shelly{width:78px;height:78px;display:block}
+@media (max-width:760px){.cs-home{height:70px}.cs-shelly{width:62px;height:62px}}
+@media (prefers-reduced-motion:no-preference){
+ html:not([data-motion=off]) .cs-roam .cs-shelly{animation:cs-roam 26s linear infinite;transform-origin:50% 100%}
+ html:not([data-motion=off]) .cs-walk{animation:cs-walk 1s ease-in-out infinite}
+ html:not([data-motion=off]) .cs-stalk{transform-box:fill-box;transform-origin:center bottom;animation:cs-st 2.5s ease-in-out infinite}
+ html:not([data-motion=off]) .cs-d{animation-delay:.4s}
+ html:not([data-motion=off]) .cs-claw{transform-box:fill-box;transform-origin:left center;animation:cs-cl 1.8s ease-in-out infinite}
+ html:not([data-motion=off]) .cs-moment{animation:cs-fade 3.6s ease-out forwards}
+ html:not([data-motion=off]) .cs-tail{transform-origin:36px 94px;animation:cs-tail 2s ease-in-out infinite}
+ html:not([data-motion=off]) .cs-paw{transform-origin:54px 55px;animation:cs-paw 3.6s ease-in-out forwards}
+ html:not([data-motion=off]) .cs-pod{animation:cs-pod 3.6s ease-in forwards}
+ html:not([data-motion=off]) .cs-crack{opacity:0;animation:cs-crk 3.6s forwards}
+ html:not([data-motion=off]) .cs-bot{animation:cs-bot 3.6s ease-in-out forwards}
+ html:not([data-motion=off]) .cs-hov{animation:cs-hov 1.6s ease-in-out infinite}
+ html:not([data-motion=off]) .cs-seam{stroke-dasharray:50;stroke-dashoffset:50;animation:cs-seam 3.6s forwards}
+ html:not([data-motion=off]) .cs-bad{animation:cs-bad 3.6s forwards}
+ html:not([data-motion=off]) .cs-spk{opacity:0;animation:cs-spk 3.6s steps(1) forwards}
+ html:not([data-motion=off]) .cs-s2{animation-delay:.08s}html:not([data-motion=off]) .cs-s3{animation-delay:.16s}
+}
+@keyframes cs-roam{0%{transform:translateX(0) scaleX(1)}46%{transform:translateX(min(360px,56vw)) scaleX(1)}50%{transform:translateX(min(360px,56vw)) scaleX(-1)}96%{transform:translateX(0) scaleX(-1)}100%{transform:translateX(0) scaleX(1)}}
+@keyframes cs-walk{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+@keyframes cs-st{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes cs-cl{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(14deg)}}
+@keyframes cs-fade{0%{opacity:0;transform:translateY(-6px)}8%{opacity:1;transform:none}90%{opacity:1}100%{opacity:0}}
+@keyframes cs-tail{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(14deg)}}
+@keyframes cs-paw{0%,18%{transform:rotate(-4deg)}28%{transform:rotate(9deg)}42%,100%{transform:rotate(-4deg)}}
+@keyframes cs-pod{0%,26%{transform:translate(0,0) rotate(0)}34%{transform:translate(8px,0) rotate(4deg)}58%,100%{transform:translate(46px,32px) rotate(80deg)}}
+@keyframes cs-crk{0%,58%{opacity:0}62%,100%{opacity:1}}
+@keyframes cs-bot{0%{transform:translateX(130px)}26%,84%{transform:translateX(0)}100%{transform:translateX(130px)}}
+@keyframes cs-hov{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes cs-seam{0%,28%{stroke-dashoffset:50}66%,100%{stroke-dashoffset:0}}
+@keyframes cs-bad{0%,60%{opacity:1}72%,100%{opacity:0}}
+@keyframes cs-spk{0%,30%{opacity:0}34%{opacity:1}40%{opacity:.2}46%{opacity:1}52%{opacity:.2}58%{opacity:1}64%{opacity:.2}68%,100%{opacity:0}}
+.hero-terminal{position:relative}
+.cs-home.cs-in{position:absolute;left:0;right:0;bottom:0;height:46px;margin:0;pointer-events:none}
+.cs-home.cs-in .cs-ground{background:rgba(255,255,255,.14);bottom:4px}
+.cs-home.cs-in .cs-shelly{width:44px;height:44px}
+.cs-home.cs-in .cs-roam{bottom:3px}

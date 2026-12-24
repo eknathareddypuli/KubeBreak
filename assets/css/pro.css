@@ -230,3 +230,6 @@
 .rd-panes>*,.rd-list>*,.dr-card{min-width:0}.rd-pane pre,.rd-ev,.rd-out{box-sizing:border-box}
 #readRoot code{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
 [data-theme=light] .fid-script,[data-theme=light] .fid-tier.fid-script b,[data-theme=light] .fid-tier.fid-script span{color:#92400e}
+.ch-res{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px}.ch-pick{width:100%;text-align:left;display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:8px;border:1px solid var(--border2);background:var(--bg2);color:var(--text);cursor:pointer;min-height:44px}
+.ch-pick span{font:12px var(--mono);color:var(--text2)}.ch-pick:hover,.ch-pick:focus-visible{border-color:#2563eb}
+.ch-ed{font:13px/1.5 var(--mono);white-space:pre;overflow:auto;resize:vertical;tab-size:2}.ch-vim{margin-top:8px}.ch-vim summary{cursor:pointer;font-size:13px}
