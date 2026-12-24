@@ -34,7 +34,7 @@
     var h = '<div class="section-header"><div class="section-tag">Your gaps</div><h2 class="section-title">Competency coverage</h2><p class="section-desc">Every lab is tagged with the skills it exercises. A skill counts as practised once you finish a lab that uses it. Skill lists follow the <b>public</b> CNCF curriculum outlines in our own words; they are not exam questions. Stored only in this browser.</p></div>';
     h += '<div class="cov-tabs" role="tablist">' + ['CKA', 'CKAD', 'CKS'].map(function (t) { var x = stats(t); return '<button role="tab" aria-selected="' + (t === tab) + '" class="cov-tab' + (t === tab ? ' on' : '') + '" data-t="' + t + '"><b>' + t + '</b><span>' + x.done + ' / ' + x.total + '</span></button>'; }).join('') + '</div>';
     h += '<div class="cov-head"><div class="cov-big"><b>' + s.done + '</b><span>of ' + s.total + ' skills practised</span></div>' + meter(s) + '<p class="cov-note">' + (s.nosim ? s.nosim + ' skill' + (s.nosim > 1 ? 's' : '') + ' are excluded because a browser simulator cannot teach them honestly. They are listed below; use a real cluster for those.' : 'Every skill in this track has at least one lab.') + '</p></div>';
-    if (KL.readinessHtml) h += KL.readinessHtml(tab);
+    if (KL.readinessHtml) h += KL.readinessHtml(tab); if (KL.domainMeterHtml && /^(CKA|CKAD|CKS)$/.test(tab)) h += KL.domainMeterHtml(tab);
     var byD = {}; s.items.forEach(function (it) { (byD[it.domain] = byD[it.domain] || []).push(it); });
     Object.keys(byD).forEach(function (d) {
       var its = byD[d], tot = its.filter(function (i) { return i.state !== 'nosim'; }).length, dn = its.filter(function (i) { return i.state === 'done'; }).length;

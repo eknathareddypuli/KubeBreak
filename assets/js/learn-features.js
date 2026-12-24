@@ -154,7 +154,7 @@
     x.fillStyle = '#93a8c9'; x.font = '400 38px ' + F; wrap(x, r.lab.title.replace(/`/g, ''), 1040).slice(0, 3).forEach(function (l, i) { x.fillText(l, 80, 275 + i * 50); });
     var st = [[(mm < 10 ? '0' : '') + mm + ':' + (ss < 10 ? '0' : '') + ss, 'time'], [String(r.hist.length), 'commands'], [String(hints), 'hints'], [String(r.checks), 'checks']];
     st.forEach(function (s, i) { var px = 80 + i * 260; x.fillStyle = '#63a4ff'; x.font = '700 54px ' + F; x.fillText(s[0], px, 470); x.fillStyle = '#93a8c9'; x.font = '400 24px ' + F; x.fillText(s[1], px, 505); });
-    x.fillStyle = '#e8eefc'; x.font = '700 34px ' + F; x.fillText('Kube', 80, 576); var w = x.measureText('Kube').width; x.fillStyle = '#63a4ff'; x.fillText('Drill', 80 + w, 576);
+    x.fillStyle = '#e8eefc'; x.font = '700 34px ' + F; x.fillText('Kube', 80, 576); var w = x.measureText('Kube').width; x.fillStyle = '#63a4ff'; x.fillText('Break', 80 + w, 576);
     x.fillStyle = '#93a8c9'; x.font = '400 24px ' + F; x.fillText('kubebreak.eknathalabs.com', 300, 576);
     c.toBlob(function (b) { cb(b); }, 'image/png');
   };

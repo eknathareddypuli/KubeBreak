@@ -1,4 +1,4 @@
-/* Live cluster extras for the lab screen, plus XP, the Kubo coach and colour packs.
+/* Live cluster extras for the lab screen, plus XP, the Fixbot coach (see cast.js) and colour packs.
    Diagram: a pulse on failing pods, OOM pop,
    the reason each node was rejected for a Pending pod, service traffic lines (with near-miss label hints),
    a packet trail for exec+wget/curl tests, and a "cluster healthy" sweep.
@@ -153,46 +153,47 @@
   window.addEventListener('kl:page', function () { setTimeout(xpChip, 100); });
   setTimeout(xpCheck, 400);
 
-  // ── 5. Kubo, the optional coach ──
-  var FACE = { idle: 'M20 38 q8 6 16 0', happy: 'M18 36 q10 12 20 0', think: 'M22 40 h12', oops: 'M20 42 q8 -6 16 0' };
+  // ── 5. Fixbot, the optional coach (the cast switch lives in cast.js) ──
+  var FACE = { idle: 'M20 40 q8 5 16 0', happy: 'M18 38 q10 11 20 0', think: 'M22 42 h12', oops: 'M20 44 q8 -6 16 0' };
   function kuboOn() { return ls('kubebreak:kubo') !== 'off'; }
-  function kuboSvg() { return '<svg viewBox="0 0 56 60" width="52" height="56" aria-hidden="true" focusable="false"><line x1="28" y1="6" x2="28" y2="13" stroke="#5eead4" stroke-width="2"/><circle cx="28" cy="5" r="3.5" fill="#fbbf24" class="l2-kb-ant"/><rect x="6" y="13" width="44" height="38" rx="14" fill="#0f766e" stroke="#5eead4" stroke-width="2"/><g class="l2-kb-eyes"><circle cx="20" cy="29" r="4.2" fill="#f0fdfa"/><circle cx="36" cy="29" r="4.2" fill="#f0fdfa"/><circle cx="21" cy="29.5" r="1.8" fill="#042f2e"/><circle cx="37" cy="29.5" r="1.8" fill="#042f2e"/></g><path class="l2-kb-m" d="' + FACE.idle + '" stroke="#f0fdfa" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect x="14" y="51" width="9" height="6" rx="3" fill="#0f766e"/><rect x="33" y="51" width="9" height="6" rx="3" fill="#0f766e"/></svg>'; }
+  function kuboSvg() { return KL.cast && KL.cast.fixbot ? KL.cast.fixbot() : ''; }
   function kuboEl() {
     var k = $('l2Kubo'); if (k) return k;
     k = document.createElement('div'); k.id = 'l2Kubo'; k.className = 'l2-kubo'; k.dataset.mood = 'idle';
-    k.innerHTML = '<div class="l2-kb-bub" id="l2Kb" role="status" aria-live="polite" hidden></div><button type="button" class="l2-kb-btn" id="l2KbBtn" aria-label="Kubo, your coach. Press to hear the last tip.">' + kuboSvg() + '</button><button type="button" class="l2-kb-hide" id="l2KbHide" aria-label="Hide Kubo" title="Hide Kubo">✕</button>';
+    k.innerHTML = '<div class="l2-kb-bub" id="l2Kb" role="status" aria-live="polite" hidden></div><button type="button" class="l2-kb-btn" id="l2KbBtn" aria-label="Fixbot, your coach. Press to hear the last tip.">' + kuboSvg() + '</button><button type="button" class="l2-kb-hide" id="l2KbHide" aria-label="Hide Fixbot" title="Hide Fixbot">✕</button>';
     document.body.appendChild(k);
-    k.querySelector('#l2KbBtn').onclick = function () { var r = run(); say(r && r.l2 && r.l2.lastTip || 'Tip: get, describe, then change one thing at a time.', 'idle'); };
-    k.querySelector('#l2KbHide').onclick = function () { ls('kubebreak:kubo', 'off'); syncKubo(); var c = $('l2KuboOn'); if (c) c.checked = false; };
+    k.querySelector('#l2KbBtn').onclick = function () { var r = run(); say(r && r.l2 && r.l2.lastTip || 'Tip: get, describe, change one thing at a time.', 'idle'); };
+    k.querySelector('#l2KbHide').onclick = function () { KL.cast.set(false); };
     return k;
   }
   function mood(m, ms) { var k = $('l2Kubo'); if (!k) return; k.dataset.mood = m; var p = k.querySelector('.l2-kb-m'); if (p) p.setAttribute('d', FACE[m] || FACE.idle); clearTimeout(mood.t); if (m !== 'idle') mood.t = setTimeout(function () { mood('idle'); }, ms || 4200); }
   function say(text, m) { var r = run(); if (!kuboOn() || !r || r.mode !== 'learn') return; var k = kuboEl(), b = $('l2Kb'); if (r.l2) r.l2.lastTip = text; b.hidden = false; k.classList.add('talk'); b.textContent = text; mood(m || 'idle'); clearTimeout(say.t); say.t = setTimeout(function () { b.hidden = true; k.classList.remove('talk'); }, 9000); }
   function syncKubo() { var r = run(), k = $('l2Kubo'), on = kuboOn() && r && r.mode === 'learn' && $('labRunner') && $('labRunner').offsetParent; if (on) kuboEl(); else if (k) k.remove(); }
   function tipOnce(key, text, m) { var r = run(); if (!r) return; var S = st(r); if (S.tips[key]) return; S.tips[key] = 1; say(text, m); }
-  function idleArm() { clearTimeout(idleArm.t); idleArm.t = setTimeout(function () { var r = run(); if (r && r.mode === 'learn' && $('labRunner') && $('labRunner').offsetParent) tipOnce('idle' + Math.floor(Date.now() / 240000), 'Stuck? Take it in order: get, describe, read the Events, change one thing, then Check.', 'think'); }, 90000); }
+  function idleArm() { clearTimeout(idleArm.t); idleArm.t = setTimeout(function () { var r = run(); if (r && r.mode === 'learn' && $('labRunner') && $('labRunner').offsetParent) tipOnce('idle' + Math.floor(Date.now() / 240000), 'Stuck? get, describe, read Events, change one thing, Check.', 'think'); }, 90000); }
+  window.addEventListener('kl:cast', function () { syncKubo(); var c = $('l2KuboOn'); if (c) c.checked = kuboOn(); });
   window.addEventListener('kl:runner', function () { setTimeout(function () { syncKubo(); toolsToggle(); idleArm(); }, 500); });
   window.addEventListener('kl:page', function (e) { if (e.detail && e.detail.name !== 'lab') { var k = $('l2Kubo'); if (k) k.remove(); clearTimeout(idleArm.t); } });
   window.addEventListener('kl:cmd', function (e) {
     idleArm(); var d = e.detail || {}, res = d.res || {}, out = (res.stdout || '') + '\n' + (res.stderr || '');
-    if (/CrashLoopBackOff/.test(out)) tipOnce('crash', 'CrashLoopBackOff: the container keeps dying. Logs of the previous run (--previous) usually say why.', 'think');
-    else if (/ImagePullBackOff|ErrImagePull/.test(out)) tipOnce('pull', 'Image pull problem: describe the pod and read the Events at the bottom for the exact reason.', 'think');
-    else if (/\bPending\b/.test(out) && /get pods?|get po\b/.test(d.line || '')) tipOnce('pend', 'A Pending pod has not been placed yet. Describe it: the scheduler writes the reason in Events.', 'think');
-    else if (res.code && /forbidden/i.test(res.stderr || '')) tipOnce('forb', 'Forbidden means RBAC. Try: kubectl auth can-i <verb> <resource> and look at the Role and RoleBinding.', 'oops');
-    else if (res.code && /not ?found/i.test(res.stderr || '')) tipOnce('nf', 'Not found. Check the namespace (-n) or list the kind with -A to see where it lives.', 'oops');
-    else if (res.code && /unknown field|error validating|invalid/i.test(res.stderr || '')) tipOnce('inv', 'The manifest was rejected. kubectl explain <kind>.<field> shows the valid fields and types.', 'oops');
+    if (/CrashLoopBackOff/.test(out)) tipOnce('crash', 'CrashLoopBackOff: read the logs with --previous.', 'think');
+    else if (/ImagePullBackOff|ErrImagePull/.test(out)) tipOnce('pull', 'Image pull problem: describe the pod, read Events.', 'think');
+    else if (/\bPending\b/.test(out) && /get pods?|get po\b/.test(d.line || '')) tipOnce('pend', 'Pending: describe the pod. Events say why.', 'think');
+    else if (res.code && /forbidden/i.test(res.stderr || '')) tipOnce('forb', 'Forbidden is RBAC. Try kubectl auth can-i.', 'oops');
+    else if (res.code && /not ?found/i.test(res.stderr || '')) tipOnce('nf', 'Not found: check the namespace with -n or -A.', 'oops');
+    else if (res.code && /unknown field|error validating|invalid/i.test(res.stderr || '')) tipOnce('inv', 'Manifest rejected: kubectl explain shows valid fields.', 'oops');
   });
   window.addEventListener('kl:check', function (e) {
     var r = e.detail && e.detail.run, res = e.detail && e.detail.res; if (!r || !res || r.mode !== 'learn') return; var S = st(r), now = res.tasks.filter(function (t) { return t.ok; }).length;
-    if (res.ok) { say('All tasks pass. Open the debrief to see what the fix was really about.', 'happy'); S.fails = 0; }
+    if (res.ok) { say('All pass. Open the debrief to see why.', 'happy'); S.fails = 0; }
     else if (S.okN != null && now > S.okN) { say('Nice, another task passes.', 'happy'); S.fails = 0; }
-    else if (S.okN != null && now <= S.okN) { S.fails++; if (S.fails >= 2) say('Two checks in a row without progress. Re-read the failing line under the task, or open a hint.', 'think'); }
+    else if (S.okN != null && now <= S.okN) { S.fails++; if (S.fails >= 2) say('No progress twice. Re-read the failing line or open a hint.', 'think'); }
     S.okN = now;
   });
   function toolsToggle() {
     var p = document.querySelector('.lr-tools-panel'); if (!p || $('l2KuboOn')) return;
-    var l = document.createElement('label'); l.className = 'l2-kt'; l.innerHTML = '<input type="checkbox" id="l2KuboOn"> Show Kubo, the coach';
-    p.appendChild(l); var c = l.firstChild; c.checked = kuboOn(); c.onchange = function () { ls('kubebreak:kubo', c.checked ? 'on' : 'off'); syncKubo(); if (c.checked) say('Hi, I am Kubo. I only give nudges, never the answer.', 'happy'); };
+    var l = document.createElement('label'); l.className = 'l2-kt'; l.innerHTML = '<input type="checkbox" id="l2KuboOn"> Show the cast (Fixbot, Kuro, Shelly)';
+    p.appendChild(l); var c = l.firstChild; c.checked = kuboOn(); c.onchange = function () { KL.cast.set(c.checked); if (c.checked) say('Hi, I am Fixbot. Nudges only, never the answer.', 'happy'); };
   }
 
   // ── 6. colour packs: Terminal (dark base) and Paper (light base) ──

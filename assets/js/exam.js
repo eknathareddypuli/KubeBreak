@@ -130,6 +130,22 @@
     if (a.cur && a.cur.id === id) return; flushTime(a); if (id) a.cur = { id: id, since: Date.now() }; saveActive();
   }
   window.addEventListener('hashchange', trackNav); setTimeout(trackNav, 300);
+  // exam notepad: a scratch box that lives with the running exam (like the exam's own notes area); kept in the saved exam, never graded
+  function syncPad() {
+    var a = S.active, btn = document.getElementById('exPadBtn'), pan = document.getElementById('exPad');
+    if (!a) { if (btn) btn.remove(); if (pan) pan.remove(); return; }
+    if (!btn) {
+      btn = document.createElement('button'); btn.type = 'button'; btn.id = 'exPadBtn'; btn.className = 'ex-padbtn'; btn.textContent = '📝 Notepad'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'exPad'); document.body.appendChild(btn);
+      pan = document.createElement('div'); pan.id = 'exPad'; pan.className = 'ex-pad'; pan.hidden = true; pan.setAttribute('role', 'group'); pan.setAttribute('aria-label', 'Exam notepad');
+      pan.innerHTML = '<label for="exPadTx">Notepad (scratch only, not graded)</label><textarea id="exPadTx" rows="9" spellcheck="false"></textarea><p>Saved with this exam on this device.</p>';
+      document.body.appendChild(pan); var tx = pan.querySelector('textarea'); tx.value = a.notes || '';
+      tx.addEventListener('input', function () { if (S.active) { S.active.notes = tx.value; saveActive(); } });
+      btn.onclick = function () { pan.hidden = !pan.hidden; btn.setAttribute('aria-expanded', String(!pan.hidden)); if (!pan.hidden) tx.focus(); };
+      pan.addEventListener('keydown', function (e) { if (e.key === 'Escape') { pan.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.focus(); } });
+    }
+  }
+  S.syncPad = syncPad; setInterval(syncPad, 1500);
+
   S.finish = function () {
     var a = S.active; if (!a) return; clearInterval(timer); flushTime(a); S.active = null; saveActive();
     Promise.all(a.ids.map(function (id) { return KL.labRun(id); })).then(function (runs) { finishWith(a, runs); });
@@ -157,17 +173,23 @@
     var h = '<div class="ex-coach"><h3>⏱ Where the time went</h3><p>You spent ' + fmt(tot) + ' on tasks (budget ' + fmt(r.budget) + ' each).' + (tot ? ' ' + Math.round(failT / tot * 100) + '% of it went on tasks that did not pass.' : '') + (slow.length ? ' Over budget: ' + slow.length + ' task' + (slow.length > 1 ? 's' : '') + '. In the real exam, flag a task and move on once it passes about 1.5 times its share of the clock.' : ' Pacing looked even.') + '</p>' +
       '<table class="ex-rev"><thead><tr><th></th><th>Task</th><th>Weight</th><th>Time</th><th>Revisit</th></tr></thead><tbody>' + r.rows.map(function (x) {
         var base = x.lab.variantOf || x.lab.id, src = !x.res.ok && KL.sources ? KL.sources(base).slice(0, 2) : [], why = !x.res.ok && db[base] ? db[base][0] : '';
-        return '<tr><td class="' + (x.res.ok ? 'okq' : 'badq') + '">' + (x.res.ok ? '✓' : '✗') + '</td><td>' + esc(x.lab.title) + (x.flag ? ' ⚑' : '') + (!x.tried ? ' <em>(not attempted)</em>' : '') + '</td><td>' + (x.w ? x.w + '%' : '') + '</td><td class="' + (x.t > r.budget * 1.6 ? 'slow' : '') + '">' + fmt(x.t) + '</td><td>' + (why ? '<em>' + esc(String(why).replace(/`/g, '')).slice(0, 170) + '</em><br>' : '') + src.map(function (z) { return '<a href="' + esc(z[1]) + '" target="_blank" rel="noopener">' + esc(z[0]) + '</a>'; }).join(' · ') + '</td></tr>';
+        return '<tr><td class="' + (x.res.ok ? 'okq' : 'badq') + '">' + (x.res.ok ? '✓' : '✗') + '</td><td>' + esc(x.lab.title) + (x.flag ? ' ⚑' : '') + (!x.tried ? ' <em>(not attempted)</em>' : '') + '</td><td>' + (x.w ? x.w + '%' : '') + '</td><td class="' + (x.t > r.budget * 1.6 ? 'slow' : '') + '">' + fmt(x.t) + '</td><td>' + (why ? '<em>' + esc(String(why).replace(/`/g, '')).slice(0, 170) + '</em><br>' : '') + src.map(function (z) { return '<a href="' + esc(z[1]) + '" target="_blank" rel="noopener">' + esc(z[0]) + '</a>'; }).join(' · ') + (!x.res.ok && x.lab.solution ? '<details class="ex-ma"><summary>Model answer</summary><pre>' + esc((x.lab.solution || []).join('\n')) + '</pre></details>' : '') + '</td></tr>';
       }).join('') + '</tbody></table></div>';
     return h;
+  }
+  // score per OFFICIAL domain (published names), whatever bundle was taken, so the readiness meter can use every mock of the track
+  function officialDoms(a, rows) {
+    var tk = String(a.track || '').split(' ')[0]; if (!CURR[tk]) return undefined; var acc = {};
+    rows.forEach(function (r) { var d = bucket(tk, r.lab), f = r.res.total ? r.res.passed / r.res.total : 0, o = acc[d] = acc[d] || { got: 0, w: 0 }; o.got += r.w * f; o.w += r.w; });
+    var out = Object.keys(acc).filter(function (k) { return acc[k].w > 0; }).map(function (k) { return [k, Math.round(acc[k].got / acc[k].w * 100)]; }); return out.length ? out : undefined;
   }
   function finishWith(a, runs) {
     var w = a.w || weightsFor(a.ids), dom = {};
     var rows = a.ids.map(function (id, i) { var lab = Labs.byId[id], res = Labs.check(runs[i].sim, lab); return { lab: lab, res: res, w: w[id] || 0, t: (a.tt && a.tt[id]) || 0, tried: (runs[i].hist || []).length, flag: !!(a.flags && a.flags[id]) }; });
     var got = 0, tot = 0, score = 0, wt = 0; rows.forEach(function (r) { got += r.res.passed; tot += r.res.total; var f = r.res.total ? r.res.passed / r.res.total : 0; score += r.w * f; wt += r.w; var dn = a.curr && CURR[a.track] ? bucket(a.track, r.lab) : r.lab.domain, d = dom[dn] = dom[dn] || { got: 0, w: 0 }; d.got += r.w * f; d.w += r.w; });
     var pct = wt ? Math.round(score / wt * 100) : 0, secs = Math.min(Math.round((Date.now() - a.start) / 1000), a.mins * 60);
-    store.addExam({ date: Date.now(), track: a.name || a.track, pct: pct, got: got, tot: tot, secs: secs, n: a.ids.length });
     var domains = Object.keys(dom).map(function (k) { var off = a.curr && CURR[a.track] ? (CURR[a.track].filter(function (c) { return c[0] === k; })[0] || [0, 0])[1] : 0; return { name: k, pct: Math.round(dom[k].got / dom[k].w * 100), w: Math.round(dom[k].w), off: off }; }).sort(function (x, y) { return x.pct - y.pct; });
+    store.addExam({ date: Date.now(), track: a.name || a.track, pct: pct, got: got, tot: tot, secs: secs, n: a.ids.length, doms: officialDoms(a, rows) });
     S.result = { rehearsal: !!a.rehearsal, rows: rows, pct: pct, got: got, tot: tot, secs: secs, track: a.name || a.track, domains: domains, weighted: true, coach: coach(runs, rows), pass: passFor(a.track), full: !!a.full, budget: a.mins * 60 / a.ids.length, timed: !!(a.tt && Object.keys(a.tt).length) };
     render(); if (pct >= passFor(a.track) && KL.fx) KL.fx.confetti();
   }
@@ -185,7 +207,7 @@
       var r = S.result, pm = r.pass || passFor(r.track), pass = r.pct >= pm;
       h += '<div class="ex-result ' + (pass ? 'pass' : 'fail') + '"><div class="ex-score">' + r.pct + '%</div><div class="ex-verdict">' + (pass ? '🏆 Above the pass mark (' + pm + '%) on this practice set' : '📚 Below the ' + pm + '% pass mark on this practice set') + '</div><div class="ex-sub">' + r.got + ' / ' + r.tot + ' checks · ' + fmt(r.secs) + ' used · ' + r.track + (r.weighted ? ' · weighted' : '') + '</div></div>' + (r.rehearsal ? '<p class="ex-note rh-honest"><b>Rehearsal, not the real exam.</b> These are our own tasks on our simulator. Use the result to see pacing and weak domains, not to predict a pass.</p>' : '') + (r.domains ? '<div class="ex-dom"><h3>Score by domain</h3>' + r.domains.map(function (d) { return '<div class="ex-dr"><span>' + esc(d.name) + (d.off ? ' <small>(exam weight ' + d.off + '%)</small>' : '') + '</span><div class="ex-db"><div class="' + (d.pct >= 66 ? 'ok' : 'no') + '" style="width:' + d.pct + '%"></div></div><b>' + d.pct + '%</b></div>'; }).join('') + '<p class="ex-note">Weakest area: <b>' + esc(r.domains[0].name) + '</b> — retry its tasks below in practice mode.</p></div>' : '') +
         (r.coach ? '<div class="ex-coach"><h3>⚡ Speed coach</h3><ul>' + r.coach.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul></div>' : '') + (r.timed ? reviewHtml(r) : '') + '<div class="ex-list">' + r.rows.map(function (x) { return '<div class="ex-q ' + (x.res.ok ? 'okq' : 'badq') + '"><span class="ex-n">' + (x.res.ok ? '✓' : '✗') + '</span><span class="ex-t">' + esc(x.lab.title) + '</span><span class="ex-w">' + (x.w ? x.w + '% · ' : '') + x.res.passed + '/' + x.res.total + '</span><a href="#lab/' + x.lab.id + '" onclick="KL.labRun(\'' + x.lab.id + '\',true)">retry in practice mode</a></div>'; }).join('') + '</div><button class="btn-primary" id="exAgain" style="margin-top:1.5rem">New exam</button>';
-      h += HONEST; root.innerHTML = h; var tk = String(r.track || r.name || (S.last && S.last.track) || '').split(' ')[0]; if (KL.readinessHtml && /^(CKA|CKAD|CKS)$/.test(tk)) root.insertAdjacentHTML('beforeend', KL.readinessHtml(tk)); $('exAgain').onclick = function () { S.result = null; render(); }; return;
+      h += HONEST; root.innerHTML = h; var tk = String(r.track || r.name || (S.last && S.last.track) || '').split(' ')[0]; if (KL.readinessHtml && /^(CKA|CKAD|CKS)$/.test(tk)) root.insertAdjacentHTML('beforeend', KL.readinessHtml(tk) + (KL.domainMeterHtml ? KL.domainMeterHtml(tk) : '')); $('exAgain').onclick = function () { S.result = null; render(); }; return;
     }
     var hist = store.data().exams.slice(-8).reverse();
     h += '<div class="ex-setup"><label>Track<select id="exTrack"><option value="CKA">CKA — Administrator</option><option value="CKAD">CKAD — Developer</option><option value="CKS">CKS — Security</option><option value="ALL">Mixed</option></select></label><label>Length<select id="exLen">' + Object.keys(PRESETS).map(function (k) { return '<option value="' + k + '">' + PRESETS[k].label + '</option>'; }).join('') + '</select></label><button class="btn-primary" id="exGo">▶ Start exam</button></div>' +

@@ -26,6 +26,7 @@
     var list = $('ilabsList'); if (!list) return; var n = 0, tot = 0;
     list.querySelectorAll('.ilab-card[data-id]').forEach(function (c) { var l = KL.Labs.byId[c.dataset.id]; tot++; var ok = !l || CH.f === 'all' || chipMatch(l, CH.f); c.hidden = !ok; if (ok) n++; });
     var st = $('l2ChipN'); if (st) st.textContent = CH.f === 'all' ? '' : 'Showing ' + n + ' of ' + tot + ' labs.';
+    var em = $('l2Empty'); if (n === 0 && tot > 0) { if (!em) { em = document.createElement('div'); em.id = 'l2Empty'; list.parentNode.insertBefore(em, list); } em.innerHTML = KL.cast ? KL.cast.empty('No labs match this filter.') : '<p>No labs match this filter.</p>'; } else if (em) em.remove();
   }
   function chips() {
     var tb = document.querySelector('.labs-toolbar'); if (!tb || $('l2Chips')) return;

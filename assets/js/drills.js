@@ -131,8 +131,8 @@
     var ok = keys.filter(function (k) { return st[k].ok; }).length;
     return '<p class="pro-note">Saved on this device: ' + ok + ' of ' + (DR.DRILLS.length + DR.RACES.length) + ' drills and races completed at least once.</p>';
   }
-  function head() { return '<div class="section-header"><div class="section-tag">Speed</div><h2 class="section-title">Drills</h2><p class="section-desc">Short timed tasks for the habits the exam rewards: imperative commands and finding fields fast. Checked on the outcome in the simulator, so any correct command counts.</p></div><div class="dr-tabs" role="tablist"><button type="button" role="tab" data-tab="cmd" class="' + (S.tab === 'cmd' ? 'on' : '') + '" aria-selected="' + (S.tab === 'cmd') + '">⚡ Command drills</button><button type="button" role="tab" data-tab="race" class="' + (S.tab === 'race' ? 'on' : '') + '" aria-selected="' + (S.tab === 'race') + '">📖 Doc races</button></div>'; }
-  function bindTabs() { document.querySelectorAll('.dr-tabs button').forEach(function (b) { b.onclick = function () { if (S.run && !confirm('Stop this round?')) return; stopTimer(); S.run = null; S.result = null; S.tab = b.dataset.tab; draw(); }; }); }
+  function head() { return '<div class="section-header"><div class="section-tag">Speed</div><h2 class="section-title">Drills</h2><p class="section-desc">Short timed tasks for the habits the exam rewards: imperative commands and finding fields fast. Checked on the outcome in the simulator, so any correct command counts.</p></div><div class="dr-tabs" role="tablist"><button type="button" role="tab" data-tab="cmd" class="' + (S.tab === 'cmd' ? 'on' : '') + '" aria-selected="' + (S.tab === 'cmd') + '">⚡ Command drills</button><button type="button" role="tab" data-tab="race" class="' + (S.tab === 'race' ? 'on' : '') + '" aria-selected="' + (S.tab === 'race') + '">📖 Doc races</button><button type="button" role="tab" data-tab="hunt" aria-selected="false">🔎 Docs hunt</button><button type="button" role="tab" data-tab="yaml" aria-selected="false">🧩 YAML repair</button></div>'; }
+  function bindTabs() { document.querySelectorAll('.dr-tabs button').forEach(function (b) { b.onclick = function () { if (S.run && !confirm('Stop this round?')) return; stopTimer(); S.run = null; S.result = null; if (b.dataset.tab === 'hunt' || b.dataset.tab === 'yaml') { KL.craft.open(b.dataset.tab); return; } S.tab = b.dataset.tab; draw(); }; }); }
   function draw() {
     var root = $('drillRoot'); if (!root) return;
     if (S.run) { return S.run.kind === 'cmd' ? drawCmd() : drawRace(); }
@@ -143,6 +143,7 @@
     bindTabs(); var go = $('drGo'); if (go) go.onclick = function () { S.n = parseInt($('drN').value, 10); if ($('drCat')) S.cat = $('drCat').value; S.tab === 'cmd' ? startCmd() : startRace(); };
   }
   window.addEventListener('hashchange', function () { if (!/^#drills/.test(location.hash) && S.run) { stopTimer(); S.run = null; } });
-  KL.route('drills', function () { if (!S.run) draw(); else draw(); });
+  KL.craft = KL.craft || {}; KL.craft.leave = function (t) { S.tab = t; S.result = null; draw(); };
+  KL.route('drills', function () { if (KL.craft.stop) KL.craft.stop(); if (location.hash === '#drills/hunt' || location.hash === '#drills/yaml') { KL.craft.open(location.hash.split('/')[1]); return; } draw(); });
   KL.drillsApi = { state: S, verdict: verdict, mkSim: mkSim };
 })();
