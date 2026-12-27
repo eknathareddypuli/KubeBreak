@@ -34,6 +34,7 @@
     if (!s) { s = document.createElement('div'); s.id = 'lrNext'; s.className = 'lr-next'; s.setAttribute('aria-live', 'polite'); ol.parentNode.insertBefore(s, ol); }
     var all = ol.querySelectorAll('.lr-task'), left = ol.querySelectorAll('.lr-task:not(.ok)'), done = all.length - left.length;
     if (!all.length) { s.hidden = true; return; } s.hidden = false;
+    var bar0 = document.querySelector('.lr-bar'); if (bar0) bar0.style.setProperty('--lr-done', Math.round(100 * done / all.length) + '%');
     var t = left[0] && left[0].querySelector('.lr-t, .lr-title, b, strong, span:not(.lr-tick)');
     var txt = left[0] ? (t ? t.textContent : left[0].textContent).trim().replace(/\s+/g, ' ').slice(0, 110) : '';
     s.innerHTML = left.length ? '<span class="lr-next-k">Step ' + (done + 1) + ' of ' + all.length + '</span> <b>' + txt.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }) + '</b><span class="lr-next-p" role="img" aria-label="' + done + ' of ' + all.length + ' done">' + Array.prototype.map.call(all, function (x) { return '<i class="' + (x.classList.contains('ok') ? 'on' : '') + '"></i>'; }).join('') + '</span>' : '<span class="lr-next-k">All ' + all.length + ' tasks pass</span> <b>Read the debrief below.</b>';

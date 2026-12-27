@@ -197,12 +197,12 @@
   }
 
   // ── 6. colour packs: Terminal (dark base) and Paper (light base) ──
-  var PACKS = [['dark', '', 'Dark'], ['light', '', 'Light'], ['dark', 'terminal', 'Terminal green'], ['light', 'paper', 'Paper']];
+  var PACKS = [['dark', '', 'Dark', 'Everyday'], ['light', '', 'Light', 'Everyday'], ['dark', 'terminal', 'Terminal', 'Hacker'], ['light', 'paper', 'Paper', 'Reading'], ['dark', 'night', 'Night shift', 'Late evening'], ['light', 'focus', 'Focus', 'Calm study']];
   function curPack() { var t = document.documentElement.dataset.theme || 'dark', p = document.documentElement.dataset.pack || ''; for (var i = 0; i < PACKS.length; i++) if (PACKS[i][0] === t && PACKS[i][1] === p) return i; return t === 'light' ? 1 : 0; }
   function applyPack(i) {
     var P = PACKS[i]; document.documentElement.dataset.theme = P[0]; if (P[1]) document.documentElement.dataset.pack = P[1]; else delete document.documentElement.dataset.pack;
     ls('kubebreak:theme', P[0]); ls('kubebreak:pack', P[1] || null);
-    var b = $('themeBtn'); if (b) { b.setAttribute('aria-label', 'Colour theme: ' + P[2] + '. Press for the next one.'); b.title = 'Theme: ' + P[2]; b.removeAttribute('aria-pressed'); }
+    var b = $('themeBtn'); if (b) { b.setAttribute('aria-label', 'Theme: ' + P[2] + ' (' + P[3] + '). Press for the next one.'); b.title = 'Theme: ' + P[2] + ' · ' + P[3]; b.removeAttribute('aria-pressed'); }
     document.querySelectorAll('[data-l2pack]').forEach(function (x) { x.setAttribute('aria-pressed', String(+x.dataset.l2pack === i)); });
   }
   (function initPack() {
@@ -213,7 +213,7 @@
   KL.route('settings', function () {
     setTimeout(function () {
       var host = $('setTheme'); if (!host || $('l2Packs')) return; var card = host.closest('.u3-card') || host.parentNode;
-      var d = document.createElement('div'); d.id = 'l2Packs'; d.innerHTML = '<div class="u3-eyebrow" style="margin-top:12px">Colour pack</div><div class="seg" role="group" aria-label="Colour pack">' + PACKS.map(function (P, i) { return '<button type="button" data-l2pack="' + i + '" aria-pressed="' + (curPack() === i) + '">' + P[2] + '</button>'; }).join('') + '</div>';
+      var d = document.createElement('div'); d.id = 'l2Packs'; d.innerHTML = '<div class="u3-eyebrow" style="margin-top:12px">Mood</div><div class="seg l2-moods" role="group" aria-label="Mood">' + PACKS.map(function (P, i) { return '<button type="button" data-l2pack="' + i + '" aria-pressed="' + (curPack() === i) + '"><b>' + P[2] + '</b><small>' + P[3] + '</small></button>'; }).join('') + '</div>';
       card.appendChild(d); d.onclick = function (e) { var b = e.target.closest('[data-l2pack]'); if (b) applyPack(+b.dataset.l2pack); };
     }, 60);
   });
