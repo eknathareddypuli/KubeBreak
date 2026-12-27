@@ -367,3 +367,23 @@ html[data-motion=off] *,html[data-motion=off] *::before,html[data-motion=off] *:
 .ex-pad{position:fixed;left:12px;bottom:64px;z-index:61;width:min(360px,calc(100vw - 24px));padding:12px;border-radius:12px;border:1px solid var(--border2);background:var(--surface);color:var(--text);box-shadow:0 8px 30px rgba(0,0,0,.25)}
 .ex-pad[hidden]{display:none}.ex-pad label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}.ex-pad textarea{width:100%;box-sizing:border-box;font:13px/1.45 var(--mono);background:var(--bg2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px;resize:vertical}.ex-pad p{margin:6px 0 0;font-size:12px;color:var(--text2)}
 .ex-ma{margin-top:6px}.ex-ma pre{white-space:pre-wrap;font:12px var(--mono);background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:8px;margin:6px 0 0}
+.mp-zone{margin:18px 0 8px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--text2)}.mp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.mp-card{display:flex;flex-direction:column;gap:4px;text-align:left;padding:12px;border-radius:10px;border:1px solid var(--border2);background:var(--bg2);color:var(--text);cursor:pointer;min-height:56px}.mp-card span{font-size:12px;color:var(--text2)}
+.mp-card.on{border-color:#2563eb;box-shadow:0 0 0 2px rgba(37,99,235,.25)}.mp-card.done span{color:#15803d}[data-theme=dark] .mp-card.done span,[data-theme=terminal] .mp-card.done span{color:#4ade80}
+.mp-detail{margin-top:16px;padding:16px;border-radius:12px;border:1px solid var(--border2);background:var(--bg2)}.mp-pre{white-space:pre-wrap;font:13px/1.5 var(--mono);background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px;overflow:auto}
+.mp-opts{display:grid;gap:8px;margin:10px 0}.mp-opt{text-align:left;padding:10px 12px;border-radius:8px;border:1px solid var(--border2);background:var(--bg);color:var(--text);cursor:pointer;min-height:44px}.mp-opt.good{border-color:#16a34a;background:rgba(22,163,74,.12)}.mp-opt.bad{border-color:#dc2626;background:rgba(220,38,38,.1)}.mp-opt:disabled{cursor:default;color:var(--text)}
+.mp-labs{margin:6px 0 10px;padding-left:18px}.mp-labs li{margin:3px 0}.mp-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.mp-svgwrap{overflow-x:auto;margin:8px 0;border:1px solid var(--border);border-radius:12px;background:var(--bg2)}
+.mp-svg{width:100%;min-width:720px;height:auto;display:block}.mp-edge{stroke:var(--text2);stroke-width:1.2;opacity:.55}.mp-edge.on{stroke:#2563eb;stroke-width:2.2;opacity:1}.mp-edge.dim{opacity:.12}.mp-arrow{fill:var(--text2)}
+.mp-node{cursor:pointer;outline:none}.mp-node rect{fill:var(--bg);stroke:var(--border2);stroke-width:1.5}.mp-node text{fill:var(--text);font:600 13px var(--sans,system-ui)}.mp-node.g-w rect{stroke:#2563eb}.mp-node.g-n rect{stroke:#0d9488}.mp-node.g-s rect{stroke:#d97706}.mp-node.g-i rect{stroke:#9333ea}.mp-node.g-c rect{stroke:#64748b}
+.mp-node:focus-visible rect,.mp-node.sel rect{stroke-width:3.5;stroke:#2563eb}.mp-node.dim{opacity:.22}.mp-link{background:none;border:0;padding:0;color:#2563eb;text-decoration:underline;cursor:pointer;font:inherit}[data-theme=dark] .mp-link,[data-theme=terminal] .mp-link{color:#7db4ff}
+.mp-fix{margin-top:8px}
+.cm-meter{margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}.cm-h{font-weight:600;margin-bottom:6px}.cm-row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.cm-row svg{width:260px;max-width:100%;height:48px;flex:none}.cm-row ul{list-style:none;margin:0;padding:0;font-size:13px;color:var(--text2);display:grid;gap:2px}
+.cm-line{fill:none;stroke:var(--border2);stroke-width:1.5}.cm-goal{stroke:var(--accent);stroke-dasharray:4 3;stroke-width:1}.cm-ok{fill:var(--accent)}.cm-no{fill:none;stroke:var(--text3);stroke-width:1.5}
+/* lab cockpit: a slim progress rail on the lab bar, calmer step strip, clearer terminal frame */
+.lr-bar{position:relative;--lr-done:0%}
+.lr-bar::after{content:"";position:absolute;left:0;bottom:-1px;height:3px;width:var(--lr-done);background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:0 3px 3px 0;transform-origin:left;transition:width .4s ease}
+html[data-motion=off] .lr-bar::after{transition:none}
+@media (prefers-reduced-motion:reduce){.lr-bar::after{transition:none}}
+.lr-next{border-left:3px solid var(--accent);border-radius:8px}
+.lr-term{border:1px solid var(--border2);border-radius:10px}
+.lr-tasks .lr-task.ok{opacity:.92}
