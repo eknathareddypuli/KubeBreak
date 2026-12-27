@@ -17,7 +17,7 @@ Notes
 - Check scripts assert the same end state as the in-browser Check button. Real clusters converge slower: re-run `check.sh` after a few seconds.
 - These packs are generated, and have been syntax-checked (`bash -n`) but **not every lab has been run end-to-end against a real cluster** — please open an issue if one misbehaves.
 
-## Labs (283)
+## Labs (290)
 
 | Lab | Level | Tracks | Time |
 |---|---|---|---|
@@ -304,3 +304,10 @@ Notes
 | [S281 Linux: answer questions from an access log](s281-linux-access-log/README.md) | Beginner | CKA | 8 min |
 | [S282 Policy engine: which of these Pods would the policy block?](s282-policy-read/README.md) | Intermediate | CKS | 8 min |
 | [S283 Policy engine: write a policy that blocks the latest tag](s283-policy-write/README.md) | Intermediate | CKS | 12 min |
+| [S284 Chain: users get errors, three things are wrong](s284-chain-503/README.md) | Intermediate | CKA | 15 min |
+| [S285 Chain: a rollout that fails three different ways](s285-chain-rollout/README.md) | Intermediate | CKA, CKAD | 15 min |
+| [S286 Chain: reachable from one namespace, not from another](s286-chain-cross-ns/README.md) | Advanced | CKA, CKS | 15 min |
+| [S287 Chain: the CI account is forbidden to deploy](s287-chain-ci-forbidden/README.md) | Intermediate | CKA, CKS | 12 min |
+| [S288 Storage: a claim that is Pending and not broken](s288-wffc-pending/README.md) | Beginner | CKA | 8 min |
+| [S289 Storage: a claim with no class and no default](s289-no-default-class/README.md) | Intermediate | CKA | 10 min |
+| [S290 Storage: StatefulSet claims name a class that does not exist](s290-sts-missing-class/README.md) | Intermediate | CKA | 12 min |
