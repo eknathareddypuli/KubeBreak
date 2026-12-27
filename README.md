@@ -309,3 +309,13 @@ Added after comparing with other practice labs. What is new, and what was alread
 - **Exam notepad** (during any exam): a scratch box saved with the running exam; **model answers** in the review for tasks that did not pass.
 - Already in place before this release (not rebuilt): the 16-task, 120-minute weighted Full mock with numbered and hard variants, flags and per-task time; node-level work (`ssh node`, `systemctl`/`journalctl` for the kubelet, static pods, etcd snapshot/restore, `kubeadm upgrade` and certificate renewal); Helm, Kustomize, Gateway API, Falco and Trivy labs.
 - Not done: Argo CD / GitOps labs, a separate LFCS track, a multi-cluster-context mock, Kyverno in a real cluster.
+
+## Maps, troubleshooting chains, storage labs, skill meter and moods (290 labs)
+
+- **Maps page** (`#maps`). *Security map*: twelve places an attacker looks (API server, etcd, kubelet, RBAC, secrets, pod spec, network, images, runtime, audit, admission, tokens). Open one, spot the flaw in a short config snippet from three options, then see the hardening steps, matching labs and the official docs page. *Concept map*: 25 Kubernetes objects with arrows for who acts on whom; select one to see how it usually breaks, related objects, labs and docs. Progress is stored on this device only.
+- **Seven new labs, S284–S290.** Troubleshooting chains (503 behind a Service, a rollout with three faults, cross-namespace NetworkPolicy, CI forbidden by RBAC) and storage (WaitForFirstConsumer pending claim, no default StorageClass, StatefulSet naming a missing class). Each has a debrief, a trap note and competency tags.
+- **Doc-search skill meter** on the Docs hunt and YAML repair tabs: tier, success rate, median time, and a sparkline of your last 20 tasks against an exam-pace goal. Needs three finished tasks; nothing leaves the device.
+- **Moods.** Six themes labelled by use: Dark, Light, Terminal (hacker), Paper (reading), **Night shift** (late evening, warm and low glare), **Focus** (calm study). Settings shows them as a Mood picker; the header button cycles them.
+- **Lab cockpit polish.** A slim progress rail on the lab bar fills as tasks pass; a clearer step strip and terminal frame. It respects `data-motion=off` and reduced motion.
+
+Scope notes: the maps are study aids, not a security audit or exam equivalence. Docs links point at kubernetes.io paths and were not re-checked online from the build environment. Not tested on a real phone, with a screen reader, or against a real cluster.
