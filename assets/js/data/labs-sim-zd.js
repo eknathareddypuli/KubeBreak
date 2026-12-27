@@ -37,7 +37,7 @@
       constraint: { text: 'Do not delete anything under /srv/app.', assert: [{ t: 'fileRe', path: '/srv/app/conf/app.conf', re: 'mode=prod' }] },
       tasks: [T('`/backup/app.tgz` exists', ['`mkdir -p /backup`', '`tar -czf /backup/app.tgz /srv/app`'], [{ t: 'file', path: '/backup/app.tgz' }]),
         T('The archive is restored under `/restore`', ['`tar -tzf /backup/app.tgz` lists the entries.', '`tar -xzf /backup/app.tgz -C /restore`'], [{ t: 'fileRe', path: '/restore/srv/app/conf/app.conf', re: 'mode=prod' }, { t: 'fileRe', path: '/restore/srv/app/data/orders.db', re: 'rows' }])],
-      solution: ['mkdir -p /backup', 'tar -czf /backup/app.tgz /srv/app', 'tar -tzf /backup/app.tgz', 'tar -xzf /backup/app.tgz -C /restore'] }),
+      solution: ['mkdir -p /backup', 'tar -czf /backup/app.tgz /srv/app', 'tar -xzf /backup/app.tgz -C /restore'] }),
     L({ id: 's281-linux-access-log', num: 'S281', title: 'Linux: answer questions from an access log', diff: 'Beginner', track: ['CKA'], domain: 'Linux essentials', time: '8 min', ns: 'default',
       story: '`/var/log/access.log` has one request per line: client, method, path, status. Put the **number of requests that returned status 500** into `/home/student/five-hundreds.txt`, and the **list of distinct client addresses that caused a 500** (sorted, one per line) into `/home/student/bad-clients.txt`.',
       caution: 'Match the status field, not any "500" anywhere in the line. The simulator\'s awk supports `{print $N}` only; `grep`, `cut`, `sort` and `uniq` cover the rest.',
