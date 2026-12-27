@@ -37,7 +37,6 @@ Create a compressed archive of `/srv/app` at `/backup/app.tgz`. Then restore it 
 ```bash
 mkdir -p /backup
 tar -czf /backup/app.tgz /srv/app
-tar -tzf /backup/app.tgz
 tar -xzf /backup/app.tgz -C /restore
 ```
 </details>
